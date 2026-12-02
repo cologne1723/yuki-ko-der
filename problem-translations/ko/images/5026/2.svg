@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="352" viewBox="0 0 900 352" role="img" aria-labelledby="title desc">
+<title id="title">4方向から入るレーザー光の直進と反射</title>
+<desc id="desc">青は上、赤は右、緑は下、オレンジは左から入る光。経路は見やすさのため平行にずらしている。</desc>
+<rect width="900" height="352" fill="white"/>
+<g font-family="sans-serif" fill="#334155">
+<text x="150" y="25" text-anchor="middle" font-size="21" font-weight="bold">状態 0</text>
+<text x="150" y="48" text-anchor="middle" font-size="17">反射鏡なし</text>
+<g transform="translate(60,90)">
+<rect width="180" height="180" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<polyline data-state="0" data-entry="0" data-exit="2" points="80.0,-24.0 80.0,90.0 80.0,204.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="-24.0" r="4" fill="#2563eb" stroke="white" stroke-width="1"/>
+<polygon points="80.0,37.0 76.5,28.0 83.5,28.0" fill="#2563eb"/>
+<polygon points="80.0,151.0 76.5,142.0 83.5,142.0" fill="#2563eb"/>
+<polygon points="80.0,204.0 76.5,195.0 83.5,195.0" fill="#2563eb"/>
+<polyline data-state="0" data-entry="1" data-exit="3" points="204.0,80.0 90.0,80.0 -24.0,80.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="204.0" cy="80.0" r="4" fill="#dc2626" stroke="white" stroke-width="1"/>
+<polygon points="143.0,80.0 152.0,76.5 152.0,83.5" fill="#dc2626"/>
+<polygon points="29.0,80.0 38.0,76.5 38.0,83.5" fill="#dc2626"/>
+<polygon points="-24.0,80.0 -15.0,76.5 -15.0,83.5" fill="#dc2626"/>
+<polyline data-state="0" data-entry="2" data-exit="0" points="100.0,204.0 100.0,90.0 100.0,-24.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="100.0" cy="204.0" r="4" fill="#16a34a" stroke="white" stroke-width="1"/>
+<polygon points="100.0,143.0 103.5,152.0 96.5,152.0" fill="#16a34a"/>
+<polygon points="100.0,29.0 103.5,38.0 96.5,38.0" fill="#16a34a"/>
+<polygon points="100.0,-24.0 103.5,-15.0 96.5,-15.0" fill="#16a34a"/>
+<polyline data-state="0" data-entry="3" data-exit="1" points="-24.0,100.0 90.0,100.0 204.0,100.0" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="-24.0" cy="100.0" r="4" fill="#ea580c" stroke="white" stroke-width="1"/>
+<polygon points="37.0,100.0 28.0,103.5 28.0,96.5" fill="#ea580c"/>
+<polygon points="151.0,100.0 142.0,103.5 142.0,96.5" fill="#ea580c"/>
+<polygon points="204.0,100.0 195.0,103.5 195.0,96.5" fill="#ea580c"/>
+</g>
+<text x="450" y="25" text-anchor="middle" font-size="21" font-weight="bold">状態 1</text>
+<text x="450" y="48" text-anchor="middle" font-size="17">/</text>
+<g transform="translate(360,90)">
+<rect width="180" height="180" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M0,180 L180,0" stroke="#334155" stroke-width="4" fill="none"/>
+<polyline data-state="1" data-entry="0" data-exit="3" points="80.0,-24.0 80.0,100.0 -24.0,100.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="-24.0" r="4" fill="#2563eb" stroke="white" stroke-width="1"/>
+<polygon points="80.0,42.0 76.5,33.0 83.5,33.0" fill="#2563eb"/>
+<polygon points="24.0,100.0 33.0,96.5 33.0,103.5" fill="#2563eb"/>
+<polygon points="-24.0,100.0 -15.0,96.5 -15.0,103.5" fill="#2563eb"/>
+<polyline data-state="1" data-entry="1" data-exit="2" points="204.0,80.0 100.0,80.0 100.0,204.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="204.0" cy="80.0" r="4" fill="#dc2626" stroke="white" stroke-width="1"/>
+<polygon points="148.0,80.0 157.0,76.5 157.0,83.5" fill="#dc2626"/>
+<polygon points="100.0,146.0 96.5,137.0 103.5,137.0" fill="#dc2626"/>
+<polygon points="100.0,204.0 96.5,195.0 103.5,195.0" fill="#dc2626"/>
+<polyline data-state="1" data-entry="2" data-exit="1" points="80.0,204.0 80.0,100.0 204.0,100.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="204.0" r="4" fill="#16a34a" stroke="white" stroke-width="1"/>
+<polygon points="80.0,148.0 83.5,157.0 76.5,157.0" fill="#16a34a"/>
+<polygon points="146.0,100.0 137.0,103.5 137.0,96.5" fill="#16a34a"/>
+<polygon points="204.0,100.0 195.0,103.5 195.0,96.5" fill="#16a34a"/>
+<polyline data-state="1" data-entry="3" data-exit="0" points="-24.0,80.0 100.0,80.0 100.0,-24.0" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="-24.0" cy="80.0" r="4" fill="#ea580c" stroke="white" stroke-width="1"/>
+<polygon points="42.0,80.0 33.0,83.5 33.0,76.5" fill="#ea580c"/>
+<polygon points="100.0,24.0 103.5,33.0 96.5,33.0" fill="#ea580c"/>
+<polygon points="100.0,-24.0 103.5,-15.0 96.5,-15.0" fill="#ea580c"/>
+</g>
+<text x="750" y="25" text-anchor="middle" font-size="21" font-weight="bold">状態 2</text>
+<text x="750" y="48" text-anchor="middle" font-size="17">&#92;</text>
+<g transform="translate(660,90)">
+<rect width="180" height="180" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M0,0 L180,180" stroke="#334155" stroke-width="4" fill="none"/>
+<polyline data-state="2" data-entry="0" data-exit="1" points="80.0,-24.0 80.0,80.0 204.0,80.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="-24.0" r="4" fill="#2563eb" stroke="white" stroke-width="1"/>
+<polygon points="80.0,32.0 76.5,23.0 83.5,23.0" fill="#2563eb"/>
+<polygon points="146.0,80.0 137.0,83.5 137.0,76.5" fill="#2563eb"/>
+<polygon points="204.0,80.0 195.0,83.5 195.0,76.5" fill="#2563eb"/>
+<polyline data-state="2" data-entry="1" data-exit="0" points="204.0,100.0 100.0,100.0 100.0,-24.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="204.0" cy="100.0" r="4" fill="#dc2626" stroke="white" stroke-width="1"/>
+<polygon points="148.0,100.0 157.0,96.5 157.0,103.5" fill="#dc2626"/>
+<polygon points="100.0,34.0 103.5,43.0 96.5,43.0" fill="#dc2626"/>
+<polygon points="100.0,-24.0 103.5,-15.0 96.5,-15.0" fill="#dc2626"/>
+<polyline data-state="2" data-entry="2" data-exit="3" points="100.0,204.0 100.0,100.0 -24.0,100.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="100.0" cy="204.0" r="4" fill="#16a34a" stroke="white" stroke-width="1"/>
+<polygon points="100.0,148.0 103.5,157.0 96.5,157.0" fill="#16a34a"/>
+<polygon points="34.0,100.0 43.0,96.5 43.0,103.5" fill="#16a34a"/>
+<polygon points="-24.0,100.0 -15.0,96.5 -15.0,103.5" fill="#16a34a"/>
+<polyline data-state="2" data-entry="3" data-exit="2" points="-24.0,80.0 80.0,80.0 80.0,204.0" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="-24.0" cy="80.0" r="4" fill="#ea580c" stroke="white" stroke-width="1"/>
+<polygon points="32.0,80.0 23.0,83.5 23.0,76.5" fill="#ea580c"/>
+<polygon points="80.0,146.0 76.5,137.0 83.5,137.0" fill="#ea580c"/>
+<polygon points="80.0,204.0 76.5,195.0 83.5,195.0" fill="#ea580c"/>
+</g>
+<circle cx="212" cy="329" r="4.5" fill="#2563eb"/>
+<text x="225" y="334" font-size="15">上から</text>
+<circle cx="342" cy="329" r="4.5" fill="#ea580c"/>
+<text x="355" y="334" font-size="15">左から</text>
+<circle cx="472" cy="329" r="4.5" fill="#16a34a"/>
+<text x="485" y="334" font-size="15">下から</text>
+<circle cx="602" cy="329" r="4.5" fill="#dc2626"/>
+<text x="615" y="334" font-size="15">右から</text>
+</g>
+</svg>

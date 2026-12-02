@@ -6,25 +6,27 @@ problemId: 10841
 sourceTitle: "CPC To F"
 sourceHtmlSha256: "357adc256f73ee8feba48df3ecac12d8e7a3ea50adceb97fc7eb5311f9e59334"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "CPC To F"
 ---
 
-## 문제
+## 문제 설명
 
-`C`, `P`, `T`, `F`로 이루어진 문자열에서 연속 부분 문자열 `CPC`를 골라 `F`로 바꿀 수 있습니다. 이 작업을 원하는 만큼 한 뒤, 문자열에 포함되는 연속 부분 문자열 `CPCTF`의 최대 개수를 구하세요.
-
-## 제약
-
-- `5 ≤ N ≤ 5×10^5`
-- `S`는 길이 `N`이고 `C,P,T,F`만 포함합니다.
+`C`, `P`, `T`, `F`로 이루어진 길이 $N$의 문자열 $S$가 주어집니다. 이 문자열에서 연속 부분 문자열 `CPC`를 골라 `F`로 바꿀 수 있습니다. 이 작업을 원하는 만큼 한 뒤, 문자열에 포함되는 연속 부분 문자열 `CPCTF`의 최대 개수를 구하세요.
 
 ## 입력
 
 ```text
-N
-S
+$N$
+$S$
 ```
+
+## 제한
+
+- $N$은 정수입니다.
+- $5\leq N\leq5\times10^5$
+- $S$는 길이 $N$의 문자열입니다.
+- $S$는 `C`, `P`, `T`, `F`로 이루어져 있습니다.
 
 ## 출력
 
@@ -46,6 +48,8 @@ CPCTFCPCTCPC
 ```text
 2
 ```
+
+$10,11,12$번째 문자인 `CPC`를 `F`로 바꾸면 `CPCTFCPCTF`가 됩니다. 이 문자열에는 `CPCTF`가 $2$개 포함되며, 이것이 최댓값입니다.
 
 ### 예제 2 {file=""}
 

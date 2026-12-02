@@ -6,31 +6,37 @@ problemId: 10911
 sourceTitle: "429-like Number"
 sourceHtmlSha256: "ab6c3184351619bc4f41cf4f606ffde0c8bebb00f04b13b92c1aebaa7fbd7ff8"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "429-like Number"
 ---
 
-## 문제
+## 문제 설명
 
-소인수를 중복해서 세었을 때 소인수의 개수가 정확히 3개인 양의 정수를 429-like Number라고 합니다. `Q`개의 정수에 대해 각각 429-like Number인지 판정하세요.
+夜桜謝肉くん, 다른 이름으로 夜肉くん은 $429$를 좋아합니다.
 
-## 제약
+夜肉くん은 문득 $429=3\times11\times13$으로 소인수분해할 수 있다는 사실을 깨달았습니다. 이 $429$처럼 소인수를 중복해서 세었을 때 소인수의 개수가 정확히 $3$개인 양의 정수를 **429-like Number**라고 부르기로 했습니다.
 
-- `1 ≤ Q ≤ 10^4`
-- `1 ≤ A_i ≤ 10^10`
+夜肉くん은 다른 양의 정수도 **429-like Number**인지 궁금해졌습니다. $Q$개의 양의 정수 $A_1,A_2,\dots,A_Q$가 주어지므로 각각 **429-like Number**인지 판정하세요.
 
 ## 입력
 
 ```text
-Q
-A_1
-⋮
-A_Q
+$Q$
+$A_1$
+$A_2$
+$\vdots$
+$A_Q$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq Q\leq10^4$
+- $1\leq A_i\leq10^{10}$
 
 ## 출력
 
-각 수가 조건을 만족하면 `Yes`, 아니면 `No`를 출력하세요.
+총 $Q$줄을 출력하세요. $i$번째 줄에는 $A_i$가 **429-like Number**이면 `Yes`를, **429-like Number**가 아니면 `No`를 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -48,6 +54,8 @@ A_Q
 ```text
 Yes
 ```
+
+문제 설명대로 $429=3\times11\times13$이므로 $429$는 **429-like Number**입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -80,6 +88,8 @@ Yes
 No
 ```
 
+한 자리 양의 정수 중 **429-like Number**인 것은 $8$뿐입니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -94,3 +104,5 @@ No
 ```text
 Yes
 ```
+
+입력값이 $32$비트 정수형에 들어가지 않을 수도 있습니다.

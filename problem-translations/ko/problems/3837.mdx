@@ -1,0 +1,96 @@
+---
+schemaVersion: 1
+locale: ko
+problemNo: 3837
+problemId: 14249
+sourceTitle: " traP train"
+sourceHtmlSha256: "2a0a6e41a942c14951669a372604a97459e1a2c52ff79bea5c39c2a90c95972e"
+humanReview: []
+machineReview: unreviewed
+title: " traP train"
+---
+
+## 문제 설명
+
+traP 철도에는 $N$개의 역이 있으며, $1, 2, \dots, N$의 번호가 붙어 있습니다. 또한 $M$개의 노선이 운행되고 있습니다. $i$번째 노선은 역 $U_i$와 역 $V_i$를 연결하며, 양방향으로 오갈 수 있습니다.
+
+또한 역 $i$에는 $S_i$라는 이름이 붙어 있습니다.
+
+$Q$개의 쿼리가 주어지므로 순서대로 처리하세요. $i$ ($1 \leq i \leq Q$)번째 쿼리는 다음과 같습니다.
+
+- 문자열 $T_i$가 주어집니다. 이름이 $T_i$를 접미사로 가지는 역과 그러한 역들 사이를 연결하는 노선만 남겼을 때, 서로 오갈 수 있는 역들의 집합의 원소 개수의 최댓값을 구하세요.
+
+## 입력
+
+```text
+$N\ M$
+$U_1\ V_1$
+$U_2\ V_2$
+$\vdots$
+$U_M\ V_M$
+$S_1$
+$S_2$
+$\vdots$
+$S_N$
+$Q$
+$T_1$
+$T_2$
+$\vdots$
+$T_Q$
+```
+
+## 제한
+
+- $N, M, Q, U_i, V_i$는 정수입니다.
+- $S_i, T_i$는 영어 소문자로 이루어진 문자열입니다.
+- $1 \leq N \leq 10^{5}$
+- $1 \leq M \leq 3\times 10^{5}$
+- $1 \leq Q \leq 10^{5}$
+- $1 \leq U_i < V_i \leq N$
+- $i \neq j$이면 $(U_i, V_i) \neq (U_j, V_j)$입니다.
+- $1 \leq \sum|S| \leq 5\times 10^{5}$
+- $1 \leq \sum|T| \leq 8\times 10^{5}$
+
+## 출력
+
+$Q$줄에 걸쳐 출력하세요. $i$번째 줄에는 $i$번째 쿼리의 답을 출력하세요.
+
+마지막에 줄바꿈 문자를 출력하세요.
+
+## 예제
+
+### 예제 1 {file=""}
+
+#### 입력
+
+```text
+6 6
+1 2
+1 3
+1 4
+3 5
+4 5
+2 6
+tokyo
+tokyoto
+sintokyo
+kyoto
+sinkyoto
+yokohama
+5
+tokyo
+kyoto
+oto
+hama
+o
+```
+
+#### 출력
+
+```text
+2
+2
+2
+1
+5
+```

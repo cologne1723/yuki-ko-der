@@ -6,16 +6,19 @@ problemId: 6246
 sourceTitle: "Decreasing LCMs"
 sourceHtmlSha256: 43ac90ddad3db22da6c8bf741ae9a91f58a810aed79d9419b6720898c2dda048
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Decreasing LCMs"
 ---
 
-$N$개의 양의 정수열 $A$를 하나 출력하세요. 모든 $A_i\le10^8$, $A_i<A_{i+1}$이고, $\operatorname{lcm}(A_i,A_{i+1})>\operatorname{lcm}(A_{i+1},A_{i+2})$를 만족해야 합니다.
+## 문제 설명
 
-## 조건
+정수 $N$이 주어집니다. $N$개의 양의 정수로 이루어진 수열 $A=(A_1,A_2,\cdots,A_N)$ 중 다음 세 조건을 모두 만족하는 것을 하나 출력하세요.
 
-- $3\le N\le25$
-- 조건을 만족하는 수열이 존재함이 보장됩니다.
+- $1\le i\le N$인 모든 정수 $i$에 대해 $A_i\le10^8$입니다.
+- $1\le i\le N-1$인 모든 정수 $i$에 대해 $A_i<A_{i+1}$입니다.
+- $1\le i\le N-2$인 모든 정수 $i$에 대해 $\mathrm{LCM}(A_i,A_{i+1})>\mathrm{LCM}(A_{i+1},A_{i+2})$입니다. 여기서 $\mathrm{LCM}(x,y)$는 $x$와 $y$의 최소공배수입니다.
+
+이 문제의 제한에서 조건을 만족하는 수열이 존재함을 증명할 수 있습니다.
 
 ## 입력
 
@@ -23,9 +26,19 @@ $N$개의 양의 정수열 $A$를 하나 출력하세요. 모든 $A_i\le10^8$, $
 $N$
 ```
 
+## 제한
+
+- $3\le N\le25$
+
 ## 출력
 
-조건을 만족하는 수열 하나를 공백으로 출력하세요.
+수열의 각 원소를 다음 형식으로 공백으로 구분해 한 줄에 출력하세요. 마지막에 줄바꿈을 출력하세요.
+
+조건을 만족하는 답이 여러 개라면 어느 것이든 출력해도 됩니다.
+
+```text
+$A_1\ A_2\ \cdots\ A_N$
+```
 
 ## 예제
 
@@ -42,3 +55,7 @@ $N$
 ```text
 21 24 144
 ```
+
+첫 번째 조건과 두 번째 조건은 명백히 만족합니다.
+
+$\mathrm{LCM}(21,24)=168,\mathrm{LCM}(24,144)=144$이므로 세 번째 조건도 만족함을 알 수 있습니다.

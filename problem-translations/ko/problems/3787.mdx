@@ -1,0 +1,64 @@
+---
+schemaVersion: 1
+locale: ko
+problemNo: 3787
+problemId: 14010
+sourceTitle: "17 years old"
+sourceHtmlSha256: 1da3d4beea18c8c80e45312526769606c06b7cdb78e4a87477fbe672b1ea1883
+humanReview: []
+machineReview: unreviewed
+title: "17 years old"
+---
+
+## 이야기
+
+yukimy32 씨는 $17$살이 됩니다. $17 = 2^4 + 1$은 소수네요.
+
+## 문제 설명
+
+양의 정수 $N$이 주어집니다. $2^N + 1$이 소수인지 판정하세요.
+
+$T$개의 테스트 케이스가 주어지므로 각각에 대해 답하세요.
+
+## 입력
+
+```text
+$T$
+$N_1$
+$N_2$
+$\vdots$
+$N_T$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le T \le 10^4$
+- $1 \le N_i \le 10^9$ $(1 \le i \le T)$
+
+## 출력
+
+각 테스트 케이스에 대해 $2^{N_i}+1$이 소수이면 `Yes`, 합성수이면 `No`를 $1$줄씩 출력하세요.
+
+## 예제
+
+### 예제 1 {file=""}
+
+#### 입력
+
+```text
+3
+2
+4
+5
+```
+
+#### 출력
+
+```text
+Yes
+Yes
+No
+```
+
+$2^2+1=5, 2^4+1=17$은 소수이지만, $2^5+1=33$은 합성수입니다.

@@ -6,16 +6,14 @@ problemId: 10689
 sourceTitle: "Factorize?"
 sourceHtmlSha256: f2f46440d0c6954e4e15c3cd5fe1def82ebaeb0f5d2dddbe274f98837e4b73eb
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Factorize?"
 ---
 
-Alice는 양의 정수 $A,B$의 곱 $P=A\times B$를 알려주었습니다. 조건을 만족하는 $(A,B)$ 하나를 구하세요.
+## 문제 설명
 
-## 조건
+Alice는 칠판에 적힌 양의 정수 $A,B$를 보고 그 곱 $P=A\times B$를 알려주었습니다. 가능한 $(A,B)$ 쌍을 하나 구하세요. 이 문제의 제한에서는 그러한 쌍이 적어도 하나 존재함을 보일 수 있습니다.
 
-- $1\le P\le10^{12}$
-- $A,B$는 양의 정수이고 $A\times B=P$
 
 ## 입력
 
@@ -23,9 +21,18 @@ Alice는 양의 정수 $A,B$의 곱 $P=A\times B$를 알려주었습니다. 조�
 $P$
 ```
 
+## 제한
+
+- $P$는 정수입니다.
+- $1\le P\le10^{12}$
+
 ## 출력
 
-조건을 만족하는 $A,B$를 출력하세요.
+양의 정수이고 $A\times B=P$를 만족하는 쌍 $A,B$를 하나 구하여 다음 형식으로 출력하세요.
+
+```text
+$A\ B$
+```
 
 ## 예제
 
@@ -42,6 +49,8 @@ $P$
 ```text
 3 4
 ```
+
+$A=3,B=4$는 양의 정수이고 $A\times B=3\times4=12=P$이므로 모든 조건을 만족합니다.
 
 ### 예제 2 {file=""}
 

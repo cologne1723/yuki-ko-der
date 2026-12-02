@@ -6,22 +6,50 @@ problemId: 9928
 sourceTitle: Typical Path Counting Problem on a Grid
 sourceHtmlSha256: 3c694252a3548be388aa96e57b9df5d516dfb953610e0f9a64e17b0a2df62553
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Typical Path Counting Problem on a Grid"
 ---
 
-직사각형 $0\le x\le n$, $0\le y\le m$에서 $(0,0)$에서 $(n,m)$까지 이동합니다. 한 번 방문한 점은 다시 방문할 수 없고, 다음 다섯 이동 중 하나만 할 수 있습니다: $(x+1,y-1)$, $(x+1,y)$, $(x+1,y+1)$, $(x,y+1)$, $(x-1,y+1)$. 가능한 이동 방법 수를 $998244353$으로 나눈 나머지를 구하세요.
+## 문제 설명
+
+음이 아닌 정수 $n,m$이 주어집니다. 이차원 평면의 직사각형 영역 $R$을 $R\coloneqq\lbrace (x,y)\mid 0\leq x\leq n,\ 0\leq y\leq m\rbrace$으로 정의합니다.
+
+처음에 suisen군은 점 $(0,0)\in R$에 있습니다. 점 $(n,m)\in R$에 도착할 때까지 다음 행동을 원하는 횟수만큼 반복합니다. 한 번도 행동하지 않아도 됩니다.
+
+현재 위치가 $(x,y)\in R$일 때, 다음 중 하나를 선택합니다.
+
+1. $(x+1,y-1)$로 이동합니다.
+2. $(x+1,y)$로 이동합니다.
+3. $(x+1,y+1)$로 이동합니다.
+4. $(x,y+1)$로 이동합니다.
+5. $(x-1,y+1)$로 이동합니다.
+
+$R$ 밖의 점이나 한 번 방문한 점으로는 이동할 수 없습니다.
+
+suisen군이 $(n,m)\in R$에 도착할 때까지 행동하는 방법의 수를 $998\,244\,353$으로 나눈 나머지를 구하세요. $T$개의 테스트 케이스 각각에 대해 답을 구하세요.
 
 ## 입력
 
 ```text
-T
-n m
+$T$
 ```
+
+이어지는 $T$개의 줄 중 $i$번째 줄에는 $i$번째 테스트 케이스가 다음 형식으로 주어집니다.
+
+```text
+$n\ m$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq T\leq 2\times 10^4$
+- $0\leq n\leq 10^7$
+- $0\leq m\leq \textcolor{red}{10^{18}}$
 
 ## 출력
 
-각 테스트 케이스의 답을 출력하세요.
+$T$개의 줄에 출력하세요. $i$번째 줄에는 $i$번째 테스트 케이스의 답을 $998\,244\,353$으로 나눈 나머지를 출력하세요 $(1\leq i\leq T)$. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -45,3 +73,21 @@ n m
 839227761
 950133829
 ```
+
+첫 번째 테스트 케이스는 $n=1,m=1$입니다. suisen군이 행동하는 방법은 다음 $5$가지이므로 $5$를 출력합니다.
+
+- $(0,0)\overset{\text{행동}2}{\longrightarrow}(1,0)\overset{\text{행동}4}{\longrightarrow}(1,1)$
+- $(0,0)\overset{\text{행동}2}{\longrightarrow}(1,0)\overset{\text{행동}5}{\longrightarrow}(0,1)\overset{\text{행동}2}{\longrightarrow}(1,1)$
+- $(0,0)\overset{\text{행동}3}{\longrightarrow}(1,1)$
+- $(0,0)\overset{\text{행동}4}{\longrightarrow}(0,1)\overset{\text{행동}2}{\longrightarrow}(1,1)$
+- $(0,0)\overset{\text{행동}4}{\longrightarrow}(0,1)\overset{\text{행동}1}{\longrightarrow}(1,0)\overset{\text{행동}4}{\longrightarrow}(1,1)$
+
+$(0,0)\overset{\text{행동}2}{\longrightarrow}(1,0)\overset{\text{행동}5}{\longrightarrow}(0,1)\overset{\text{행동}1}{\longrightarrow}(1,0)\overset{\text{행동}4}{\longrightarrow}(1,1)$은 점 $(1,0)$을 여러 번 방문하므로 허용되지 않습니다.
+
+$(0,0)\overset{\text{행동}1}{\longrightarrow}(1,-1)\overset{\text{행동}4}{\longrightarrow}(1,0)\overset{\text{행동}4}{\longrightarrow}(1,1)$은 $R$ 밖의 점 $(1,-1)$을 지나므로 허용되지 않습니다.
+
+두 번째 테스트 케이스는 $n=0,m=0$입니다. 한 번도 행동하지 않는 경우도 허용되므로 답은 $1$입니다.
+
+세 번째 테스트 케이스에서는 답을 $998\,244\,353$으로 나눈 나머지를 출력해야 합니다.
+
+네 번째 테스트 케이스처럼 $m$은 $32$비트 정수형으로 표현하지 못할 수 있습니다.

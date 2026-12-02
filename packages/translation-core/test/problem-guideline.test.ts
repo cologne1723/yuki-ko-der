@@ -198,6 +198,36 @@ test("output template guard excludes literal samples, code, and prose-only outpu
   after.window.close();
 });
 
+test("nested output subheading inside input block separates input and output templates", () => {
+  const before = new JSDOM(
+    '<div class="block"><h4>入力</h4><p>入力形式</p><pre>$N$\n$A_0$ $A_1$ ... $A_{M-1}$</pre><h3 class="underline">出力</h3><p>出力形式</p><pre>$s_0$\n$s_1$\n...\n$s_{N-1}$</pre></div>',
+  );
+  const after = new JSDOM(
+    '<div class="block"><h4>입력</h4><pre>$N$\n$A_0\\ A_1\\ \\cdots\\ A_{M-1}$</pre></div><div class="block"><h4>출력</h4><pre>$s_0$\n$s_1$\n$\\vdots$\n$s_{N-1}$</pre></div>',
+  );
+  assert.deepEqual(
+    missingInputFormatErrors(before.window.document, after.window.document),
+    [],
+  );
+  assert.deepEqual(
+    missingOutputFormatErrors(before.window.document, after.window.document),
+    [],
+  );
+  const missingOut = new JSDOM(
+    '<div class="block"><h4>입력</h4><pre>$N$\n$A_0\\ A_1\\ \\cdots\\ A_{M-1}$</pre></div><div class="block"><h4>출력</h4><p>출력하세요.</p></div>',
+  );
+  assert.equal(
+    missingOutputFormatErrors(
+      before.window.document,
+      missingOut.window.document,
+    ).length,
+    1,
+  );
+  before.window.close();
+  after.window.close();
+  missingOut.window.close();
+});
+
 test("human-edited Korean quantities stay concise without digit coercion", () => {
   for (const phrase of [
     "첫째 줄",

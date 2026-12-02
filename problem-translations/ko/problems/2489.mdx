@@ -6,21 +6,31 @@ problemId: 10117
 sourceTitle: X and Xor 2
 sourceHtmlSha256: e4795fce025fb076dfc2980bb82a89d5f10ab803357d7f3d5b900b101bc95cb2
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "X and Xor 2"
 ---
 
-$0$ 이상 $M$ 미만의 정수로 이루어진 모든 길이 $N$ 수열에 대해 $(A_1\oplus A_2)(A_2\oplus A_3)\cdots(A_{N-1}\oplus A_N)$의 합을 $998244353$으로 나눈 나머지를 구하세요.
+예상 풀이에 오류가 있어 재채점했습니다. 영향을 받은 분들께 사과드립니다.
 
-## 조건
+## 문제 설명
 
-- $2\le N,M\le10^{18}$
+$0$ 이상 $M$ 미만의 정수로 이루어진 길이 $N$의 모든 수열 $A=(A_1,A_2,\ldots,A_N)$에 대해 다음 값의 합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
+
+- $(A_1 \oplus A_2) \times (A_2 \oplus A_3) \times \ldots \times (A_{N-1} \oplus A_N)$
+
+여기서 $a\oplus b$는 $a$와 $b$의 비트별 배타적 논리합을 뜻합니다.
 
 ## 입력
 
 ```text
-N M
+$N\ M$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le N\le10^{18}$
+- $1\le M\le10^{18}$
 
 ## 출력
 

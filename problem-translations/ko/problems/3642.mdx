@@ -6,7 +6,7 @@ problemId: 13630
 sourceTitle: "OHO SHI KA TSU（Buying ver.）"
 sourceHtmlSha256: "ec9db7ee0f3fdab624c49a32dfc8369d0a1949772f75106895a6b69fd909e6d3"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "OHO SHI KA TSU（Buying ver.）"
 ---
 
@@ -16,7 +16,7 @@ $N$개의 굿즈가 있습니다. 굿즈 $i$는 $1$개를 구매하는 데 $W_i$
 
 또한, $1$회의 쇼핑에서 $X$엔을 지불할 때마다 행복도가 $Y$ 상승하는 특전 $1$개를 무료로 얻습니다. 즉, $1$회의 쇼핑에서 $x$엔을 지불하면 행복도가 추가로 $\left\lfloor \frac{x}{X}\right\rfloor\times Y$만큼 상승합니다.
 
-굿즈를 적절히 $1$개 이상 구매했을 때, $1$회의 쇼핑에서의 $\frac{행복도의 합계}{지불한 금액}$을 최대로 얼마까지 만들 수 있는지 구하세요.
+굿즈를 적절히 $1$개 이상 구매했을 때, $1$회의 쇼핑에서의 $\frac{\text{행복도의 합계}}{\text{지불한 금액}}$을 최대로 얼마까지 만들 수 있는지 구하세요.
 
 ## 입력
 
@@ -30,13 +30,15 @@ $W_N\ V_N\ C_N$
 
 ## 제한
 
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $1\leq N\leq 500$
 - $1\leq X\leq 500$
 - $0\leq Y\leq 500$
 - $1\leq W_i\leq 500$
 - $1\leq V_i\leq 500$
 - $1\leq C_i\leq 500$
-- 입력은 모두 정수입니다.
+
+---
 
 이 문제에는 서브태스크에 의한 부분점이 설정되어 있습니다.
 

@@ -6,26 +6,28 @@ problemId: 9769
 sourceTitle: 偶数判定！Nafmoくん
 sourceHtmlSha256: 51724b96074587972fb44915cbac9a9e357415778a6449174990877a545e408e
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: 짝수 판정! Nafmo 군
 ---
 
-$A\times B$가 짝수인지 판정하세요. $A$와 $B$는 2진수로 주어집니다.
+## 문제 설명
 
-## 조건
-
-- $1\le A,B\le2^{64}-1$
+$A\times B$가 짝수인지 판정하세요. $A$와 $B$는 $2$진수로 주어집니다.
 
 ## 입력
 
 ```text
-A
-B
+$A$
+$B$
 ```
+
+## 제한
+
+- $1\le A,B\le2^{64}-1$
 
 ## 출력
 
-짝수이면 `Even`, 홀수이면 `Odd`를 출력하세요.
+짝수이면 `Even`, 홀수이면 `Odd`를 출력하고 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -43,6 +45,8 @@ B
 ```text
 Even
 ```
+
+$A=1_{(2)}=1,\ B=10_{(2)}=2$이므로 $A\times B=2$는 짝수입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

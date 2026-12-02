@@ -6,16 +6,22 @@ problemId: 10672
 sourceTitle: "Minmax Independent Set (Hack)"
 sourceHtmlSha256: 8abb70513ce42d5a00864c4d6ec4088c1eb48ef966f11808eb065fbef5373513
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Minmax Independent Set (Hack)"
 ---
 
-정점 수가 $1001$ 이상인 트리를 하나 출력하세요. 최대 차수 정점을 무작위로 선택해 평가하는 주어진 오답 풀이가 90% 이상의 확률로 틀리도록 해야 합니다.
+## 문제 설명
 
-## 조건
+**이 문제는 [G 문제](https://yukicoder.me/problems/9536)를 주제로 합니다. 먼저 [G 문제](https://yukicoder.me/problems/9536)를 읽어 주세요.**
 
-- $1001\le N\le2\times10^5$
-- 출력 그래프는 트리입니다.
+다음은 G 문제의 잘못된 풀이 중 하나입니다.
+
+1. 다음 **i**와 **ii**의 작업을 $\min(N,1\,000)$번 반복합니다.
+   - **i**. 한 번도 선택하지 않은 정점 중 차수가 최대인 정점을 하나 선택합니다. 여러 개라면 그중 하나를 균등한 확률로 무작위 선택합니다.
+   - **ii**. **i**에서 선택한 정점을 선공(eoeo)이 검게 칠한다고 가정했을 때, 최종적으로 검게 칠해지는 정점 수를 계산합니다.
+2. 첫 단계에서 계산한 값의 최솟값을 출력합니다.
+
+nu50218은 이 풀이를 틀리게 만드는 테스트 케이스가 필요합니다. 정점 수가 $1\,001$ 이상 $2\times10^5$ 이하이며 위 풀이가 $90$% 이상의 확률로 오답을 출력하는 테스트 케이스를 하나 만들어, G 문제의 입력과 같은 형식으로 출력하세요.
 
 ## 입력
 
@@ -23,5 +29,47 @@ title: "Minmax Independent Set (Hack)"
 
 ## 출력
 
-조건을 만족하는 트리의 정점 수와 $N-1$개의 간선을 출력하세요.
+다음 조건을 만족하는 테스트 케이스를 하나 만들어 G 문제의 입력과 같은 형식으로 출력하세요.
+
+- $1\,001\leq N\leq2\times10^5$
+- $1\leq u_i<v_i\leq N$ $(1\leq i\leq N-1)$
+- 출력 그래프는 트리입니다.
+
+```text
+$N$
+$u_1\ v_1$
+$u_2\ v_2$
+$\vdots$
+$u_{N-1}\ v_{N-1}$
+```
+
+**주의:** 출력 형식이 올바르지 않으면 제대로 판정되지 않을 수 있습니다. 다음 프로그램은 풀이로서는 올바르지 않지만 올바른 형식으로 출력하므로 참고하세요.
+
+**C++**
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N = 200000;
+
+    cout << N << "\n";
+    for (int i = 1; i < N; i++) {
+        cout << i << " " << i + 1 << "\n";
+    }
+
+    return 0;
+}
+```
+
+**Python**
+
+```python
+N = 200000
+
+print(N)
+for i in range(1, N):
+    print(i, i + 1)
+```
 

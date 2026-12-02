@@ -6,21 +6,42 @@ problemId: 9939
 sourceTitle: Many RMQ Problems
 sourceHtmlSha256: 9f79d0bd33572ed15142642560beece8882463e4fa8c9104043feb897c3ccef5
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Many RMQ Problems"
 ---
 
-순열 $p$와 구간 질의 $Q$개에 대해 구간 최솟값을 구하는 RMQ 문제의 모든 가능한 입력을 생각합니다. 가능한 모든 순열과 질의 조합에 대한 출력값 총합을 $998244353$으로 나눈 나머지를 구하세요.
+## 문제 설명
 
-## 조건
+Shirotsume군은 다음 문제를 발견했습니다.
 
-- $1\le N,Q\le10^6$
+> **RMQ Problem**
+>
+> $(1,2,\dots,N)$을 재배열한 순열 $p$가 주어집니다. 다음 $Q$개의 쿼리를 처리하세요.
+>
+> - 쿼리 $i$: $1\le L_i\le R_i\le N$을 만족하는 정수 쌍 $(L_i,R_i)$가 주어집니다. $\min(p_{L_i},p_{L_i+1},\dots,p_{R_i})$를 출력하세요.
+
+Shirotsume군에게는 전형적인 문제였으므로 다음 문제를 생각했습니다.
+
+> **Many RMQ Problems**
+>
+> 정수 $N,Q$가 주어집니다.
+>
+> **RMQ Problem**의 입력인 $p$와 $L_i,R_i$의 조합은 모두 $\displaystyle N!\times\left(\frac{N(N+1)}{2}\right)^Q$가지입니다.
+>
+> 이 모든 입력에 대해 **RMQ Problem**을 풀었을 때 출력되는 값의 총합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
+
+**Many RMQ Problems**를 푸세요.
 
 ## 입력
 
 ```text
-N Q
+$N\ Q$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N,Q\le10^6$
 
 ## 출력
 
@@ -41,6 +62,8 @@ N Q
 ```text
 48
 ```
+
+**RMQ Problem**의 가능한 입력은 $18$가지입니다. 예를 들어 $p=(2,1),(L_1,R_1)=(1,2),(L_2,R_2)=(2,2)$이면 출력값의 합은 $\min(p_1,p_2)+\min(p_2)=1+1=2$입니다. 가능한 모든 입력에 대한 답의 총합은 $48$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -83,3 +106,5 @@ N Q
 ```text
 519524455
 ```
+
+$998\,244\,353$으로 나눈 나머지를 구해야 함에 주의하세요.

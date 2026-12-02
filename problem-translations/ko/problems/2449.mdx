@@ -6,21 +6,24 @@ problemId: 9284
 sourceTitle: square_permutation
 sourceHtmlSha256: b034642ffeb21516ac19bbbfd01a34a9453e33a01faee7a28c03decc948eba12
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "square_permutation"
 ---
 
-$1$부터 $N$까지의 순열 $P$ 중 모든 $i$에 대해 $P_i\times i$가 완전제곱이 되는 순열을 사전순으로 가장 큰 형태로 출력하세요. 그러한 순열이 적어도 하나 존재함이 보장됩니다.
+## 문제 설명
 
-## 조건
-
-- $1\le N\le3\times10^5$
+$1$부터 $N$까지의 순열 $P$ 중 $1\le i\le N$인 모든 $i$에 대해 $P_i\times i$가 완전제곱이 되는 순열을 사전순으로 가장 큰 형태로 출력하세요. 그러한 순열이 적어도 하나 존재함이 보장됩니다.
 
 ## 입력
 
 ```text
-N
+$N$
 ```
+
+## 제한
+
+- $N$은 정수입니다.
+- $1\le N\le3\times10^5$
 
 ## 출력
 
@@ -42,6 +45,8 @@ N
 1 2 3
 ```
 
+`1 2 3`은 조건을 만족하는 유일한 순열입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -55,6 +60,8 @@ N
 ```text
 4 2 3 1 5 6
 ```
+
+조건을 만족하는 순열은 `1 2 3 4 5 6`과 `4 2 3 1 5 6` 두 가지이므로, 사전순으로 더 큰 후자를 출력합니다.
 
 ### 예제 3 {file=""}
 

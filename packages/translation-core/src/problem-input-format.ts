@@ -29,7 +29,24 @@ function missingMathFormatErrors(
         const section = block.querySelector(":scope > h4")?.textContent?.trim();
         return Array.from(block.querySelectorAll("pre")).filter((pre) => {
           let role = section;
-          if (section === "出力") {
+          // Some sources place an Output subheading (e.g. <h3>出力</h3>) inside
+          // the Input .block (No. 5026); honor the nearest preceding heading.
+          for (
+            let node = pre.previousElementSibling;
+            node;
+            node = node.previousElementSibling
+          ) {
+            if (/^H[1-6]$/.test(node.tagName)) {
+              const subheading = node.textContent?.trim();
+              if (
+                (section === "入力" && subheading === "出力") ||
+                (section === "出力" && subheading === "入力")
+              )
+                role = subheading;
+              break;
+            }
+          }
+          if (role === "出力") {
             // Some sources put the judge's incoming response under Output.
             // Require an explicit adjacent judge-response/input sentence.
             let context = "";

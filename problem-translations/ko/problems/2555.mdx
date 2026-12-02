@@ -6,35 +6,39 @@ problemId: 10403
 sourceTitle: "Intriguing Triangle"
 sourceHtmlSha256: d6f5a10e0dfe23e7cd946c0e3a549ea0a95de8e3ae0a447b14a1484f44278494
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Intriguing Triangle"
 ---
 
-양의 정수 $a,b,c$가 주어집니다. 다음 조건을 만족하는 비퇴화 삼각형 $ABC$가 존재하는지 판정하세요.
+## 문제 설명
 
-## 조건
+양의 정수 $a,b,c$가 주어집니다. 다음 조건을 만족하는 **비퇴화** 삼각형 $ABC$가 존재하는지 판정하세요.
 
 - $AB=b$, $AC=c$입니다.
 - 변 $BC$ 위에 $B,D,E,C$ 순서로 점 $D,E$를 잡아 $DE=a$가 되게 할 수 있습니다.
 - $BD$와 $EC$의 길이는 양의 정수이고 $\angle BAD=\angle EAC$입니다.
 
-$XY$는 선분 $XY$의 길이를 뜻합니다. 비퇴화 삼각형은 세 꼭짓점이 한 직선 위에 있지 않은 삼각형입니다.
-
-## 조건
-
-- $1 \le a,b,c \le 100$
-- $a<b+c$
-- 입력은 모두 정수입니다.
+$XY$는 선분 $XY$의 길이를 뜻합니다. **비퇴화** 삼각형은 세 꼭짓점이 한 직선 위에 있지 않은 삼각형입니다.
 
 ## 입력
 
 ```text
-$a$ $b$ $c$
+$a$
+$b$
+$c$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le a,b,c \le 100$
+- $a<b+c$
 
 ## 출력
 
 삼각형이 존재하면 `Yes`, 존재하지 않으면 `No`를 출력하세요.
+
+마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -54,6 +58,8 @@ $a$ $b$ $c$
 Yes
 ```
 
+$BD=1,EC=6$으로 잡으면 삼각형 $ABC$가 존재하며, $\cos{\angle{BAD}}=\cos{\angle{EAC}}=\dfrac{17}{8\sqrt6}$이므로 조건을 만족합니다. 이때 $AD=\dfrac{2\sqrt6}{3},AE=\sqrt6$입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -69,3 +75,5 @@ Yes
 ```text
 No
 ```
+
+$BD,EC$의 길이를 어떻게 잡아도 조건을 만족하지 않습니다.

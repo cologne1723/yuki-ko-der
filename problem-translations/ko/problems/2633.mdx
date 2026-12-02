@@ -6,27 +6,37 @@ problemId: 10015
 sourceTitle: "Subsequence Combination Score"
 sourceHtmlSha256: d49bf1453ae735c16396f024b2bc6c16c6d4b91d23e47ed742c8223d3541ebb0
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Subsequence Combination Score"
 ---
 
-넓은 의미에서 감소하는 수열 $A$가 주어집니다. 길이 $L$인 비어 있지 않은 수열 $B$의 점수를 $L=1$이면 $1$, 아니면 $\prod_{i=2}^L\binom{B_{i-1}}{B_i}$로 정의합니다. $A$의 모든 비어 있지 않은 부분 수열에 대한 점수 합을 구하세요.
+## 문제 설명
 
-## 조건
+**넓은 의미에서 단조 감소하는** 길이 $N$의 수열 $A=(A_1,A_2,\ldots,A_N)$이 주어집니다. 길이 $L$인 비어 있지 않은 수열 $B$의 점수 $f(B)$를 다음과 같이 정의합니다.
 
-- $1\le N\le10^5$
-- $10^5\ge A_1\ge A_2\ge\cdots\ge A_N\ge0$
+- $L=1$이면 $f(B)=1$입니다.
+- $L\ne1$이면 $\displaystyle f(B)=\prod_{i=2}^L\binom{B_{i-1}}{B_i}$입니다.
+
+$A$의 비어 있지 않은 부분 수열 $A'$는 $2^N-1$개 있습니다. 이 모든 $A'$에 대한 $f(A')$의 합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
+
+여기서 $\binom{B_{i-1}}{B_i}$는 서로 구별되는 $B_{i-1}$개의 물건 중 정확히 $B_i$개를 고르는 경우의 수인 이항 계수입니다.
 
 ## 입력
 
 ```text
 $N$
-$A_1$ $A_2$ $\cdots$ $A_N$
+$A_1\ A_2\ \cdots\ A_N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le10^5$
+- $10^5\ge A_1\ge A_2\ge\cdots\ge A_N\ge0$
 
 ## 출력
 
-답을 $998244353$으로 나눈 나머지를 출력하세요.
+답을 출력하세요. 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -44,6 +54,8 @@ $A_1$ $A_2$ $\cdots$ $A_N$
 ```text
 469
 ```
+
+예를 들어 $A'=(6,4,3)$이면 $f(A')=\binom{6}{4}\binom{4}{3}=60$입니다.
 
 ### 예제 2 {file=""}
 

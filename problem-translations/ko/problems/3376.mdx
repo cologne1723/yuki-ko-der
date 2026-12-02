@@ -6,7 +6,7 @@ problemId: 12746
 sourceTitle: "Rectangle in Circle"
 sourceHtmlSha256: "ba4802759fdfcd4962d4b35408063436be012d26fcaa1b83309361bede839ab4"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Rectangle in Circle"
 ---
 ## 문제 설명
@@ -22,10 +22,10 @@ title: "Rectangle in Circle"
 - 모든 점이 검은색입니다.
 - 서로 다른 검은색 점 $4$개를 꼭짓점으로 하는 사각형이 직사각형인 경우가 존재합니다.
 
-조작 횟수의 기댓값을 $998\,244\,353$을 법으로 하는 값으로 구하세요.
+조작 횟수의 기댓값을 $998\,244\,353$을 법으로 하는 값$\color{red}^{*1}$으로 구하세요.
 
 <details>
-<summary>$\color{red}^{*1}$ 기댓값을 $\mathrm{mod}\ 998\,244\,353$으로 구한다는 뜻</summary>
+<summary>$\color{red}^{*1}$ 기댓값을 $\mathrm{mod}\ 998\,244\,353$으로 구한다는 뜻 (클릭하면 펼쳐집니다)</summary>
 
 구하려는 기댓값은 반드시 유리수가 된다는 것이 증명되어 있습니다. 또한 이 문제의 제한 아래에서 그 값을 기약분수 $\frac{P}{Q}$로 나타내었을 때 $Q\not\equiv 0\pmod {998\,244\,353}$임이 보장됩니다.
 
@@ -54,8 +54,6 @@ $N\ L$
 $D_1\ D_2\ \dots\ D_N$
 ```
 
-각 테스트 케이스에서 $1$번째 줄은 점의 개수 $N$과 원의 둘레 $L$을 나타내고, $2$번째 줄은 각 점의 위치 $D_1,D_2,\dots,D_N$을 나타냅니다.
-
 ## 제한
 
 - $1\leq T$
@@ -63,7 +61,7 @@ $D_1\ D_2\ \dots\ D_N$
   - $1\leq N\leq 2\times 10^5$
   - $N\leq L\leq 10^9$
   - $0=D_1<D_2<\cdots<D_N<L$
-  - 입력은 모두 정수입니다.
+  - 입력으로 주어지는 모든 수는 정수입니다.
 - $1$개의 입력 파일에서 $N$의 총합은 $2\times 10^5$ 이하입니다.
 
 ## 출력

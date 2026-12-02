@@ -6,29 +6,30 @@ problemId: 9984
 sourceTitle: "Bag of Words Encryption"
 sourceHtmlSha256: "740fe8c946158a009fac1310c0b274a9f3ff5425e78bcdc6349ed5fb8bf1e435"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Bag of Words Encryption"
 ---
 
-## 문제
+## 문제 설명
 
-길이 `N`인 대문자 문자열 `S`가 주어집니다. `A`부터 `Z`까지 각 문자가 `S`에 등장하는 횟수를 순서대로 이어 붙인 문자열 `X`를 출력하세요.
-
-## 제약
-
-- `1 ≤ N ≤ 10^5`
-- `S`는 대문자 영어 문자로만 이루어집니다.
+길이 $N$인 대문자 영어 문자열 $S$가 주어집니다. $C_x$를 문자 $x$가 $S$에 등장하는 횟수라고 할 때, 이 횟수들을 사이에 공백 없이 이어 붙인 문자열 $X=C_A C_B\dots C_Z$를 출력하세요.
 
 ## 입력
 
 ```text
-N
-S
+$N$
+$S$
 ```
+
+## 제한
+
+- $N$은 정수입니다.
+- $1\leq N\leq10^5$
+- $S$는 대문자 영어 문자로만 이루어집니다.
 
 ## 출력
 
-문자열 `X`를 출력하세요.
+문자열 $X$를 출력하세요.
 
 ## 예제
 
@@ -47,6 +48,8 @@ ABCDE
 11111000000000000000000000
 ```
 
+`A`, `B`, `C`, `D`, `E`가 각각 $1$개씩 있으므로 위와 같이 됩니다.
+
 ### 예제 2 {file="01_sample_02"}
 
 #### 입력
@@ -61,3 +64,5 @@ AAAAAAAAAABB
 ```text
 102000000000000000000000000
 ```
+
+`A`가 $10$개, `B`가 $2$개 있으므로 위와 같이 됩니다.

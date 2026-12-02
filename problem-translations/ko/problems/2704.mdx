@@ -6,35 +6,40 @@ problemId: 10357
 sourceTitle: "L to R Graph"
 sourceHtmlSha256: "1d30be853c6f3d3dcc7aaec81aa2a3b6642b49ad65d558e524d16df7904f2906"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "L to R Graph"
 ---
 
-## 문제
+## 문제 설명
 
-함수 `f(i)=A_i`와 그 합성 `f^k(i)`를 정의합니다. `N`개 정점의 그래프에 모든 `i`와 `L ≤ k ≤ R`에 대해 `i`에서 `f^k(i)`로 향하는 길이 1의 간선을 추가합니다.
+함수 $f(i)=A_i$를 정의하고, $f$를 $k$번 합성한 것을 $f^k(i)$라고 합니다. $1$부터 $N$까지 번호가 붙은 $N$개의 정점과 $0$개의 간선으로 이루어진 방향 그래프가 있습니다. 모든 $1\leq i\leq N$, $L\leq k\leq R$에 대해 정점 $i$에서 정점 $f^k(i)$로 향하는 길이 $1$의 간선을 추가합니다.
 
-`Q`개의 질의 `(S_i,T_i)`에 대해 정점 `S_i`에서 `T_i`까지의 최단 거리를 출력하세요. 도달할 수 없으면 `-1`을 출력합니다.
-
-## 제약
-
-- `2 ≤ N ≤ 10^5`, `1 ≤ L ≤ R ≤ 10^5`, `1 ≤ Q ≤ 10^5`
-- `1 ≤ A_i ≤ N`, `S_i ≠ T_i`
+$Q$개의 질의를 순서대로 처리하세요. $i$번째 질의에서는 정수 $S_i,T_i$가 주어집니다. 정점 $S_i$에서 $T_i$까지의 최단 거리를 출력하세요. 도달할 수 없으면 $-1$을 출력합니다.
 
 ## 입력
 
 ```text
-N L R
-A_1 A_2 ... A_N
-Q
-S_1 T_1
-⋮
-S_Q T_Q
+$N\ L\ R$
+$A_1\ A_2\ \dots\ A_N$
+$Q$
+$S_1\ T_1$
+$S_2\ T_2$
+$\vdots$
+$S_Q\ T_Q$
 ```
+
+## 제한
+
+- $2\leq N\leq10^5$
+- $1\leq A_i\leq N$
+- $1\leq L\leq R\leq10^5$
+- $1\leq Q\leq10^5$
+- $1\leq S_i,T_i\leq N$
+- $S_i\neq T_i$
 
 ## 출력
 
-각 질의의 답을 출력하세요.
+각 질의의 답을 출력하세요. 마지막에 개행을 출력하세요.
 
 ## 예제
 
@@ -81,6 +86,8 @@ S_Q T_Q
 -1
 -1
 ```
+
+$L=R$인 경우가 주어질 수도 있습니다.
 
 ### 예제 3 {file="1_sample_3.txt"}
 

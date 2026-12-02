@@ -6,29 +6,32 @@ problemId: 9767
 sourceTitle: Simple Problem
 sourceHtmlSha256: 70ba0769b78017b32c5251c91a16d562c13b09f1a6a86889051fe234d3b267be
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Simple Problem"
 ---
 
+## 문제 설명
+
 $N$개의 $A,B$ 쌍 각각에 대해 $\sqrt A+\sqrt B<X$를 만족하는 최소 정수 $X$를 구하세요.
-
-## 조건
-
-- $1\le N\le2.5\times10^5$
-- $1\le A,B\le10^9$
 
 ## 입력
 
 ```text
-N
-A1 B1
-...
-AN BN
+$N$
+$A_1\ B_1$
+$\vdots$
+$A_N\ B_N$
 ```
+
+## 제한
+
+- $1\le N\le2.5\times10^5$
+- $1\le A,B\le10^9$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-각 쿼리의 답을 한 줄에 하나씩 출력하세요.
+각 쿼리의 답을 한 줄에 하나씩 출력하고, 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -48,3 +51,7 @@ AN BN
 3
 201
 ```
+
+$\sqrt{1}+\sqrt{1}=2$이므로 $2$보다 큰 최소 정수인 $3$이 답입니다.
+
+$\sqrt{10\,000}+\sqrt{10\,000}=200$이므로 $200$보다 큰 최소 정수인 $201$이 답입니다.

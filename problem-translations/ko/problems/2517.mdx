@@ -6,27 +6,33 @@ problemId: 10069
 sourceTitle: Right Triangles on Circle
 sourceHtmlSha256: 593f823015e8532f7e9c36e685588c0d77dd452b6db5034a2730643bf6191c85
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Right Triangles on Circle"
 ---
 
-원 위의 점 $P_i=(\cos(2\pi A_i/M),\sin(2\pi A_i/M))$가 주어집니다. $i<j<k$인 세 점이 직각삼각형을 이루는 조합의 수를 구하세요.
+## 문제 설명
 
-## 조건
+이차원 평면에 서로 다른 $N$개의 점 $P_1,P_2,\dots,P_N$이 있습니다. 점 $P_i$의 좌표는 $\left(\cos\dfrac{2\pi A_i}{M},\sin\dfrac{2\pi A_i}{M}\right)$입니다. $(1\leq i\leq N)$
 
-- $3\le N\le3\times10^5$, $N\le M\le10^9$
-- $A_i$는 서로 다릅니다.
+$1\leq i<j<k\leq N$을 만족하는 정수 조합 $(i,j,k)$ 중 삼각형 $P_iP_jP_k$가 직각삼각형인 것의 개수를 구하세요.
 
 ## 입력
 
 ```text
-N M
-A1 A2 ... AN
+$N\ M$
+$A_1\ A_2\ \cdots\ A_N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $3\le N\le3\times10^5$, $N\le M\le10^9$
+- $1\leq A_i\leq M$ $(1\leq i\leq N)$
+- $A_i$는 서로 다릅니다.
 
 ## 출력
 
-답을 출력하세요.
+답을 한 줄에 출력하세요.
 
 ## 예제
 
@@ -45,6 +51,10 @@ A1 A2 ... AN
 2
 ```
 
+네 점의 좌표는 각각 $P_1\left(-\dfrac{1}{2},\dfrac{\sqrt{3}}{2}\right)$, $P_2(-1,0)$, $P_3\left(-\dfrac{1}{2},-\dfrac{\sqrt{3}}{2}\right)$, $P_4\left(\dfrac{1}{2},-\dfrac{\sqrt{3}}{2}\right)$입니다.
+
+조건을 만족하는 정수 조합은 $(i,j,k)=(1,2,4),(1,3,4)$의 두 개입니다. 예를 들어 $(i,j,k)=(1,2,4)$일 때 삼각형 $P_1P_2P_4$는 $\angle P_1P_2P_4=\dfrac{\pi}{2}$인 직각삼각형입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -60,6 +70,8 @@ A1 A2 ... AN
 0
 ```
 
+조건을 만족하는 정수 조합이 없습니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -74,3 +86,5 @@ A1 A2 ... AN
 ```text
 40
 ```
+
+이 예제와는 별개로, 답은 $32$비트 정수형 범위를 벗어날 수 있습니다.

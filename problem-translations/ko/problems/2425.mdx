@@ -6,21 +6,24 @@ problemId: 10005
 sourceTitle: Power Range GCD
 sourceHtmlSha256: 3fe80c99088b114347da7c51001796edec2d82d0dc37925b764ead76a2197572
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Power Range GCD"
 ---
 
+## 문제 설명
+
 $\gcd(L^L,(L+1)^{L+1},\ldots,R^R)$를 계산하세요.
-
-## 조건
-
-- $1\le L<R\le2\times10^5$
 
 ## 입력
 
 ```text
-L R
+$L\ R$
 ```
+
+## 제한
+
+- $1\le L<R\le2\times10^5$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
@@ -41,3 +44,5 @@ L R
 ```text
 1
 ```
+
+$\gcd(1^1,2^2,3^3)=1$입니다.

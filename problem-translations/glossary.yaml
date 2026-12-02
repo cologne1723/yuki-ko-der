@@ -1207,3 +1207,15 @@ entries:
     forbidden: []
     kind: localized_name
     note: 사용자가 명시한 발음 표기다.
+  - id: flerovi-name
+    source: [フレロビ]
+    preferred: 플레로비
+    forbidden: []
+    kind: person_name
+    note: 사용자가 확정한 표기다. フレロビくん은 플레로비군으로 쓴다.
+  - id: rado-name
+    source: [ラド]
+    preferred: 라도
+    forbidden: []
+    kind: person_name
+    note: 사용자가 확정한 표기다. ラドくん은 라도군으로 쓴다.

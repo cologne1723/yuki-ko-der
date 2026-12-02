@@ -1,0 +1,75 @@
+---
+schemaVersion: 1
+locale: ko
+problemNo: 3823
+problemId: 13735
+sourceTitle: "Make 1"
+sourceHtmlSha256: "2c72cd3fc3cf24c1d683adb5c63480baeb2347c1bdccdffffc4147ffbc9696d3"
+humanReview: []
+machineReview: unreviewed
+title: "Make 1"
+---
+
+## 문제 설명
+
+`0`과 `1`로 이루어진 길이 $N$의 문자열 $S$가 주어집니다. 다음 연산을 반복하여 $S$를 `1`로 만들 수 있는지 판정하세요.
+
+- 연속한 $2$개의 문자 `00`을 선택하여 `1`로 바꿉니다.
+- 연속한 $2$개의 문자 `11`을 선택하여 `0`으로 바꿉니다.
+
+$T$개의 테스트 케이스가 주어지므로 각각에 대해 답을 구하세요.
+
+## 입력
+
+```text
+$T$
+$\mathrm{case}_1$
+$\mathrm{case}_2$
+$\vdots$
+$\mathrm{case}_T$
+```
+
+여기서 $\mathrm{case}_i$는 $i$번째 테스트 케이스를 의미하며, 각 테스트 케이스는 다음 형식으로 주어집니다.
+
+```text
+$N$
+$S$
+```
+
+## 제한
+
+- $1 \leq T \leq 10^5$
+- $1 \leq N \leq 10^5$
+- $T$개의 테스트 케이스에 대한 $N$의 총합은 $2 \times 10^5$ 이하입니다.
+- $T, N$은 정수입니다.
+
+## 출력
+
+각 테스트 케이스에 대해 $S$를 `1`로 만들 수 있다면 `Yes`를, 만들 수 없다면 `No`를 출력하세요.
+
+## 예제
+
+### 예제 1 {file=""}
+
+#### 입력
+
+```text
+3
+4
+1000
+1
+0
+10
+0010001101
+```
+
+#### 출력
+
+```text
+Yes
+No
+Yes
+```
+
+- $1$번째 테스트 케이스에서는 `1000` $\rightarrow$ `110` $\rightarrow$ `00` $\rightarrow$ `1`로 만들 수 있습니다.
+- $2$번째 테스트 케이스에서는 연산을 수행할 수 없습니다.

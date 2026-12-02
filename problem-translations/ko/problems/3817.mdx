@@ -1,0 +1,147 @@
+---
+schemaVersion: 1
+locale: ko
+problemNo: 3817
+problemId: 14198
+sourceTitle: "Turn Signal (All Language)"
+sourceHtmlSha256: "44a548550225ef3001a54804087381ebad6ba8178d0cd0a3b2b44845bc03c438"
+humanReview: []
+machineReview: unreviewed
+title: "Turn Signal (All Language)"
+---
+
+## 문제 설명
+
+TSG 왕국에는 긴 도로가 하나 있습니다. 이 도로는 수직선으로 볼 수 있으며, 각 지점은 실수 좌표로 나타냅니다.
+
+또한 이 도로에는 신호등이 $N$개 있으며, $i$번째 신호등은 좌표 $A_i$에 있습니다.
+
+Alice는 현재 좌표 $0$에 있습니다. Alice는 차를 타고 좌표 $X$까지 곧장 이동하려고 합니다. TSG 왕국의 법률에서는 신호등이 있는 좌표의 거리 $30$ 전부터 신호등이 있는 좌표까지 신호를 보내야 합니다. 즉, 신호등이 좌표 $Y$에 있을 때, Alice가 좌표의 양의 방향으로 이동하고 있다면 좌표 $Y - 30$부터 좌표 $Y$ 사이에서, Alice가 좌표의 음의 방향으로 이동하고 있다면 좌표 $Y + 30$부터 좌표 $Y$ 사이에서 신호를 보내야 합니다.
+
+Alice가 좌표 $X$에 도달할 때까지의 이동 중, 신호를 보내고 있는 구간의 길이의 합을 구하세요.
+
+## 입력
+
+```text
+$N\ X$
+$A_1\ A_2\ \ldots\ A_N$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \leq N \leq 2 \times 10^5$
+- $-10^9 \leq X \leq 10^9$
+- $X \neq 0$
+- $-10^9 \leq A_1 < A_2 < \ldots < A_N \leq 10^9$
+- $A_i \neq 0$
+
+## 출력
+
+답을 한 줄에 출력하세요. 마지막 줄바꿈이나 공백의 유무는 상관없습니다.
+
+## 점수
+
+예상 해답: $78$바이트
+
+<details>
+<summary>점수 계산식</summary>
+
+제출된 소스 코드의 길이가 $x$이고, 이 문제의 예상 해답의 코드 길이가 $y$일 때, 그 소스 코드의 점수는 $\max(500 - x + y, 100) / 2$점입니다.
+
+이 문제의 점수는 이 문제에 제출된 소스 코드의 점수 중 최댓값입니다.
+
+</details>
+
+## 샘플 프로그램 (TypeScript)
+
+<details>
+<summary>상세</summary>
+
+TypeScript로 작성한 해답 예시입니다. 이 코드를 제출하면 $50$점을 얻을 수 있습니다.
+
+```ts
+import {readFileSync} from "fs";
+
+const lines = readFileSync("/dev/stdin", "utf-8").split("\n");
+const [N, X] = lines[0].split(" ").map(Number);
+const A = lines[1].split(" ").map(Number);
+
+if(X < 0) {
+  A.reverse();
+  for(let i = 0; i < N; i++) {
+    A[i] = -A[i];
+  }
+}
+const Y = Math.abs(X);
+let ans = 0;
+let last_A = 0;
+for(const A_i of A) {
+  if(A_i < 0) {
+    continue;
+  }
+  const l = Math.max(last_A, A_i - 30);
+  const r = Math.min(Y, A_i);
+  ans += Math.max(0, r - l);
+  last_A = A_i;
+}
+
+console.log(ans);
+```
+
+</details>
+
+## 예제
+
+### 예제 1 {file=""}
+
+#### 입력
+
+```text
+5 1000
+-2000 -10 100 120 500
+```
+
+#### 출력
+
+```text
+80
+```
+
+양의 방향으로 이동하는 Alice는 좌표 $70$부터 좌표 $120$ 사이, 그리고 좌표 $470$부터 좌표 $500$ 사이에서 신호를 보내야 합니다.
+
+따라서 Alice가 신호를 보내고 있는 거리의 합은 $50 + 30 = 80$이므로 $80$을 출력하세요.
+
+### 예제 2 {file=""}
+
+#### 입력
+
+```text
+5 -1000
+-2000 20 100 120 500
+```
+
+#### 출력
+
+```text
+0
+```
+
+좌표 $20$에 신호등이 있지만, Alice의 진행 방향과 반대이므로 신호를 보낼 필요는 없습니다.
+
+### 예제 3 {file=""}
+
+#### 입력
+
+```text
+7 -1234
+-2345 -1240 -739 -738 -10 24 999
+```
+
+#### 출력
+
+```text
+65
+```
+
+통과하지 않는 신호등에 대해서도 신호를 보내야 합니다.

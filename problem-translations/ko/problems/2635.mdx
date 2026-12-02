@@ -6,16 +6,26 @@ problemId: 10668
 sourceTitle: "MST on Line++ 2"
 sourceHtmlSha256: 4ae6b1c24e47c2a7fa8e081d446adef86c78c5fe014bc23bfebe747c8984eb23
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "MST on Line++ 2"
 ---
 
-순열 $P$에 대해, $\lvert i-j\rvert\le K$인 정점 쌍에 가중치 $\min(A_{P_i},A_{P_j})$인 간선을 잇고 그 외에는 간선을 잇지 않은 그래프의 최소 신장 트리 가중치 합을 $f(P)$라 합니다. 모든 순열에 대한 $f(P)$의 합을 구하세요.
+## 문제 설명
 
-## 조건
+양의 정수 $N,K$와 길이가 $N$인 양의 정수 수열 $A=(A_1,A_2,\dots,A_N)$이 주어집니다.
 
-- $1\le K<N\le2\times10^5$
-- $1\le A_i\le10^9$
+$(1,2,\dots,N)$의 순열 $P=(P_1,P_2,\dots,P_N)$에 대해 다음 「문제 MST on Line 2」의 답을 $f(P)$라고 합니다.
+
+> **문제 MST on Line 2**
+>
+> 정점에 $1$부터 $N$까지 번호가 붙은, 정점 수가 $N$인 가중치 무방향 그래프 $G$가 있습니다. $1\leq i\lt j\leq N$을 만족하는 모든 정수 쌍 $(i,j)$에 대해 다음이 성립합니다.
+>
+> - $j-i\leq K$이면 정점 $i$와 정점 $j$ 사이에 간선이 존재하며, 그 가중치는 $\min(A_{P_i},A_{P_j})$입니다.
+> - $j-i\gt K$이면 정점 $i$와 정점 $j$ 사이에 간선이 존재하지 않습니다.
+>
+> $G$의 최소 신장 트리의 간선 가중치 합을 구하세요.
+
+$(1,2,\dots,N)$의 모든 순열 $P=(P_1,P_2,\dots,P_N)$에 대한 $f(P)$의 합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
 ## 입력
 
@@ -24,9 +34,14 @@ $N\ K$
 $A_1\ A_2\ \cdots\ A_N$
 ```
 
+## 제한
+
+- $1\le K<N\le2\times10^5$
+- $1\le A_i\le10^9$
+
 ## 출력
 
-합을 $998244353$으로 나눈 나머지를 출력하세요.
+답을 출력하세요.
 
 ## 예제
 

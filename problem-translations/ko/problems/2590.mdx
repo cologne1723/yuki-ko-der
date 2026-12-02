@@ -6,16 +6,15 @@ problemId: 10373
 sourceTitle: "100000 Days of Christmas"
 sourceHtmlSha256: 6421d9d080babfc1fbdcad36a4cececd797eedbf762639d2bb15407e113c5d80
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "100000 Days of Christmas"
 ---
 
-2023년 크리스마스부터 $N$일 동안 매일 선물을 보냅니다. $i$번째 선물에는 문자열 $S_i$가 $i$개 들어 있고, $i\ge2$이면 전날 선물의 모든 물건도 더해집니다. 최종적으로 각 선물 이름을 몇 개 받는지 구하세요.
+## 문제 설명
 
-## 조건
+magurofly군은 2023년 크리스마스부터 $N$일 동안 매일 p進大好きbot씨에게 선물을 보냅니다. $i$일째에 보내는 선물은 $S_i$가 $i$개이며, $i\ge2$이면 여기에 $i-1$일째에 보낸 선물 전부를 더합니다.
 
-- $1\le N\le10^5$
-- 각 문자열 길이는 $1$ 이상 $100$ 이하이며 전체 길이는 $10^6$ 이하입니다.
+최종적으로 p進大好きbot씨가 각각의 선물을 몇 개 받는지 구하세요.
 
 ## 입력
 
@@ -23,13 +22,28 @@ title: "100000 Days of Christmas"
 $N$
 $S_1$
 $S_2$
-\vdots
+$\vdots$
 $S_N$
 ```
 
+## 제한
+
+- $N$은 정수입니다.
+- $1\le N\le10^5$
+- $S_i$는 [ASCII 코드](https://ja.wikipedia.org/wiki/ASCII)가 `0x20` 이상 `0x7e` 이하인 문자로 이루어진 문자열입니다.
+- $S_i$의 마지막 문자는 공백이 아닙니다.
+- $1\le |S_i|\le100$
+- $\sum_i |S_i|\le10^6$
+
+---
+
+C++에서 `cin >>`로 문자열을 입력받으면 공백에서 끊긴다는 점에 주의하세요.
+
 ## 출력
 
-선물 이름을 ASCII 사전순으로 정렬하고, 각 이름의 개수와 이름을 공백으로 출력하세요.
+받은 선물이 총 $K$**종류**라면 $K$줄을 출력하세요.
+
+선물 이름을 사전순(오름차순)으로 정렬했을 때 $k$번째 이름을 $P_k$, 선물로 $P_k$를 받은 개수를 $C_k$라고 합니다.
 
 <details>
 <summary>사전순이란?</summary>
@@ -42,6 +56,8 @@ $S_N$
 대부분의 주요 프로그래밍 언어에는 문자열을 사전순으로 정렬하는 함수가 있습니다. 자세한 내용은 각 언어의 참고 문서를 확인하세요.
 
 </details>
+
+$k=1,2,\ldots,K$에 대해 $k$번째 줄에 $C_k$와 $P_k$를 공백으로 구분하여 출력하세요.
 
 ## 예제
 
@@ -70,6 +86,16 @@ joyacon
 7 joyacon
 15 yukicoder
 ```
+
+각 날짜에 받은 선물은 다음과 같습니다.
+
+1. `Div. 2` $\times1$
+2. `Div. 2` $\times1$, `ECR` $\times2$
+3. `Div. 2` $\times1$, `ECR` $\times2$, `Petrozavodsk Contest` $\times3$
+4. `Div. 2` $\times5$, `ECR` $\times2$, `Petrozavodsk Contest` $\times3$
+5. `Div. 2` $\times5$, `ECR` $\times2$, `Petrozavodsk Contest` $\times3$, `yukicoder` $\times5$
+6. `ABC` $\times6$, `Div. 2` $\times5$, `ECR` $\times2$, `Petrozavodsk Contest` $\times3$, `yukicoder` $\times5$
+7. `ABC` $\times6$, `Div. 2` $\times5$, `ECR` $\times2$, `Petrozavodsk Contest` $\times3$, `joyacon` $\times7$, `yukicoder` $\times5$
 
 ### 예제 2 {file=""}
 

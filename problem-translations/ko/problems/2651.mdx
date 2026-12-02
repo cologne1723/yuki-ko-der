@@ -6,16 +6,32 @@ problemId: 10045
 sourceTitle: "[Cherry 6th Tune B] $\\mathbb{C}$omplex комбинат"
 sourceHtmlSha256: 0331446b9dc97beaad95c1e6fa419aef8812be5e55025ff7cd04149eeb5aba7d
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "[Cherry 6th Tune B] $\\mathbb{C}$omplex 조합"
 ---
 
-복소수 $z_i=x_i+y_i\sqrt{-1}$가 주어집니다. $S=\sum_{i<j}\left\lvert z_i/z_j-z_j/z_i\right\rvert^2$를 $998244353$으로 계산하세요.
+## 문제 설명
 
-## 조건
+이 문제에서는 [허수 단위](https://ja.wikipedia.org/wiki/%E8%99%9A%E6%95%B0%E5%8D%98%E4%BD%8D)를 $\sqrt{-1}$로 씁니다.
 
-- $1\le T\le10^5$, 모든 테스트 케이스에서 $N$의 합은 $3\times10^5$ 이하입니다.
-- $2\le N\le3\times10^5$, $\lvert x_i\rvert,\lvert y_i\rvert\le2\times10^4$, $z_i\ne0$
+복소수 $N$개 $z_1,\dots,z_N$이 있습니다. 각 $i=1,2,\dots,N$에 대해 $z_i=x_i+y_i\sqrt{-1}$이며, $x_i,y_i$는 정수이고 $z_i\ne0$입니다.
+
+$S:=\sum_{i=1}^{N-1}\sum_{j=i+1}^N\left|\dfrac{z_i}{z_j}-\dfrac{z_j}{z_i}\right|^2$로 정의하면 $S$가 유리수임을 증명할 수 있습니다. $S\pmod{998\,244\,353}$을 구하세요.
+
+복소수 $w$에 대해 $\left|w\right|$는 $w$의 [복소수로서의 절댓값](https://ja.wikipedia.org/wiki/%E8%A4%87%E7%B4%A0%E6%95%B0%E3%81%AE%E7%B5%B6%E5%AF%BE%E5%80%A4)을 뜻합니다.
+
+**$T$개의 테스트 케이스에 대해 답하세요.**
+
+### 참고
+
+이 문제의 제한 아래에서는 다음 조건을 만족하는 정수 $A,B$가 존재합니다.
+
+- $A$는 $998\,244\,353$의 배수가 아닙니다.
+- $A\times S=B$입니다.
+
+이때 $A\times C\equiv B\pmod{998\,244\,353}$을 만족하는 $0$ 이상 $998\,244\,353$ 미만의 정수 $C$가 유일하게 존재하며, $S\pmod{998\,244\,353}:=C$로 정의합니다.
+
+조건을 만족하는 $A,B$는 여러 가지지만, $C$는 $A,B$의 선택과 무관하게 $S$만으로 결정됩니다.
 
 ## 입력
 
@@ -37,9 +53,18 @@ $\vdots$
 $x_N\ y_N$
 ```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le T\le10^5$
+- 각 테스트 케이스에서 $2\le N\le3\times10^5$
+- $-2\times10^4\le x_i\le2\times10^4,\ -2\times10^4\le y_i\le2\times10^4$ ($1\le i\le N$)
+- $z_i\ne0$ ($1\le i\le N$)
+- 모든 테스트 케이스의 $N$의 합은 $3\times10^5$ 이하입니다.
+
 ## 출력
 
-각 답을 한 줄에 출력하세요.
+$T$줄에 걸쳐 $t$번째 줄에 $t$번째 테스트 케이스의 답을 출력하세요. 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -71,6 +96,16 @@ $x_N\ y_N$
 0
 106880605
 ```
+
+첫 번째 테스트 케이스에서는 $z_1=1+\sqrt{-1},z_2=2,z_3=1+2\sqrt{-1}$이며 다음이 성립합니다.
+
+- $\left|\dfrac{z_1}{z_2}-\dfrac{z_2}{z_1}\right|^2=\left|-\dfrac{1}{2}+\dfrac{3}{2}\sqrt{-1}\right|^2=\dfrac{5}{2}$
+- $\left|\dfrac{z_1}{z_3}-\dfrac{z_3}{z_1}\right|^2=\left|-\dfrac{9}{10}-\dfrac{7}{10}\sqrt{-1}\right|^2=\dfrac{13}{10}$
+- $\left|\dfrac{z_2}{z_3}-\dfrac{z_3}{z_2}\right|^2=\left|-\dfrac{1}{10}-\dfrac{9}{5}\sqrt{-1}\right|^2=\dfrac{13}{4}$
+
+따라서 $S=\dfrac{5}{2}+\dfrac{13}{10}+\dfrac{13}{4}=\dfrac{141}{20}$입니다. $20\times S=141$이고 $20\times149\,736\,660\equiv141\pmod{998\,244\,353}$이므로 $S\pmod{998\,244\,353}=149\,736\,660$입니다.
+
+두 번째 테스트 케이스에서는 $z_1=z_2=4-6\sqrt{-1}$이므로 $S=0$입니다.
 
 ### 예제 2 {file="0_Sample_2.txt"}
 

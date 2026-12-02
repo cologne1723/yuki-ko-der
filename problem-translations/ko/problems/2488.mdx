@@ -6,27 +6,38 @@ problemId: 10198
 sourceTitle: Mod Sum Maximization
 sourceHtmlSha256: f6a3487a14cd6480f8409bb66c051636c9eb47f6a7f5cff4f2e7212410c5b11d
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Mod Sum Maximization"
 ---
 
-서로 다른 양의 정수열 $A$를 자유롭게 재배열해 $B$를 만듭니다. $B_{N+1}=B_1$로 두고 점수 $\sum_{i=1}^N(B_i\bmod B_{i+1})$의 최댓값을 구하세요.
+## 문제 설명
 
-## 조건
+길이 $N$의 양의 정수 수열 $A=(A_1,A_2,\ldots,A_N)$가 주어집니다. **모든 원소는 서로 다릅니다.**
 
-- $2\le N\le3\times10^5$
-- $1\le A_1<\cdots<A_N\le10^6$
+$A$를 자유롭게 재배열해 수열 $B=(B_1,B_2,\ldots,B_N)$를 만들 수 있습니다. 수열 $B$의 **점수**는 다음과 같습니다.
+
+$\displaystyle\sum_{i=1}^N \left(B_i \bmod B_{i+1}\right)$
+
+여기서 $x\bmod y$는 $x$를 $y$로 나눈 나머지이며, $B_{N+1}=B_1$입니다.
+
+$B$를 적절히 재배열했을 때 **점수**의 최댓값을 구하세요.
 
 ## 입력
 
 ```text
-N
-A1 A2 ... AN
+$N$
+$A_1\ A_2\ \ldots\ A_N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le N\le3\times10^5$
+- $1\le A_1<A_2<\cdots<A_N\le10^6$
 
 ## 출력
 
-점수의 최댓값을 출력하세요.
+점수의 최댓값을 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -45,6 +56,12 @@ A1 A2 ... AN
 3
 ```
 
+예를 들어 $B=(1,2,3)$일 때 점수는 다음과 같습니다.
+
+$(B_1 \bmod B_2) + (B_2 \bmod B_3) + (B_3 \bmod B_1) = (1 \bmod 2) + (2 \bmod 3) + (3 \bmod 1) = 1 + 2 + 0 = 3$.
+
+점수를 $4$ 이상으로 만들 수 없으므로 $3$을 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -59,6 +76,12 @@ A1 A2 ... AN
 ```text
 9
 ```
+
+예를 들어 $B=(9,5,3)$일 때 점수는 다음과 같습니다.
+
+$(B_1 \bmod B_2) + (B_2 \bmod B_3) + (B_3 \bmod B_1) = (9 \bmod 5) + (5 \bmod 3) + (3 \bmod 9) = 4 + 2 + 3 = 9$.
+
+점수를 $10$ 이상으로 만들 수 없으므로 $9$를 출력합니다.
 
 ### 예제 3 {file=""}
 

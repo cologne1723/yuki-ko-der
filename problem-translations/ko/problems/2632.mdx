@@ -6,33 +6,52 @@ problemId: 10678
 sourceTitle: "Center of Three Points in Lp Norm"
 sourceHtmlSha256: 6a92702859ccee758551ba3f6a59ac1512d40c180e5ed18d844f07faf7ed3973
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Center of Three Points in Lp Norm"
 ---
 
-평면의 일직선 위에 있지 않은 세 점 $\boldsymbol a,\boldsymbol b,\boldsymbol c$와 실수 $p>1$이 주어집니다. 세 점까지의 $L_p$ 노름 거리가 모두 같은 유일한 점 $\boldsymbol o$를 구하세요.
+## 문제 설명
+
+평면의 일직선 위에 있지 않은 세 점 $\boldsymbol a,\boldsymbol b,\boldsymbol c\in\mathbb R^2$와 실수 $p>1$이 주어집니다. $\lVert\boldsymbol a-\boldsymbol o\rVert_p=\lVert\boldsymbol b-\boldsymbol o\rVert_p=\lVert\boldsymbol c-\boldsymbol o\rVert_p$를 만족하는 점 $\boldsymbol o\in\mathbb R^2$는 유일하게 존재함을 보일 수 있습니다. 이 점을 구하세요.
 
 <details>
 <summary>$L_p$ 노름 $\lVert\cdot\rVert_p$이란?</summary>
 
-$\boldsymbol v=(v_x,v_y)\in\mathbb R^2$에 대해 $\lVert\boldsymbol v\rVert_p:=\sqrt[p]{|v_x|^p+|v_y|^p}$로 정의되는 함수를 $\mathbb R^2$ 위의 $L_p$ 노름이라고 합니다.
+$\boldsymbol v=(v_x,v_y)\in\mathbb R^2$에 대해 $\lVert\boldsymbol v\rVert_p:=\sqrt[p]{|v_x|^p+|v_y|^p}$로 정의되는 함수를 **$\mathbb R^2$ 위의 $L_p$ 노름**이라고 합니다.
 
 </details>
 
-## 조건
-
-- $1<p\le10$, $p$는 소수 둘째 자리까지 주어집니다.
-- 입력 좌표의 절댓값은 $10^6$ 이하입니다.
-
 ## 입력
 
+$\boldsymbol a=(a_x,a_y),\boldsymbol b=(b_x,b_y),\boldsymbol c=(c_x,c_y)$라 할 때 입력은 다음 형식으로 주어집니다.
+
 ```text
-$p$ $a_x$ $a_y$ $b_x$ $b_y$ $c_x$ $c_y$
+$p$
+$a_x\ a_y$
+$b_x\ b_y$
+$c_x\ c_y$
 ```
+
+## 제한
+
+- $a_x,a_y,b_x,b_y,c_x,c_y$는 정수입니다.
+- $1<p\le10$
+- $p$는 소수 둘째 자리까지로 표현할 수 있으며, 소수 둘째 자리까지 주어집니다.
+- $|a_x|,|a_y|,|b_x|,|b_y|,|c_x|,|c_y|\le10^6$
+- $\boldsymbol a,\boldsymbol b,\boldsymbol c$는 일직선 위에 있지 않습니다. 즉, $(b_x-a_x)(c_y-a_y)\ne(b_y-a_y)(c_x-a_x)$입니다.
+- 답 $\boldsymbol o=(o_x,o_y)$는 $|o_x|,|o_y|\le10^6$을 만족합니다.
 
 ## 출력
 
-점 $\boldsymbol o=(o_x,o_y)$를 출력하세요.
+점 $\boldsymbol o=(o_x,o_y)$를 다음 형식으로 출력하세요.
+
+```text
+$o_x\ o_y$
+```
+
+$o_x,o_y$ 모두 채점용 정답과의 오차가 $10^{-6}\times\max\lbrace|a_x|,|a_y|,|b_x|,|b_y|,|c_x|,|c_y|,|o_x|,|o_y|\rbrace$ 이하이면 정답으로 처리됩니다.
+
+채점용 정답과 실제 값의 오차는 $10^{-9}\times\max\lbrace|a_x|,|a_y|,|b_x|,|b_y|,|c_x|,|c_y|,|o_x|,|o_y|\rbrace$ 이하임이 보장됩니다.
 
 ## 예제
 
@@ -52,6 +71,8 @@ $p$ $a_x$ $a_y$ $b_x$ $b_y$ $c_x$ $c_y$
 ```text
 0.8333333333333333 0.8333333333333333
 ```
+
+$p=2$이면 유클리드 노름이므로 삼각형 $abc$의 외심을 구하는 문제입니다. 세 점 $(0,0),(1,2),(2,1)$로 이루어진 삼각형의 외심은 $(\frac56,\frac56)$입니다.
 
 ### 예제 2 {file=""}
 

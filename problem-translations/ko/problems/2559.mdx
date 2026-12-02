@@ -6,17 +6,15 @@ problemId: 10245
 sourceTitle: "眩しい数直線"
 sourceHtmlSha256: d090ce79b9a1a4d10e93f4f2ac50664be88415689ee0c4b16728aa53dfc596c1
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "눈부신 수직선"
 ---
 
-수직선 위에 $N$개의 가로등이 있습니다. $i$번째 가로등은 좌표 $A_i$에 있고 밝기는 $B_i$입니다. 좌표 $x$에서 이 가로등의 밝기는 $\max(B_i-\lvert x-A_i\rvert,0)$입니다. 좌표의 눈부심은 그 좌표에서 모든 가로등 밝기의 최댓값입니다.
+## 문제 설명
 
-## 조건
+수직선 위에 $N$개의 가로등이 있습니다. $i$번째 가로등은 좌표 $A_i$에 있고 밝기는 $B_i$입니다. $(1\le i\le N)$ 좌표 $x$에서 이 가로등의 밝기는 $\max(B_i-\lvert x-A_i\rvert,0)$입니다. 좌표의 눈부심은 그 좌표에서 모든 가로등 밝기의 최댓값입니다.
 
-- $1\le N,X\le1000$
-- $1\le A_i\le X$, $1\le B_i\le1000$
-- 입력은 모두 정수입니다.
+좌표 $j$의 눈부심을 구하세요. $(1\le j\le X)$
 
 ## 입력
 
@@ -28,9 +26,19 @@ $\vdots$
 $A_N\ B_N$
 ```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N,X\le1\,000$
+- $1\le A_i\le X$, $1\le B_i\le1\,000$
+
 ## 출력
 
-좌표 $j$의 눈부심을 $L_j$라 할 때, $L_1\ L_2\dots L_X$를 공백으로 출력하세요.
+좌표 $x$의 눈부심을 $L_x$라 할 때, 좌표 $1$부터 $X$까지의 눈부심을 공백으로 구분하여 출력하세요.
+
+```text
+$L_1\ L_2\dots L_X$
+```
 
 ## 예제
 

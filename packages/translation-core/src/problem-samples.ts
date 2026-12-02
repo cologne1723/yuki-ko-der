@@ -105,7 +105,7 @@ function tableSampleCells(sample: Element): Set<Element> {
     const header = rows.find((row) => row.querySelector(":scope > th"));
     if (!header) continue;
     const columns = [...header.children].flatMap((cell, index) =>
-      /^(?:(?:Player|플레이어)\s+[A-Z]\s+|(?:Alice|Bob)\s*(?:の|의)\s*|(?:プログラム側の|ジャッジ側の|プログラムによる|ジャッジから与えられる|プログラムからの|プログラムの))?(?:入力|出力|입력|출력|input|output)$/iu.test(
+      /^(?:(?:Player|플레이어)\s+[A-Z]\s+|(?:Alice|Bob)\s*(?:の|의)\s*|(?:プログラム側の|ジャッジ側の|プログラムによる|ジャッジから与えられる|ジャッジからの|プログラムからの|プログラムの|あなたの|ジャッジの|解答プログラムの))?(?:入力|出力|입력|출력|input|output)$/iu.test(
         (cell.textContent ?? "").replace(/\$~\$/gu, "").trim(),
       )
         ? [index]
@@ -115,11 +115,23 @@ function tableSampleCells(sample: Element): Set<Element> {
       if (row.children.length !== header.children.length) continue;
       for (const index of columns) {
         const cell = row.children[index];
-        if (
-          cell.tagName === "TD" &&
-          (cell.textContent?.trim() || cell.querySelector("pre,code"))
-        )
-          cells.add(cell);
+        if (cell.tagName !== "TD") continue;
+        const trimmed = cell.textContent?.trim() ?? "";
+        const hasPayloadNode = Boolean(cell.querySelector("pre,code"));
+        const isBlankDash =
+          !hasPayloadNode &&
+          trimmed === "—" &&
+          columns.some((other) => {
+            if (other === index) return false;
+            const sibling = row.children[other];
+            const siblingText = sibling?.textContent?.trim() ?? "";
+            return (
+              sibling?.tagName === "TD" &&
+              (Boolean(sibling.querySelector("pre,code")) ||
+                (siblingText !== "" && siblingText !== "—"))
+            );
+          });
+        if (!isBlankDash && (trimmed || hasPayloadNode)) cells.add(cell);
       }
     }
   }
@@ -292,6 +304,24 @@ function paragraphSampleSection(
   ) {
     const elements = [...block.querySelectorAll(":scope > pre")];
     if (elements.length) result.push({ name: "出力例", file: "", elements });
+  }
+  // No. 5026 puts an unnumbered sample directly under <h4>サンプル</h4>
+  // starting with <p>入力</p><pre>...</pre><p>出力</p><pre>...</pre> and no .sample wrapper.
+  if (
+    !result.length &&
+    !block.querySelector(".sample") &&
+    block.querySelector(":scope > h4")?.textContent?.trim() === "サンプル" &&
+    block.children[1]?.matches("p") &&
+    /^(?:入力|出力)$/u.test(block.children[1].textContent?.trim() ?? "")
+  ) {
+    const elements = [...block.querySelectorAll(":scope > pre")].filter(
+      (pre) =>
+        pre.previousElementSibling?.matches("p") &&
+        /^(?:入力|出力)$/u.test(
+          pre.previousElementSibling.textContent?.trim() ?? "",
+        ),
+    );
+    if (elements.length) result.push({ name: "サンプル", file: "", elements });
   }
   // No. 5003 labels each interactive output with a text-node turn number.
   // Require that explicit adjacent label; unrelated worked PREs are not IO.

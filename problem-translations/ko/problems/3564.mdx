@@ -6,7 +6,7 @@ problemId: 13384
 sourceTitle: "Awkward Timing"
 sourceHtmlSha256: "a48c15b740a5d24fffdd3dd9973eb42c299a95e7661a64eb10545385674d187c"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Awkward Timing"
 ---
 
@@ -40,19 +40,15 @@ $\vdots$
 $u_M\ v_M\ t_M$
 ```
 
-$1$번째 줄에 지점의 수 $N$, 도로의 수 $M$, 행사 시작 간격 $K$가 공백으로 구분되어 주어집니다.
-
-이후 $M$개의 줄에 $i$번째 도로가 연결하는 지점 $u_i$, $v_i$와 통과하는 데 걸리는 시간 $t_i$가 공백으로 구분되어 주어집니다.
-
 ## 제한
 
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $2 \le N \le 2\times 10^5$
 - $1 \le M \le 2\times 10^5$
 - $1 \le K \le 10^{18}$
 - $1 \le u_i, v_i \le N$
 - $1 \le t_i \le 10^{18}$
 - 지점 $1$에서 몇 개의 도로를 통과하면 모든 지점에 도달할 수 있습니다.
-- 입력은 모두 정수입니다.
 
 이 문제에는 부분점이 설정되어 있습니다.
 
@@ -94,6 +90,8 @@ $1$번째 줄에 지점의 수 $N$, 도로의 수 $M$, 행사 시작 간격 $K$�
 
 ![입력 예제 1의 그림](../images/3564/1.png)
 
+그림의 ‘出町柳駅’은 데마치야나기역을 뜻합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -120,6 +118,8 @@ $1 \rightarrow 2 \rightarrow 1 \rightarrow 2$로 이동한 뒤 입장하면 어�
 데마치야나기역에서 교토대까지는 생각보다 멉니다.
 
 ![입력 예제 2의 그림](../images/3564/2.png)
+
+그림의 ‘出町柳駅’은 데마치야나기역을 뜻합니다.
 
 ### 예제 3 {file=""}
 

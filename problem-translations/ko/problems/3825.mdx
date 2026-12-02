@@ -1,0 +1,136 @@
+---
+schemaVersion: 1
+locale: ko
+problemNo: 3825
+problemId: 14256
+sourceTitle: "Jump"
+sourceHtmlSha256: "deb206df4d9665d8dedd7052fe02c68a216df4d19f39b227e0f6fe5511ba6017"
+humanReview: []
+machineReview: unreviewed
+title: "Jump"
+---
+
+## 문제 설명
+
+번호가 $1, 2, \ldots, N$인 $N$개의 정점으로 이루어진 트리 $T$가 주어집니다. $i = 1, 2, \ldots, N-1$에 대해 $i$번째 간선은 정점 $U_i$와 정점 $V_i$를 잇습니다. 정점 $u$에서 정점 $v$로 이동하기 위해 지나야 하는 간선의 최소 개수를 $\mathrm{dist}(u, v)$라고 합니다.
+
+이 트리를 이용해 Alice와 Bob이 게임을 $Q$번 진행합니다. $i$번째 게임에서는 정점 $A_i, B_i$ $(2 \leq A_i \leq N, 2 \leq B_i \leq N)$가 지정됩니다.
+
+처음에 Alice는 자신의 말을 정점 $A_i$에, Bob은 자신의 말을 정점 $B_i$에 둡니다. Alice부터 시작하여 다음 조작을 번갈아 반복합니다.
+
+- 자신의 말이 정점 $x$에, 상대의 말이 정점 $y$에 있다고 할 때, $\mathrm{dist}(x, v) \leq \mathrm{dist}(y, v)$를 만족하는 정점 $v$로 자신의 말을 옮깁니다. 단, $v=x$로 해도 됩니다.
+
+먼저 정점 $1$에 자신의 말을 둔 쪽이 승리합니다. 이때 Alice와 Bob 중 어느 한쪽은 상대가 어떤 조작을 하더라도 적절히 조작하면 유한 번의 조작으로 반드시 승리할 수 있음을 증명할 수 있습니다.
+
+$Q$번의 게임 각각에서 어느 쪽이 반드시 승리할 수 있는지 판정하세요.
+
+## 입력
+
+```text
+$N$
+$U_1\ V_1$
+$U_2\ V_2$
+$\vdots$
+$U_{N-1}\ V_{N-1}$
+$Q$
+$A_1\ B_1$
+$A_2\ B_2$
+$\vdots$
+$A_Q\ B_Q$
+```
+
+## 제한
+
+- $2 \leq N \leq 2 \times 10^5$
+- $1 \leq U_i < V_i \leq N$ $(1 \leq i \leq N-1)$
+- 주어지는 그래프는 트리입니다.
+- $1 \leq Q \leq 2 \times 10^5$
+- $2 \leq A_i \leq N$ $(1 \leq i \leq Q)$
+- $2 \leq B_i \leq N$ $(1 \leq i \leq Q)$
+- 입력으로 주어지는 모든 수는 정수입니다.
+
+## 출력
+
+$Q$줄에 걸쳐 출력하세요.
+
+$i$번째 줄에는 $i$번째 게임에서 Alice가 반드시 승리할 수 있으면 `Alice`를, Bob이 반드시 승리할 수 있으면 `Bob`을 한 줄에 출력하세요.
+
+## 예제
+
+### 예제 1 {file="01_sample_01.txt"}
+
+#### 입력
+
+```text
+5
+1 2
+2 3
+2 4
+3 5
+1
+5 4
+```
+
+#### 출력
+
+```text
+Bob
+```
+
+게임은 $1$번 진행됩니다. 이 게임은 예를 들어 다음과 같이 진행됩니다.
+
+- 처음에 Alice는 정점 $5$에, Bob은 정점 $4$에 말을 두고 있습니다.
+- $\mathrm{dist}(5, 3) = 1 \leq 2 = \mathrm{dist}(4, 3)$을 만족하므로 Alice가 정점 $5$에서 정점 $3$으로 말을 옮깁니다.
+- $\mathrm{dist}(4, 1) = 2 \leq 2 = \mathrm{dist}(3, 1)$을 만족하므로 Bob이 정점 $4$에서 정점 $1$로 말을 옮깁니다.
+- Bob이 정점 $1$로 말을 옮겼으므로 Bob이 승리합니다.
+
+이 진행에서 서로 최적으로 행동하고 있다고는 할 수 없음에 주의하세요.
+
+Alice가 어떻게 행동하더라도 Bob이 승리할 수 있으므로 `Bob`을 출력합니다.
+
+### 예제 2 {file="01_sample_02.txt"}
+
+#### 입력
+
+```text
+2
+1 2
+1
+2 2
+```
+
+#### 출력
+
+```text
+Alice
+```
+
+$\mathrm{dist}(2, 1) \leq \mathrm{dist}(2, 1)$이므로 Alice는 첫 번째 조작에서 정점 $1$로 말을 옮길 수 있습니다.
+
+### 예제 3 {file="01_sample_03.txt"}
+
+#### 입력
+
+```text
+5
+1 2
+2 3
+1 4
+4 5
+5
+3 5
+5 2
+5 4
+2 4
+4 3
+```
+
+#### 출력
+
+```text
+Alice
+Bob
+Bob
+Alice
+Alice
+```

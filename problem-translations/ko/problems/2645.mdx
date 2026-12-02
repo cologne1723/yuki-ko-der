@@ -6,15 +6,13 @@ problemId: 10659
 sourceTitle: "Sum of Divisors?"
 sourceHtmlSha256: 791ece2928f18da25af099984e66e56cc4676ecedafabcca32222ca4d6bfb907
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sum of Divisors?"
 ---
 
-양의 정수 $n$의 양의 약수 개수를 $d(n)$이라 합니다. $\sum_{k=1}^N d(k)/k$를 구하세요.
+## 문제 설명
 
-## 조건
-
-- $1\le N\le10^{12}$
+양의 정수 $n$의 양의 약수 개수를 $d(n)$이라 합니다. 양의 정수 $N$이 주어질 때 $\sum_{k=1}^N\frac{d(k)}{k}$를 구하세요.
 
 ## 입력
 
@@ -22,9 +20,13 @@ title: "Sum of Divisors?"
 $N$
 ```
 
+## 제한
+
+- $1\le N\le10^{12}$
+
 ## 출력
 
-답을 절대 또는 상대 오차 $10^{-6}$ 이하로 출력하세요.
+$\sum_{k=1}^N\frac{d(k)}{k}$의 값을 출력하세요. 출력값과 채점 기준값의 상대 오차 또는 절대 오차가 $10^{-6}$ 이하이면 정답으로 인정됩니다. 채점 기준값과 참값의 절대 오차 또는 상대 오차는 $10^{-32}$ 이하임이 보장됩니다.
 
 ## 예제
 
@@ -41,6 +43,17 @@ $N$
 ```text
 4.483333333333333
 ```
+
+$d(k)/k$는 $k=1,2,\dots$의 순서대로 다음과 같습니다.
+
+- $\frac{d(1)}{1}=1$
+- $\frac{d(2)}{2}=1$
+- $\frac{d(3)}{3}=\frac{2}{3}$
+- $\frac{d(4)}{4}=\frac{3}{4}$
+- $\frac{d(5)}{5}=\frac{2}{5}$
+- $\frac{d(6)}{6}=\frac{2}{3}$
+
+이들을 모두 더한 $269/60=4.48333\cdots$를 출력합니다.
 
 ### 예제 2 {file=""}
 

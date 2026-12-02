@@ -6,24 +6,36 @@ problemId: 9562
 sourceTitle: Sum of Products of Sums
 sourceHtmlSha256: a4f40036acb03489c1eb00fe00a64a57137f1bb1b6e504cbae4ceb6027bf0882
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sum of Products of Sums"
 ---
 
-$H\times W$ 격자에 음이 아닌 정수를 써서 각 행의 합이 $A_i$ 이상 $B_i$ 이하가 되게 합니다. 각 열 합을 $S_j$라 할 때, 모든 가능한 작성 방법에 대한 $S_1S_2\cdots S_W$의 합을 $998244353$으로 나눈 나머지를 구하세요.
+## 문제 설명
+
+$H$행 $W$열의 격자가 있습니다. 각 칸에 음이 아닌 정수를 하나씩 써서, $i$번째 행의 합이 $A_i$ 이상 $B_i$ 이하가 되게 합니다 $(i=1,2,\dots,H)$.
+
+$j$번째 열의 합을 $S_j$라고 할 때, 이 작성 방법의 **점수**를 $S_1,S_2,\dots,S_W$의 곱 $S_1S_2\cdots S_W$로 정의합니다. 가능한 모든 작성 방법의 점수 합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
 ## 입력
 
 ```text
-H W
-A1 B1
-...
-AH BH
+$H\ W$
+$A_1\ B_1$
+$A_2\ B_2$
+$\vdots$
+$A_H\ B_H$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq H\leq 1\,000$
+- $1\leq W\leq 1\,000$
+- $0\leq A_i\leq B_i\leq 10^9$
 
 ## 출력
 
-답을 출력하세요.
+답을 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -43,6 +55,30 @@ AH BH
 10
 ```
 
+가능한 작성 방법은 다음 $10$가지입니다.
+
+$\begin{array}{|c|c|}\hline 0&1\\\hline 0&1\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 0&1\\\hline 0&2\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 0&1\\\hline 1&0\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 0&1\\\hline 1&1\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 0&1\\\hline 2&0\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 1&0\\\hline 0&1\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 1&0\\\hline 0&2\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 1&0\\\hline 1&0\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 1&0\\\hline 1&1\\\hline\end{array}$
+
+$\begin{array}{|c|c|}\hline 1&0\\\hline 2&0\\\hline\end{array}$
+
+각 점수는 $0,0,1,2,2,1,2,0,2,0$이며, 합은 $10$입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -59,6 +95,8 @@ AH BH
 ```text
 725318175
 ```
+
+$998\,244\,353$으로 나눈 나머지를 출력해야 합니다.
 
 ### 예제 3 {file=""}
 

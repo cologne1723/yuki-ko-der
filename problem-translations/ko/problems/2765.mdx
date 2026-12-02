@@ -6,32 +6,31 @@ problemId: 10938
 sourceTitle: "Cross Product"
 sourceHtmlSha256: "76a3f72bf3ef15f6c43fc8a0490b1981eb61a2a19247a54a8ee88e4ba10223fa"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Cross Product"
 ---
 
-## 문제
+## 문제 설명
 
-3차원 벡터 `A=(A_x,A_y,A_z)`, `B=(B_x,B_y,B_z)`가 주어집니다. 외적
+$3$차원 벡터 $A=(A_x,A_y,A_z)$, $B=(B_x,B_y,B_z)$가 주어집니다. 외적 $C=A\times B$를 구하세요.
 
-`A×B=(A_yB_z-A_zB_y, A_zB_x-A_xB_z, A_xB_y-A_yB_x)`
-
-을 구하세요.
-
-## 제약
-
-- 각 성분은 `-3×10^4` 이상 `3×10^4` 이하입니다.
+외적은 $A\times B=(A_yB_z-A_zB_y,A_zB_x-A_xB_z,A_xB_y-A_yB_x)$로 나타냅니다.
 
 ## 입력
 
 ```text
-A_x A_y A_z
-B_x B_y B_z
+$A_x\ A_y\ A_z$
+$B_x\ B_y\ B_z$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $-3\times10^4\leq A_x,A_y,A_z,B_x,B_y,B_z\leq3\times10^4$
 
 ## 출력
 
-외적의 세 성분을 공백으로 출력하세요.
+$C=(C_x,C_y,C_z)$일 때 $C_x,C_y,C_z$를 순서대로 공백으로 구분하여 출력하세요. 마지막에 개행을 출력하세요.
 
 ## 예제
 
@@ -49,6 +48,8 @@ B_x B_y B_z
 ```text
 -27 5 19
 ```
+
+$C_x=A_yB_z-A_zB_y=1\times1-4\times7=-27$, $C_y=A_zB_x-A_xB_z=4\times2-3\times1=5$, $C_z=A_xB_y-A_yB_x=3\times7-1\times2=19$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

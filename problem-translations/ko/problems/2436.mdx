@@ -6,26 +6,32 @@ problemId: 10009
 sourceTitle: Min Diff Distance
 sourceHtmlSha256: bf829e3beb2e5b309ea920c94a64b7f18707723afbc33a9d29e5a4e76e496db7
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Min Diff Distance"
 ---
 
-평면의 $N$개 점이 주어집니다. 점 $i$에 대해 다른 점까지의 맨해튼 거리의 최댓값과 최솟값의 차의 절댓값을 $P_i$라 할 때, $P_i$의 최솟값을 구하세요.
+## 문제 설명
 
-## 조건
+평면의 $N$개 점이 주어집니다. $i$번째 점의 좌표는 $(X_i,Y_i)$입니다. 각 점 $i$ $(1\le i\le N)$에 대해 다른 점까지의 맨해튼 거리의 최댓값과 최솟값의 차의 절댓값을 $P_i$라 할 때, $\min(P_1,P_2,\dots,P_N)$을 구하세요.
 
-- $2\le N\le2\times10^5$
-- $1\le X_i,Y_i\le N$
-- 점들은 서로 다릅니다.
+점 $i$와 점 $j$ 사이의 맨해튼 거리는 $|X_i-X_j|+|Y_i-Y_j|$입니다.
 
 ## 입력
 
 ```text
-N
-X1 Y1
-...
-XN YN
+$N$
+$X_1\ Y_1$
+$X_2\ Y_2$
+$\vdots$
+$X_N\ Y_N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le N\le2\times10^5$
+- $1\le X_i,Y_i\le N$
+- 점들은 서로 다릅니다.
 
 ## 출력
 
@@ -50,6 +56,8 @@ $P_i$의 최솟값을 출력하세요.
 ```text
 1
 ```
+
+각 $P_i$의 값은 $(5,4,1,3)$이므로 최솟값인 $1$을 출력합니다.
 
 ### 예제 2 {file=""}
 

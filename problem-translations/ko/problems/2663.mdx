@@ -6,25 +6,37 @@ problemId: 8957
 sourceTitle: "Zero-Sum Submatrices"
 sourceHtmlSha256: 1837029265c125b747720327086a57b522737b89ad0269a948909bd2bb99acc2
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Zero-Sum Submatrices"
 ---
 
-정수 $n,m$이 주어집니다. $2^n\times2^m$ 행렬을 구성하세요. $0$ 이상 $2^{n+m}$ 미만의 정수가 각각 정확히 한 번씩 들어가고, 임의의 두 행과 두 열이 만드는 네 원소의 XOR가 0이어야 합니다. 불가능하면 `-1`을 출력하세요.
+## 문제 설명
 
-## 조건
+양의 정수 $n,m$이 주어집니다. 다음 조건을 모두 만족하는 $2^n\times2^m$ 행렬 $A=(a_{i,j})_{1\le i\le2^n,1\le j\le2^m}$을 구성하세요.
 
-- $1\le n,m$, $n+m\le12$
+- $0$ 이상 $2^{n+m}$ 미만의 정수가 각각 정확히 한 번씩 $A$에 들어 있습니다.
+- $1\le i<j\le2^n,\ 1\le k<l\le2^m$인 모든 정수 $i,j,k,l$에 대해 $a_{i,k}\oplus a_{i,l}\oplus a_{j,k}\oplus a_{j,l}=0$입니다. 여기서 $x\oplus y$는 $x$와 $y$의 비트별 배타적 논리합입니다.
+
+그러한 $A$가 없으면 없다고 보고하세요.
 
 ## 입력
 
 ```text
-$n$ $m$
+$n\ m$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le n$
+- $1\le m$
+- $n+m\le12$
 
 ## 출력
 
-조건을 만족하는 행렬을 출력하거나, 불가능하면 `-1`을 출력하세요.
+조건을 만족하는 $A$가 있으면 $i\ (1\le i\le2^n)$번째 줄에 $a_{i,1},a_{i,2},\ldots,a_{i,2^m}$을 이 순서로 공백으로 구분하여 출력하세요. 가능한 $A$가 여러 개면 아무거나 출력해도 됩니다.
+
+그러한 $A$가 없으면 첫째 줄에 $-1$을 출력하세요. 어느 경우든 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -42,3 +54,12 @@ $n$ $m$
 2 6 1 5
 0 4 3 7
 ```
+
+첫 번째 조건대로 $0$ 이상 $2^{1+2}=8$ 미만의 정수가 모두 한 번씩 나타납니다. 두 번째 조건도 다음과 같이 성립합니다.
+
+- $(i,j,k,l)=(1,2,1,2)$일 때 $a_{1,1}\oplus a_{1,2}\oplus a_{2,1}\oplus a_{2,2}=2\oplus6\oplus0\oplus4=0$입니다.
+- $(i,j,k,l)=(1,2,1,3)$일 때 $a_{1,1}\oplus a_{1,3}\oplus a_{2,1}\oplus a_{2,3}=2\oplus1\oplus0\oplus3=0$입니다.
+- $(i,j,k,l)=(1,2,1,4)$일 때 $a_{1,1}\oplus a_{1,4}\oplus a_{2,1}\oplus a_{2,4}=2\oplus5\oplus0\oplus7=0$입니다.
+- $(i,j,k,l)=(1,2,2,3)$일 때 $a_{1,2}\oplus a_{1,3}\oplus a_{2,2}\oplus a_{2,3}=6\oplus1\oplus4\oplus3=0$입니다.
+- $(i,j,k,l)=(1,2,2,4)$일 때 $a_{1,2}\oplus a_{1,4}\oplus a_{2,2}\oplus a_{2,4}=6\oplus5\oplus4\oplus7=0$입니다.
+- $(i,j,k,l)=(1,2,3,4)$일 때 $a_{1,3}\oplus a_{1,4}\oplus a_{2,3}\oplus a_{2,4}=1\oplus5\oplus3\oplus7=0$입니다.

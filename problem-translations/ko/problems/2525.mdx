@@ -6,17 +6,28 @@ problemId: 9715
 sourceTitle: Great Move
 sourceHtmlSha256: e700918a4c3000902ef642d5f715e071a9e8ab1ac750554dae5bf5e0782f4b4b
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Great Move"
 ---
 
-무한 수직선에서 Halc와 Sapp는 모두 0에서 시작합니다. 원하는 횟수만큼 두 사람의 위치를 서로 바꾼 뒤, 각자 왼쪽 또는 오른쪽으로 정확히 1 이동합니다. 최종 위치가 각각 $H,S$가 될 수 있는지 판정하세요.
+## 문제 설명
+
+무한 수직선에서 Halc와 Sapp는 모두 $0$에서 시작합니다. 다음 행동을 원하는 횟수만큼 반복합니다. 한 번도 하지 않아도 됩니다.
+
+- 두 사람의 위치를 서로 바꾼 뒤, 각자 왼쪽 또는 오른쪽으로 정확히 $1$ 이동합니다. 움직이지 않고 머무를 수는 없습니다.
+
+최종적으로 Halc가 $H$, Sapp가 $S$에 있을 수 있는지 판정하세요.
 
 ## 입력
 
 ```text
-H S
+$H\ S$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $-10^{2\times10^5}\le H,S\le10^{2\times10^5}$
 
 ## 출력
 
@@ -37,6 +48,8 @@ H S
 ```text
 Possible
 ```
+
+처음에는 둘 다 $0$에 있으므로 위치를 바꿔도 그대로입니다. 이후 Halc가 $-1$로, Sapp가 $1$로 이동하면 됩니다.
 
 ### 예제 2 {file=""}
 

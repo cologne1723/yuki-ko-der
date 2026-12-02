@@ -6,25 +6,35 @@ problemId: 10626
 sourceTitle: "Longest Increasing Walk"
 sourceHtmlSha256: 58699a63d2e4f87aeecb6caa2b8c110f61cc0c8916eab448bebb2a4b2bd3dea5
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Longest Increasing Walk"
 ---
 
-격자의 인접한 칸으로 이동하며 값이 항상 엄격히 증가하는 경로를 Increasing Walk라 합니다. 가능한 Increasing Walk의 최대 길이를 구하세요.
+## 문제 설명
 
-## 조건
+$H$행 $W$열의 격자가 있습니다. 위에서 $i$번째 행, 왼쪽에서 $j$번째 열의 칸을 $(i,j)$로 나타냅니다. 칸 $(i,j)$에는 $A_{i,j}$가 적혀 있습니다.
 
-- $1\le H,W\le500$
-- $1\le A_{i,j}\le10^9$
+길이가 $L$인 칸의 열 $((i_1,j_1),(i_2,j_2),\dots,(i_L,j_L))$이 다음 조건을 **모두** 만족할 때 **Increasing Walk**라고 합니다.
+
+- $k=1,2,\dots,L-1$에 대해 칸 $(i_k,j_k)$와 $(i_{k+1},j_{k+1})$는 변을 공유합니다. 즉, $\lvert i_k-i_{k+1}\rvert+\lvert j_k-j_{k+1}\rvert=1$입니다.
+- $k=1,2,\dots,L-1$에 대해 칸 $(i_{k+1},j_{k+1})$에 적힌 값은 칸 $(i_k,j_k)$에 적힌 값보다 **엄격히 큽니다**. 즉, $A_{i_k,j_k}\lt A_{i_{k+1},j_{k+1}}$입니다.
+
+가능한 Increasing Walk의 최대 길이를 구하세요. 최댓값이 존재함을 보일 수 있습니다.
 
 ## 입력
 
 ```text
-$H$ $W$
-$A_{1,1}$ $\cdots$ $A_{1,W}$
-\vdots
-$A_{H,1}$ $\cdots$ $A_{H,W}$
+$H\ W$
+$A_{1,1}\ A_{1,2}\ \dots\ A_{1,W}$
+$\vdots$
+$A_{H,1}\ A_{H,2}\ \dots\ A_{H,W}$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le H,W\le500$
+- $1\le A_{i,j}\le10^9\ (1\le i\le H, 1\le j\le W)$
 
 ## 출력
 
@@ -47,6 +57,8 @@ Increasing Walk의 최대 길이를 출력하세요.
 ```text
 4
 ```
+
+칸의 열 $((1,1),(1,2),(2,2),(2,3))$은 길이가 $4$인 Increasing Walk입니다.
 
 ### 예제 2 {file=""}
 

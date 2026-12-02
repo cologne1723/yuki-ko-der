@@ -6,28 +6,33 @@ problemId: 10756
 sourceTitle: "Two Types Luggage"
 sourceHtmlSha256: "8ae6691ab962f5bd9b0f44640867cd2ba5ca3c5daa6e88b4adc728a683fa60b3"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Two Types Luggage"
 ---
 
-## 문제
+## 문제 설명
 
-타입 X 수하물 `N`개는 무게가 1이고 가치가 `A_i`입니다. 타입 Y 수하물 `M`개는 무게가 `B_j`, 가치가 `C_j`입니다. 원하는 수만큼 골라 총 무게가 `W` 이하가 되도록 넣을 때 가치 합의 최댓값을 구하세요.
+타입 X 수하물이 $N$개, 타입 Y 수하물이 $M$개 있습니다. 타입 X의 $i$번째 수하물은 무게가 $1$이고 가치가 $A_i$입니다. ($1\le i\le N$) 타입 Y의 $j$번째 수하물은 무게가 $B_j$, 가치가 $C_j$입니다. ($1\le j\le M$)
 
-## 제약
-
-- `1 ≤ N ≤ 10^6`, `1 ≤ M ≤ 20`
-- `1 ≤ W ≤ 10^15`
-- `1 ≤ A_i,B_j,C_j ≤ 10^9`
+이 수하물들을 원하는 개수만큼 골라 배낭에 넣습니다. 총 무게가 $W$ 이하가 되도록 넣을 때 가치 합의 최댓값을 구하세요.
 
 ## 입력
 
 ```text
-N M W
-A_1 ... A_N
-B_1 ... B_M
-C_1 ... C_M
+$N\ M\ W$
+$A_1\ A_2\ \cdots\ A_N$
+$B_1\ B_2\ \cdots\ B_M$
+$C_1\ C_2\ \cdots\ C_M$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le10^6$
+- $1\le M\le20$
+- $1\le W\le10^{15}$
+- $1\le A_i\le10^9$ ($1\le i\le N$)
+- $1\le B_j,C_j\le10^9$ ($1\le j\le M$)
 
 ## 출력
 
@@ -52,6 +57,8 @@ C_1 ... C_M
 120
 ```
 
+타입 X의 무게 $1$, 가치 $20$인 수하물과 타입 Y의 무게 $2$, 가치 $100$인 수하물을 넣으면 가치 합이 $120$으로 최대가 됩니다.
+
 ### 예제 2 {file="sample_1"}
 
 #### 입력
@@ -68,6 +75,8 @@ C_1 ... C_M
 ```text
 10
 ```
+
+타입 X 수하물은 모두 넣을 수 있지만, 타입 Y 수하물은 하나도 넣을 수 없습니다.
 
 ### 예제 3 {file="sample_2"}
 

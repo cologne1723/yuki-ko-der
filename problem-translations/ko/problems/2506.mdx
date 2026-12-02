@@ -6,29 +6,50 @@ problemId: 9372
 sourceTitle: Sum of Weighted Powers
 sourceHtmlSha256: aaf8d8f68ebaeff308bf6f570dbedf7d57cd74c19c1780c9fadb751c2e0b3e30
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sum of Weighted Powers"
 ---
 
-길이 $n+1$의 수열 $A,B,C$와 정수 $x$가 주어집니다. $0\le j,k\le n$, $i=j+k\le n$인 모든 $(i,j,k)$에 대해 $A_iB_jC_kx^{ijk}$의 합을 계산하세요. 결과는 $943718401$로 나눈 나머지입니다.
+## 문제 설명
 
-## 조건
+길이가 $n+1$인 정수 수열 $A=(A_0,A_1,\ldots,A_n)$, $B=(B_0,B_1,\ldots,B_n)$, $C=(C_0,C_1,\ldots,C_n)$과 정수 $x$가 주어집니다.
 
-- $0\le n\le2\times10^5$
-- 모든 입력 값은 $943718401$ 미만의 음이 아닌 정수입니다.
+다음 조건을 모두 만족하는 정수 조합 $(i,j,k)$의 집합을 $\Lambda_n$이라 합니다.
+
+- $0\leq i\leq n$
+- $0\leq j\leq n$
+- $0\leq k\leq n$
+- $i=j+k$
+
+다음과 같이 정의한 정수 $S$를 $\mathbf{\color{red}{943\,718\,401}}$로 나눈 나머지를 구하세요.
+
+$S\coloneqq\sum_{(i,j,k)\in\Lambda_n}A_iB_jC_kx^{ijk}$.
+
+이 문제에서는 $0^0=1$로 정의합니다.
 
 ## 입력
 
 ```text
-n x
-A0 ... An
-B0 ... Bn
-C0 ... Cn
+$n\ x$
+$A_0\ A_1\ \cdots\ A_n$
+$B_0\ B_1\ \cdots\ B_n$
+$C_0\ C_1\ \cdots\ C_n$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $0\le n\le2\times10^5$
+- $0\leq x<943\,718\,401$
+- $0\leq A_i<943\,718\,401$
+- $0\leq B_i<943\,718\,401$
+- $0\leq C_i<943\,718\,401$
 
 ## 출력
 
-답을 $943718401$로 나눈 나머지를 출력하세요.
+$S$를 $\mathbf{\color{red}{943\,718\,401}}$로 나눈 나머지를 한 줄에 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
+
+**평소와 다른 법을 사용한다는 점에 주의하세요.**
 
 ## 예제
 
@@ -49,6 +70,19 @@ C0 ... Cn
 4716
 ```
 
+입력은 $n=2,x=6,A=(1,2,3),B=(4,5,6),C=(7,8,9)$를 나타냅니다.
+
+$n=2$이므로 $\Lambda_n=\lbrace(0,0,0),(1,0,1),(1,1,0),(2,0,2),(2,1,1),(2,2,0)\rbrace$입니다. 각 $(i,j,k)\in\Lambda_n$에 대해 $A_iB_jC_kx^{ijk}$를 계산하면 다음과 같습니다.
+
+- $(i,j,k)=(0,0,0)$: $A_0B_0C_0x^{0\cdot0\cdot0}=1\cdot4\cdot7\cdot6^0=28$
+- $(i,j,k)=(1,0,1)$: $A_1B_0C_1x^{1\cdot0\cdot1}=2\cdot4\cdot8\cdot6^0=64$
+- $(i,j,k)=(1,1,0)$: $A_1B_1C_0x^{1\cdot1\cdot0}=2\cdot5\cdot7\cdot6^0=70$
+- $(i,j,k)=(2,0,2)$: $A_2B_0C_2x^{2\cdot0\cdot2}=3\cdot4\cdot9\cdot6^0=108$
+- $(i,j,k)=(2,1,1)$: $A_2B_1C_1x^{2\cdot1\cdot1}=3\cdot5\cdot8\cdot6^2=4\,320$
+- $(i,j,k)=(2,2,0)$: $A_2B_2C_0x^{2\cdot2\cdot0}=3\cdot6\cdot7\cdot6^0=126$
+
+따라서 $S=28+64+70+108+4\,320+126=4\,716$입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -65,6 +99,8 @@ C0 ... Cn
 ```text
 577188643
 ```
+
+$S=175\,381\,980\,539\,324\,232\,634\,621\,556\,894\,490\,491\,241\,691\,423\,184\,779$이지만, $\mathbf{\color{red}{943\,718\,401}}$로 나눈 나머지인 $577\,188\,643$을 출력해야 합니다.
 
 ### 예제 3 {file=""}
 

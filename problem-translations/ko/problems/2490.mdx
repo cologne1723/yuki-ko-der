@@ -6,23 +6,31 @@ problemId: 10203
 sourceTitle: Escalator
 sourceHtmlSha256: fbb7f0bcd6091cff533eb14c847b1c68927d0c7aff5947dc3711d82a40e50a72
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Escalator"
 ---
 
-길이 $2N$의 수열 $A$가 주어집니다. $A_i\ne-1$이면 $B_i=A_i$이고, 어떤 정수쌍 $(s,t)$가 존재해 모든 $0\le i<N$에 대해 $B_{(s+i)\bmod2N}=B_{(t-i)\bmod2N}$가 되도록 $B$를 만들 수 있는지 판정하세요.
+## 문제 설명
 
-## 조건
+길이 $2N$의 정수 수열 $A=(A_0,A_1,\ldots,A_{2N-1})$가 주어집니다. 다음 조건을 모두 만족하는 길이 $2N$의 정수 수열 $B=(B_0,B_1,\ldots,B_{2N-1})$가 존재하는지 판정하세요.
 
-- $1\le N\le5\times10^4$
-- $A_i=-1$ 또는 $1\le A_i\le2N$
+- 모든 $i$에 대해 $A_i\neq -1$이면 $A_i=B_i$입니다.
+- 어떤 정수쌍 $(s,t)$가 존재해, 모든 $0\leq i<N$에 대해 $B_{(s+i)\bmod {2N}}=B_{(t-i)\bmod {2N}}$입니다.
+
+원안: [keisuke6](https://yukicoder.me/users/16526)
 
 ## 입력
 
 ```text
-N
-A0 A1 ... A(2N-1)
+$N$
+$A_0\ A_1\ \ldots\ A_{2N-1}$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq N\leq 5\times 10^4$
+- $A_i=-1$ 또는 $1\leq A_i\leq 2N$
 
 ## 출력
 
@@ -44,6 +52,8 @@ A0 A1 ... A(2N-1)
 ```text
 Yes
 ```
+
+$B=(1,2,2,1)$로 정하면 조건을 만족합니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

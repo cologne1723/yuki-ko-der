@@ -6,22 +6,30 @@ problemId: 10195
 sourceTitle: Multiple of M
 sourceHtmlSha256: e9fbeda9d01f0853231b7ce986fbbfab535697a947f06565cc9fa68822ee5a1a
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Multiple of M"
 ---
 
-정수열 $A=(A_0,\ldots,A_{N-1})$ 중 $1\le A_i\le M-1$이고 $\sum_{i=0}^{N-1}A_iK^i$가 $M$의 배수인 것의 개수를 $998244353$으로 나눈 나머지를 구하세요.
+## 문제 설명
 
-## 조건
+길이 $N$의 정수 수열 $A=(A_0,A_1,\ldots,A_{N-1})$ 중 다음 조건을 만족하는 것의 개수를 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
-- $1\le N,K\le10^9$
-- $2\le M\le998244352$
+- $1\le A_i\le M-1\ (0\le i<N)$
+- $\displaystyle \sum_{i=0}^{N-1}A_iK^i$는 $M$의 배수입니다.
+
+원안: [highlighter](https://yukicoder.me/users/18808)
 
 ## 입력
 
 ```text
-N M K
+$N\ M\ K$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N,K\le10^9$
+- $2\le M\le998\,244\,352$ (9/30 11:46 수정)
 
 ## 출력
 
@@ -42,6 +50,8 @@ N M K
 ```text
 6
 ```
+
+예를 들어 $A=(1,2,1)$이면 조건을 만족합니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

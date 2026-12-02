@@ -6,23 +6,31 @@ problemId: 10364
 sourceTitle: Did you enjoy Chofu Festival?
 sourceHtmlSha256: 622e8b6a078ea71e90c19876dafd03768365f67ca28c3345048d6520fb3addb1
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Did you enjoy Chofu Festival?"
 ---
 
-각 사람의 기대값 $A_i$와 만족도 $B_i$가 주어집니다. 만족도가 기대값 이상이면 만족한 사람으로 셉니다. 만족한 사람 수를 구하세요.
+## 문제 설명
+
+어느 해의 調布祭에 $N$명이 방문했습니다. $i$번째 사람의 기대값은 $A_i$이고 만족도는 $B_i$였습니다. 모든 사람은 만족도가 기대값보다 작으면 실망하고, 그렇지 않으면 만족하며 돌아갑니다. 만족한 사람 수를 구하세요.
 
 ## 입력
 
 ```text
-N
-A1 ... AN
-B1 ... BN
+$N$
+$A_1\ A_2\ \cdots\ A_N$
+$B_1\ B_2\ \cdots\ B_N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le100$
+- $1\le A_i,B_i\le100$
 
 ## 출력
 
-만족한 사람 수를 출력하세요.
+만족한 사람 수를 한 줄에 출력하세요.
 
 ## 예제
 
@@ -42,6 +50,8 @@ B1 ... BN
 3
 ```
 
+$1,2,3$번째 사람이 만족한 모양입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -57,3 +67,5 @@ B1 ... BN
 ```text
 1
 ```
+
+이것은 이것대로 괜찮을지도 모릅니다.

@@ -6,27 +6,40 @@ problemId: 10399
 sourceTitle: "Mix shake!!"
 sourceHtmlSha256: 832cfbafee56f5e4f1b7c14659f7a8edda8e86a4afbbe0472cc49c1b85e14f95
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Mix shake!!"
 ---
 
-$n$개의 잔에 사과 주스 $a_i$ml와 바나나 주스 $b_i$ml가 균일하게 섞여 있습니다. 한 잔에서 원하는 양을 다른 잔으로 옮기는 조작을 최대 $10^{100}$번 할 수 있습니다. 최종적으로 잔 $i$에 사과 $c_i$ml와 바나나 $d_i$ml가 되도록 할 수 있는지 판정하세요.
+이 문제는 ICPC 2023 아시아 지역 요코하마 대회 I번 문제 Liquid Distribution([문제 개요 및 해설(PDF, $67$쪽 부근부터)](https://icpc.iisf.or.jp/past-icpc/regional2023/commentaries-2023.pdf), [정식 문제문(PDF)](https://icpc.iisf.or.jp/2023-yokohama/wp-content/uploads/sites/11/2023/11/all_with_cover_web.pdf), [온라인 저지(Codeforces Gym)](https://codeforces.com/gym/104832/problem/I))의 오마주입니다.
 
-## 조건
+## 문제 설명
 
-- $2\le n\le50$
-- 모든 $a_i,b_i,c_i,d_i$는 $1$ 이상 $10^{17}$ 이하입니다.
-- 사과와 바나나의 전체 양은 각각 처음과 끝이 같습니다.
+음료가 담긴 잔이 $n$개 있습니다. 잔 $i$ ($i=1,\ldots,n$)에는 사과 주스 $a_i$ml와 바나나 주스 $b_i$ml가 균일하게 섞여 있습니다.
+
+서로 다른 두 잔 $i,j$를 골라 잔 $i$의 음료를 원하는 양만큼 잔 $j$로 옮기는 조작을 최대 $10^{100}$번 할 수 있습니다. 음료를 받은 잔의 내용물은 즉시 균일하게 섞입니다.
+
+이 조작만으로 최종적으로 각 잔 $i$에 사과 주스 $c_i$ml와 바나나 주스 $d_i$ml로 이루어진 음료가 담기도록 할 수 있는지 판정하세요.
 
 ## 입력
 
 ```text
 $n$
-$a_1$ $\cdots$ $a_n$
-$b_1$ $\cdots$ $b_n$
-$c_1$ $\cdots$ $c_n$
-$d_1$ $\cdots$ $d_n$
+$a_1\ \cdots\ a_n$
+$b_1\ \cdots\ b_n$
+$c_1\ \cdots\ c_n$
+$d_1\ \cdots\ d_n$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le n\le50$
+- $1\le a_i\le10^{17}\ (i=1,\ldots,n)$
+- $1\le b_i\le10^{17}\ (i=1,\ldots,n)$
+- $1\le c_i\le10^{17}\ (i=1,\ldots,n)$
+- $1\le d_i\le10^{17}\ (i=1,\ldots,n)$
+- $\sum_{i=1}^n a_i=\sum_{i=1}^n c_i$
+- $\sum_{i=1}^n b_i=\sum_{i=1}^n d_i$
 
 ## 출력
 
@@ -52,6 +65,13 @@ $d_1$ $\cdots$ $d_n$
 Yes
 ```
 
+다음 조작을 순서대로 하면 목표 상태가 됨을 확인할 수 있습니다.
+
+1. 잔 $1$의 내용물 $2.5$ml를 잔 $2$로 옮깁니다.
+2. 잔 $2$의 내용물 $2.5$ml를 잔 $1$로 옮깁니다.
+
+따라서 `Yes`를 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -70,6 +90,8 @@ Yes
 No
 ```
 
+조작을 통해 잔 $1$과 잔 $2$의 혼합 비율을 서로 바꾸는 것은 불가능합니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -87,3 +109,5 @@ No
 ```text
 Yes
 ```
+
+아무 조작도 하지 않아도 이미 목표 상태에 도달해 있는 경우도 있습니다.

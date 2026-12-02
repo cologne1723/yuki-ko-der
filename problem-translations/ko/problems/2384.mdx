@@ -6,21 +6,38 @@ problemId: 9226
 sourceTitle: "Permutations of Permutations"
 sourceHtmlSha256: 412ace7778dedd3c9772652d94e1b00a7f3465c76445e912364727351607f7c8
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Permutations of Permutations"
 ---
 
-집합 $\{1,\ldots,N\}$의 전단사 전체를 $S$라 하고, $S$에서 $S$로 가는 전단사 $F$ 중 $F(f_2\circ f_1)=F(f_2)\circ F(f_1)$을 만족하는 것을 생각합니다.
+## 문제 설명
 
-특정 순열 $f$가 $1\to2\to\cdots\to K\to1$이고 나머지 원소는 고정일 때, $F(f)=f$를 만족하는 $F$의 개수를 $998244353$으로 나눈 나머지를 구하세요.
+집합 $\{1,2,\ldots,N\}$에서 자기 자신으로 가는 전단사 전체의 집합을 $S$라 하고, $S$에서 $S$로 가는 전단사 $F$ 중 다음을 만족하는 것들의 집합을 $\mathcal{T}$라 합니다.
 
-## 조건
+- 임의의 $f_1,f_2\in S$에 대해 $F(f_2\circ f_1)=F(f_2)\circ F(f_1)$입니다.
 
-- $2\le K\le N\le10^5$
+다음 조건을 만족하는 $\mathcal{T}$의 원소 $F$의 개수를 $998\,244\,353$으로 나눈 나머지를 구하세요.
+
+**조건:** $f\in S$를
+
+$f(x)=\begin{cases} x+1 & (1\le x\lt K) \\ 1 & (x=K) \\ x & (K\lt x\le N) \end{cases}$
+
+로 정의했을 때,
+
+$\begin{aligned} F(f)(x) &= x+1 \quad (1\le x\lt K) \\ F(f)(K) &= 1 \end{aligned}$
+
+을 만족합니다.
 
 ## 입력
 
-정수 $N,K$가 주어집니다.
+```text
+$N\ K$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le K\le N\le10^5$
 
 ## 출력
 
@@ -42,6 +59,8 @@ title: "Permutations of Permutations"
 2
 ```
 
+$f\in S$는 $f(1)=2,f(2)=1,f(3)=3$을 만족하는 전단사입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -55,3 +74,5 @@ title: "Permutations of Permutations"
 ```text
 990581483
 ```
+
+$998\,244\,353$으로 나눈 나머지를 출력하세요.

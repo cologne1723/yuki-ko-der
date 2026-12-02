@@ -6,7 +6,7 @@ problemId: 12866
 sourceTitle: "Caesar Shift Game"
 sourceHtmlSha256: 894cc7309ab7cf75ae4139900388d3618d903a87fbb81cc313f68964990d79b9
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Caesar Shift Game"
 ---
 
@@ -18,7 +18,7 @@ Alice씨와 Bob씨는 $S$를 사용하여 다음과 같은 게임을 합니다.
 
 Alice씨가 선공, Bob씨가 후공으로 다음 연산 중 $1$개를 선택하여 번갈아 수행합니다.
 
-- 상대가 선택한 적이 없는 $1$ 이상 $N$ 이하의 정수 $i$를 $1$개 선택하여 다음 치환을 수행합니다.
+- **상대가 선택한 적이 없는** $1$ 이상 $N$ 이하의 정수 $i$를 $1$개 선택하여 다음 치환을 수행합니다.
   - $S$의 $i$번째 문자가 `A`이면 `B`로 바꿉니다.
   - $S$의 $i$번째 문자가 `B`이면 `C`로 바꿉니다.
   - $S$의 $i$번째 문자가 `C`이면 `A`로 바꿉니다.
@@ -29,7 +29,7 @@ Alice씨가 선공, Bob씨가 후공으로 다음 연산 중 $1$개를 선택하
 Alice씨의 목표는 게임 종료 시점의 $S$를 사전순으로 가능한 한 작게 만드는 것입니다.
 반대로 Bob씨의 목표는 게임 종료 시점의 $S$를 사전순으로 가능한 한 크게 만드는 것입니다.
 
-양쪽이 최선을 다했을 때의 게임 종료 시점의 $S$를 구하세요.
+양쪽이 최선을 다했을 때<sup>*1</sup>의 게임 종료 시점의 $S$를 구하세요.
 
 <details>
 <summary><sup>*1</sup> 양쪽이 최선을 다한다는 뜻 (클릭하여 펼치기)</summary>

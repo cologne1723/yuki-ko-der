@@ -6,29 +6,39 @@ problemId: 10366
 sourceTitle: "Prime Sum"
 sourceHtmlSha256: 2a42c950f711b2e7731a66bb852b36b7fd816e6ae854e02326ad2bff9cfb937b
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Prime Sum"
 ---
 
-정수 쌍 $(a_i,b_i)$가 주어집니다. 모든 $X_i\ge2$이고 각 $i$에 대해 $X_{a_i}+X_{b_i}$가 소수가 되도록 하는 길이 $n$의 수열 $X$가 존재하는지 판정하세요.
+## 문제 설명
 
-## 조건
+양의 정수 $n$과 $m$개의 정수 쌍 $(a_i,b_i)$ $(i=1,2,\ldots,m)$가 주어집니다. $a_i,b_i$는 $1$ 이상 $n$ 이하이며 서로 다릅니다. 다음 조건을 모두 만족하는 길이 $n$의 수열 $X=(X_1,X_2,\ldots,X_n)$이 존재하는지 판정하세요.
 
-- $2\le n\le100$, $1\le m\le n(n-1)/2$
-- $a_i,b_i$는 서로 다르고 간선은 중복되지 않습니다.
+- 모든 $i=1,2,\ldots,n$에 대해 $X_i$는 **$2$ 이상의** 정수입니다.
+- 모든 $i=1,2,\ldots,m$에 대해 $X_{a_i}+X_{b_i}$는 소수입니다.
 
 ## 입력
 
 ```text
-$n$ $m$
-$a_1$ $b_1$
-\vdots
-$a_m$ $b_m$
+$n\ m$
+$a_1\ b_1$
+$a_2\ b_2$
+$\vdots$
+$a_m\ b_m$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\leq n\leq100$
+- $1\leq m\leq\dfrac{n(n-1)}{2}$
+- $1\leq a_i,b_i\leq n$
+- 모든 $1\leq i\leq m$에 대해 $a_i\neq b_i$
+- 모든 $1\leq i<j\leq m$에 대해 $(a_i,b_i)\neq(a_j,b_j)$이고 $(a_i,b_i)\neq(b_j,a_j)$입니다.
 
 ## 출력
 
-가능하면 `Yes`, 불가능하면 `No`를 출력하세요.
+가능하면 `Yes`, 불가능하면 `No`를 한 줄에 출력하세요. 마지막에 개행을 출력하세요.
 
 ## 예제
 
@@ -49,6 +59,10 @@ $a_m$ $b_m$
 ```text
 Yes
 ```
+
+입력은 $n=4$, $m=4$, $(a_1,b_1)=(1,2)$, $(a_2,b_2)=(2,3)$, $(a_3,b_3)=(3,4)$, $(a_4,b_4)=(4,1)$을 나타냅니다.
+
+예를 들어 $X=(2,3,8,5)$로 두면 조건을 만족하므로 `Yes`를 출력합니다.
 
 ### 예제 2 {file=""}
 
@@ -73,3 +87,5 @@ Yes
 ```text
 No
 ```
+
+조건을 만족하는 $X$가 존재하지 않음을 증명할 수 있습니다.

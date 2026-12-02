@@ -6,22 +6,42 @@ problemId: 9690
 sourceTitle: Sum of Product of Binomial Coefficients
 sourceHtmlSha256: ff32945d1ce060a5f74df8af27d408d503a4f32f6f4f909ffecc8c469446f6e0
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sum of Product of Binomial Coefficients"
 ---
 
-각 테스트 케이스의 $N,K$에 대해 $N\ge a_1\ge\cdots\ge a_k\ge0$인 모든 정수열의 다음 값의 합 $f(k)$를 정의합니다.
+## 문제 설명
 
-$$\binom N{a_1}\binom{a_1}{a_2}\cdots\binom{a_{k-1}}{a_k}$$
+정수 $N,K$가 주어집니다. 양의 정수 $k$에 대해 $f(k)$를 다음과 같이 정의합니다.
 
-$\sum_{k=1}^K f(k)$를 $998244353$으로 나눈 나머지를 구하세요.
+- $N\geq a_1\geq a_2\geq\ldots\geq a_k\geq0$을 만족하는 모든 정수열 $(a_1,a_2,\ldots,a_k)$에 대한 $\displaystyle\binom{N}{a_1}\times\binom{a_1}{a_2}\times\cdots\times\binom{a_{k-1}}{a_k}$의 합입니다.
+
+$\displaystyle\sum_{k=1}^K f(k)$를 $998\,244\,353$으로 나눈 나머지를 구하세요. 하나의 입력에 주어지는 $T$개의 테스트 케이스를 각각 해결하세요.
+
+$\displaystyle\binom{A}{B}$는 $A$개 중 $B$개를 고르는 경우의 수인 이항 계수를 나타냅니다.
 
 ## 입력
 
 ```text
-T
-N K
+$T$
+$\mathrm{case}_1$
+$\vdots$
+$\mathrm{case}_T$
 ```
+
+각 테스트 케이스는 다음 형식으로 주어집니다.
+
+```text
+$N\ K$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq T\leq10^5$
+- $0\leq N\leq10^9$
+- $1\leq K\leq2\times10^5$
+- 하나의 입력에 포함된 모든 테스트 케이스의 $K$의 합은 $2\times10^5$ 이하입니다.
 
 ## 출력
 

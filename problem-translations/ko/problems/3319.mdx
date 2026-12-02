@@ -6,7 +6,7 @@ problemId: 12547
 sourceTitle: "Iwaijkstra"
 sourceHtmlSha256: "9e86ae43c178b85b772a8fd36262c2ba0c965fc3488cfcca04127b1a3ebeacdd"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Iwaijkstra"
 ---
 
@@ -36,6 +36,8 @@ title: "Iwaijkstra"
 이와이 성인씨는 거의 모든 연산을 순식간에 끝낼 수 있지만, 유일하게 **$\mathrm{que}$에서 삭제하는 처리**는 매우 복잡해서 시간이 오래 걸린다는 것을 깨달았습니다.
 
 이와이성에서 이 알고리즘을 실행했을 때 $\mathrm{que}$에서 몇 번 삭제하는지 구하세요. 이 횟수가 $10^{18}$을 초과하거나 알고리즘이 종료하지 않는다면 `Too Many`를 출력하세요.
+
+### Iwaijkstra법 구현 예시
 
 <details>
 <summary>C++</summary>
@@ -121,11 +123,11 @@ $X_M\ L_M\ R_M\ C_M$
 
 ## 제한
 
-- $1\leq N,M\leq 100\,000$
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq N,M\leq 10^5$
 - $1\leq X_i\leq N$
 - $1\leq L_i\leq R_i\leq N$
 - $0\leq C_i\leq 10^9$
-- 입력은 모두 정수입니다.
 - 정점 $1$에서 모든 정점으로 이동할 수 있습니다.
 
 ## 출력
@@ -134,7 +136,7 @@ $\mathrm{que}$에서 숫자 쌍을 삭제하는 횟수를 출력하세요.
 
 횟수가 $10^{18}$을 초과하거나 알고리즘이 종료하지 않는다면 `Too Many`를 출력하세요.
 
-마지막에 줄 바꿈을 출력하세요.
+마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 

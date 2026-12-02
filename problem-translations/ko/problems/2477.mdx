@@ -6,33 +6,49 @@ problemId: 9863
 sourceTitle: Drifting
 sourceHtmlSha256: 278e56c72c8eb5ac3faa2e6b7d50753c550a7cab8d663c30fe0a405054cd75e2
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Drifting"
 ---
 
-정점 번호가 증가하는 방향의 가중 유향 그래프에서 1에서 $N$으로 이동합니다. 특정 경로 $a_i\to b_i$를 이용한 직후에는 다음 정점으로 $c_i$ 이외를 선택해야 합니다. $N$에 도달 가능한지, 가능하면 간선 가중치 합의 최솟값을 구하세요.
+## 문제 설명
 
-## 조건
+정점이 $N$개, 간선이 $M$개인 가중 유향 그래프가 주어집니다. 정점에는 $1$부터 $N$까지, 간선에는 $1$부터 $M$까지 번호가 붙어 있습니다. $i$번째 간선은 정점 $u_i$에서 정점 $v_i$로 향하며 $(u_i<v_i)$, 가중치는 $w_i$입니다 $(1\leq i\leq M)$.
 
-- $3\le N\le2\times10^5$, $0\le M,K\le2\times10^5$
-- 모든 간선은 $u_i<v_i$이고 가중치는 양수입니다.
+정수의 삼중항이 $K$개 주어지며, $i$번째는 $(a_i,b_i,c_i)$입니다 $(a_i<b_i<c_i,\ 1\leq i\leq K)$.
+
+정점 $1$에서 시작해 간선을 따라 이동하여 정점 $N$에 도달하려 합니다. 단, 모든 $i\ (1\leq i\leq K)$에 대해 정점 $a_i$ 바로 다음에 정점 $b_i$로 이동했다면, 그다음에는 정점 $c_i$ **이외**의 정점으로 이동해야 합니다.
+
+정점 $N$에 도달할 수 있는지 판정하고, 가능하면 지나간 간선 가중치 합의 최솟값을 구하세요.
 
 ## 입력
 
 ```text
-N M
-u1 v1 w1
-...
-uM vM wM
-K
-a1 b1 c1
-...
-aK bK cK
+$N\ M$
+$u_1\ v_1\ w_1$
+$u_2\ v_2\ w_2$
+$\vdots$
+$u_M\ v_M\ w_M$
+$K$
+$a_1\ b_1\ c_1$
+$a_2\ b_2\ c_2$
+$\vdots$
+$a_K\ b_K\ c_K$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $3\le N\le2\times10^5$
+- $0\le M\le2\times10^5$
+- $1\le u_i<v_i\le N\ (1\le i\le M)$
+- $i\neq j\Rightarrow (u_i,v_i)\neq(u_j,v_j)\ (1\le i,j\le M)$
+- $1\le w_i\le10^9\ (1\le i\le M)$
+- $0\le K\le2\times10^5$
+- $1\le a_i<b_i<c_i\le N\ (1\le i\le K)$
 
 ## 출력
 
-도달할 수 없으면 `-1`, 가능하면 최소 비용을 출력하세요.
+도달할 수 없으면 $-1$, 가능하면 최소 비용을 출력하세요.
 
 ## 예제
 
@@ -55,6 +71,8 @@ aK bK cK
 ```text
 4
 ```
+
+$1\to3\to4$로 이동하는 것이 최적입니다.
 
 ### 예제 2 {file=""}
 
@@ -80,6 +98,8 @@ aK bK cK
 ```text
 9
 ```
+
+$1\to2\to4\to6\to7$로 이동하는 것이 최적입니다.
 
 ### 예제 3 {file=""}
 

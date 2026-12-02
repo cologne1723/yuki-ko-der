@@ -6,30 +6,38 @@ problemId: 9815
 sourceTitle: Product of Gaussian Integer
 sourceHtmlSha256: 46b6ef302696721ddd32bea2c89dfb9cf0192fd00da566e2421adff0934b58c9
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Product of Gaussian Integer"
 ---
+
+## 문제 설명
 
 허수 단위 $i$를 $i^2=-1$로 정의합니다. 정수 $A$, $B$, $C$, $D$가 주어질 때 다음 식을 만족하는 정수 $N$, $M$을 출력하세요.
 
 $(A+Bi)(C+Di)=N+Mi$
 
-## 조건
-
-- $-10^9 \le A,B,C,D \le 10^9$
+이 문제의 제한 아래에서는 이 식을 만족하는 정수 $N,M$이 존재함을 증명할 수 있습니다.
 
 ## 입력
 
 입력은 다음 형식으로 주어집니다.
 
 ```text
-A B
-C D
+$A\ B$
+$C\ D$
 ```
+
+## 제한
+
+- $-10^9 \le A,B,C,D \le 10^9$
 
 ## 출력
 
-$N$과 $M$을 공백으로 구분하여 출력하세요.
+```text
+$N\ M$
+```
+
+한 줄에 출력하고, 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -47,6 +55,8 @@ $N$과 $M$을 공백으로 구분하여 출력하세요.
 ```text
 3 1
 ```
+
+$(1+i)(2-i)=1\cdot 2+2\cdot i+1\cdot (-i)+i\cdot (-i)=2+2i-i-i^2=2+(2-1)i-(-1)=3+i$이므로 $3$과 $1$을 출력합니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -77,3 +87,5 @@ $N$과 $M$을 공백으로 구분하여 출력하세요.
 ```text
 15241578750190522 0
 ```
+
+답이 $32$비트 정수형에 들어가지 않을 수 있습니다.

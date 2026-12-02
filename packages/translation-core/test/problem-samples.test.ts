@@ -824,3 +824,40 @@ test("all confirmed source IO heading aliases retain data without capturing work
     );
   }
 });
+
+test("interactive table headers (あなたの出力/ジャッジからの入力/ジャッジの出力/解答プログラムの出力) and blank em-dash turns preserve IO", () => {
+  const source3788 = blocks(
+    '<div class="block"><h4>サンプル</h4><table><thead><tr><th>あなたの出力</th><th>ジャッジからの入力</th><th>説明</th></tr></thead><tbody><tr><td></td><td><code>3</code></td><td>cases</td></tr><tr><td><code>? 1 4</code></td><td></td><td>query</td></tr><tr><td></td><td><code>8</code></td><td>reply</td></tr></tbody></table></div>',
+  );
+  assert.deepEqual(sampleDataValues(source3788), ["3", "? 1 4", "8"]);
+  const source3811 = blocks(
+    '<div class="block"><div class="sample" data-file="01_sample_01"><h5>サンプル1</h5><table><thead><tr><th>ジャッジの出力</th><th>解答プログラムの出力</th></tr></thead><tbody><tr><td><code>6 2</code></td><td>—</td></tr><tr><td>—</td><td><code>? 2 3 4 5</code></td></tr><tr><td><code>4</code></td><td>—</td></tr><tr><td>—</td><td><code>! 2 4</code></td></tr></tbody></table></div></div>',
+  );
+  assert.deepEqual(sampleDataValues(source3811), [
+    "6 2",
+    "? 2 3 4 5",
+    "4",
+    "! 2 4",
+  ]);
+  // Explicit <code>—</code> or a row without another IO value must not be dropped.
+  const literalDash = blocks(
+    '<div class="block"><div class="sample"><table><thead><tr><th>ジャッジの出力</th><th>解答プログラムの出力</th></tr></thead><tbody><tr><td><code>—</code></td><td>—</td></tr><tr><td>—</td><td></td></tr></tbody></table></div></div>',
+  );
+  assert.deepEqual(sampleDataValues(literalDash), ["—", "—"]);
+});
+
+test("unnumbered h4 sample block with paragraph IO labels collects only labeled IO pres", () => {
+  const source = blocks(
+    '<div class="block"><h4>サンプル</h4><p>入力</p><pre><code>64\n1 2\n</code></pre><p>出力</p><pre><code>00\n00\n</code></pre><p>説明</p><pre>not sample</pre></div>',
+  );
+  const translated = (out: string) =>
+    blocks(
+      `<div class="block"><div class="sample" data-file=""><h6>입력</h6><pre>64\n1 2</pre><h6>출력</h6><pre>${out}</pre></div></div>`,
+    );
+  assert.deepEqual(sampleDataValues(source), ["64\n1 2", "00\n00"]);
+  assert.deepEqual(
+    sampleWarnings(source, translated("00\n00"), "mdx", true),
+    [],
+  );
+  assert.ok(sampleWarnings(source, translated("00\n01"), "mdx", true).length);
+});

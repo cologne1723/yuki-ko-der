@@ -6,19 +6,15 @@ problemId: 9814
 sourceTitle: This Is Truly Final Edition
 sourceHtmlSha256: 3f8a0712770afac63f39587fe4c2978b639a2b3e7c1c53522db01fa40b72a3b4
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "This Is Truly Final Edition"
 ---
+
+## 문제 설명
 
 문자열 $S$, $T$와 양의 정수 $N$이 주어집니다. 다음 연산을 정확히 $N$번 수행한 결과를 출력하세요.
 
 문자열 $S$의 끝에 `_`와 문자열 $T$를 차례로 붙입니다.
-
-## 조건
-
-- $1 \le \lvert S\rvert, \lvert T\rvert \le 10$
-- $1 \le N \le 10$
-- $S$와 $T$는 영문 알파벳으로만 이루어져 있습니다.
 
 ## 입력
 
@@ -30,9 +26,15 @@ $T$
 $N$
 ```
 
+## 제한
+
+- $1 \le \lvert S\rvert, \lvert T\rvert \le 10$
+- $1 \le N \le 10$
+- $S$와 $T$는 영문 알파벳으로만 이루어져 있습니다.
+
 ## 출력
 
-연산을 모두 수행한 뒤의 문자열을 출력하세요.
+연산을 모두 수행한 뒤의 문자열을 출력하고, 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -51,6 +53,8 @@ saishuban
 ```text
 shiyosho_saishuban_saishuban_saishuban
 ```
+
+`shiyosho`의 끝에 `_`와 `saishuban`을 $3$번 붙이면 `shiyosho_saishuban_saishuban_saishuban`이 됩니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -83,3 +87,5 @@ Leonian
 ```text
 Not_Leonian
 ```
+
+$S$와 $T$에는 영문 대문자가 포함될 수도 있습니다.

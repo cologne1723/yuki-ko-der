@@ -110,6 +110,20 @@ const records: readonly {
     ],
   },
   {
+    problemNo: 2709,
+    sourceHtmlSha256:
+      "9270d716aa06300880dd860381b54afaa102abdfd65e94adaa511ce40d0b72f1",
+    reason:
+      "Example 2 contains 1,2,3,5,8, not 4. Its stated sum 408171 equals 10^1+9^3+7^5+5^8; using 7^4 gives 393765.",
+    formulas: [
+      {
+        before: "(a,b,c,d)=(1,3,4,8)：10^1+9^3+7^4+5^8 = 408171",
+        after: "(a,b,c,d)=(1,3,5,8)：10^1+9^3+7^5+5^8 = 408171",
+        occurrences: 1,
+      },
+    ],
+  },
+  {
     problemNo: 2911,
     sourceHtmlSha256:
       "3d68448bbc9036cc5cfd2c1a4a1d7a2107d3f14a42100e4eb51dd6b8b002db2f",

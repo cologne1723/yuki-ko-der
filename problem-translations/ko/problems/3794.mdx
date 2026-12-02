@@ -1,0 +1,140 @@
+---
+schemaVersion: 1
+locale: ko
+problemNo: 3794
+problemId: 14094
+sourceTitle: "Super Chat"
+sourceHtmlSha256: 193d79c80d6678790e67f30774799303198b8391c65cc9009acae64ebbb8deed
+humanReview: []
+machineReview: unreviewed
+title: "Super Chat"
+---
+
+## 문제 설명
+
+유티씨는 스트리밍 사이트 "UTube"에서 스트리머로 활동하고 있습니다. "UTube"에는 후원 기능이 있어 시청자가 스트리머에게 돈을 보낼 수 있습니다.
+
+후원은 $N$종류가 있으며, $i$번째 종류의 후원 이름은 $S_i$, 금액은 $P_i$엔입니다.
+
+유티씨는 방송에서 $M$개의 후원을 받았습니다. $j$번째 후원의 이름은 $T_j$입니다.
+
+후원으로 받은 총금액을 구하세요. 제한에 따라 후원 이름으로 금액이 유일하게 정해짐이 보장됩니다.
+
+## 입력
+
+```text
+$N\ M$
+$S_1\ P_1$
+$\vdots$
+$S_N\ P_N$
+$T_1$
+$\vdots$
+$T_M$
+```
+
+## 제한
+
+- $N,M,P_i$는 정수입니다.
+- $1 \leq N \leq 100$
+- $1 \leq M \leq 100$
+- $1 \leq P_i \leq 10^9$ $(1 \leq i \leq N)$
+- $S_i$는 영어 소문자로 이루어진 길이 $10$ 이하의 문자열입니다.
+- $S_i$는 모두 서로 다릅니다.
+- 각 $T_j$는 어떤 $S_i$와 같습니다.
+
+## 출력
+
+후원으로 받은 총금액을 출력하세요.
+
+마지막에 줄바꿈을 출력하세요.
+
+## 예제
+
+### 예제 1 {file=""}
+
+#### 입력
+
+```text
+3 5
+blue 100
+lightblue 200
+lightgreen 500
+blue
+lightblue
+lightgreen
+blue
+blue
+```
+
+#### 출력
+
+```text
+1000
+```
+
+$1$번째에서는 $100$엔짜리 후원 `blue`를 받았습니다. 현재 총금액은 $100$엔입니다.
+
+$2$번째에서는 $200$엔짜리 후원 `lightblue`를 받았습니다. 현재 총금액은 $100+200=300$엔입니다.
+
+$3$번째에서는 $500$엔짜리 후원 `lightgreen`을 받았습니다. 현재 총금액은 $300+500=800$엔입니다.
+
+$4$번째에서는 $100$엔짜리 후원 `blue`를 받았습니다. 현재 총금액은 $800+100=900$엔입니다.
+
+$5$번째에서는 $100$엔짜리 후원 `blue`를 받았습니다. 현재 총금액은 $900+100=1\,000$엔입니다.
+
+총금액은 $1\,000$엔이므로 $1\,000$을 출력합니다.
+
+### 예제 2 {file=""}
+
+#### 입력
+
+```text
+7 7
+blue 100
+lightblue 200
+lightgreen 500
+yellow 1000
+orange 2000
+magenta 5000
+red 10000
+blue
+lightblue
+lightgreen
+yellow
+orange
+magenta
+red
+```
+
+#### 출력
+
+```text
+18800
+```
+
+후원으로 무지개가 생겼습니다.
+
+### 예제 3 {file=""}
+
+#### 입력
+
+```text
+1 10
+rich 1000000000
+rich
+rich
+rich
+rich
+rich
+rich
+rich
+rich
+rich
+rich
+```
+
+#### 출력
+
+```text
+10000000000
+```

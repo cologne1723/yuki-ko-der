@@ -6,26 +6,46 @@ problemId: 9979
 sourceTitle: "Parsing Challenge"
 sourceHtmlSha256: 95279997b47f59016e3c1a526e754f463221f4959a1a75f001a276efd8b9d7c8
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Parsing Challenge"
 ---
 
-다음 BNF의 `<expression>`에 해당하는 길이 $N$의 수식 문자열 $S$가 주어집니다. 수식을 계산하세요. 숫자, 괄호, `+`, `-`, `*`가 사용되며 음수와 중첩 괄호를 포함할 수 있습니다.
+## 주의
 
-## 조건
+이 문제는 다중 정밀도 정수의 사용을 가정합니다.
 
-- $1\le N\le10^6$
-- $S$는 주어진 BNF의 올바른 `<expression>`입니다.
+다중 정밀도 정수 연산의 속도 차이를 묻는 것이 목적은 아니므로, 의도한 풀이를 작성하면서 만든 간단한 다중 정밀도 정수 라이브러리 (C++)를 [GitHub에 업로드했습니다](https://github.com/SSRS-cp/yuki2595-bigint-lib). 의도한 풀이는 이 라이브러리를 사용했으며, 실행 시간은 $920$ms입니다.
+
+## 문제 설명
+
+다음 BNF(배커스–나우르 표기법)의 `<expression>`에 해당하는 길이 $N$의 수식 문자열 $S$가 주어집니다. 수식을 계산하세요.
+
+<pre>&lt;nonzero_digit&gt; ::= '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+&lt;digit&gt; ::= '0' | &lt;nonzero_digit&gt;
+&lt;positive_number&gt; ::= &lt;nonzero_digit&gt; | &lt;positive_number&gt; &lt;digit&gt;
+&lt;number&gt; ::= '0' | &lt;positive_number&gt; | '-' &lt;number&gt;&#32;
+&lt;factor&gt; ::= &lt;number&gt; | '(' &lt;expression&gt; ')'
+&lt;term&gt; ::= &lt;factor&gt; | &lt;term&gt; '*' &lt;factor&gt;
+&lt;expression&gt; ::= &lt;term&gt; | &lt;expression&gt; '+' &lt;term&gt; | &lt;expression&gt; '-' &lt;term&gt;
+</pre>
 
 ## 입력
 
 ```text
-$N$ $S$
+$N$
+$S$
 ```
+
+## 제한
+
+- $N$은 정수입니다.
+- $1\le N\le10^6$
+- $S$는 길이가 $N$인 문자열입니다.
+- $S$는 문제 설명의 BNF에 해당하는 `<expression>`입니다.
 
 ## 출력
 
-계산 결과를 출력하세요.
+계산 결과를 한 줄로 출력하세요. 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -44,6 +64,8 @@ $N$ $S$
 -17
 ```
 
+$-74+5+59-7=-17$이므로 $-17$을 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -58,6 +80,8 @@ $N$ $S$
 ```text
 8273
 ```
+
+$28\times299+(-99)=8\,273$이므로 $8\,273$을 출력합니다.
 
 ### 예제 3 {file=""}
 
@@ -74,6 +98,8 @@ $N$ $S$
 28152
 ```
 
+$((8+26))\times(92\times9)=28\,152$이므로 $28\,152$를 출력합니다. 불필요한 괄호가 붙어 있을 수도 있다는 점에 주의하세요.
+
 ### 예제 4 {file=""}
 
 #### 입력
@@ -88,6 +114,8 @@ $N$ $S$
 ```text
 -9666
 ```
+
+$-9\,659\times(----1)-7=-9\,666$이므로 $-9\,666$을 출력합니다. 음수 부호가 두 개 이상 연속할 수도 있다는 점에 주의하세요.
 
 ### 예제 5 {file=""}
 

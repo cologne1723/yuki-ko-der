@@ -6,16 +6,22 @@ problemId: 9876
 sourceTitle: Yokan for Two
 sourceHtmlSha256: a77dea168f50093d57f87de82399729df8a3061977375fd1ed17ebb5f5ee8b0e
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Yokan for Two"
 ---
 
-길이 $L$인 양갱에 $N$개의 절단선이 있습니다. 홀수 개 $k$개의 절단선을 골라 양갱을 $k+1$개의 조각으로 나누고, 홀수 번호 조각은 A가, 짝수 번호 조각은 B가 가집니다. $\lvert A-B\rvert$의 최솟값을 구하세요.
+## 문제 설명
 
-## 조건
+가로 길이가 $L$인 양갱에 $N$개의 절단선이 있습니다. 왼쪽에서 $i$번째 절단선은 양갱의 왼쪽 끝에서 거리가 $X_i$인 곳에 있습니다.
 
-- $2\le L\le10^5$, $1\le N\le100$
-- $0<X_1<\cdots<X_N<L$
+A씨와 B씨는 다음 절차로 양갱을 나눕니다.
+
+1. $1$ 이상 $N$ 이하인 **홀수** $k$를 고릅니다.
+2. $N$개의 절단선 중 $k$개를 골라 그 절단선에서 양갱을 자릅니다.
+3. 양갱이 짝수 개인 $k+1$개의 조각으로 나뉩니다. 왼쪽부터 순서대로 $1,2,\dots,k+1$번을 붙입니다.
+4. A씨는 홀수 번호 조각을 모두, B씨는 짝수 번호 조각을 모두 가집니다.
+
+A씨가 얻은 조각의 길이 합을 $A$, B씨가 얻은 조각의 길이 합을 $B$라 할 때, $\lvert A-B\rvert$의 최솟값을 구하세요.
 
 ## 입력
 
@@ -23,6 +29,13 @@ title: "Yokan for Two"
 $L\ N$
 $X_1\ X_2\ \cdots\ X_N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le L\le10^5$
+- $1\le N\le100$
+- $0<X_1<\cdots<X_N<L$
 
 ## 출력
 
