@@ -3,6 +3,47 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    { "selector": ".noty_body", "ref": "ui_ai_code_copy_failed" },
+    { "selector": ".noty_body", "ref": "ui_ai_code_code_copied" },
+    { "selector": ".noty_body", "ref": "ui_ai_code_link_copied" },
+    { "selector": ".noty_body", "ref": "ui_graph_load_failed" },
+    { "selector": ".noty_body", "ref": "ui_graph_display_failed" },
+    { "selector": ".noty_body", "ref": "ui_ai_review_comment_required" },
+    { "selector": ".noty_body", "ref": "ui_ai_review_failed" },
+    { "selector": "#content th", "ref": "ui_63d253663b7dde83" },
+    {
+      "selector": "#content td[data-label]",
+      "attribute": "data-label",
+      "ref": "ui_63d253663b7dde83"
+    },
+    { "selector": "#lang option", "ref": "ui_b6ba0f132376c638" },
+    { "selector": "#toplinks a[href='/help']", "ref": "ui_4cd235ac2d741633" },
+    {
+      "selector": "#toplinks a[href='/help/environments']",
+      "ref": "ui_41acec2f8db7c6ee"
+    },
+    {
+      "selector": "#toplinks a[href='/help/language_features']",
+      "ref": "ui_help_language_features"
+    },
+    {
+      "selector": "#toplinks a[href='/help/contest']",
+      "ref": "ui_af9b1cb3b733a5a4"
+    },
+    {
+      "selector": "#toplinks a[href='/help/team_contest']",
+      "ref": "ui_a03f3aee4d03c32a",
+      "variant": 0
+    },
+    {
+      "selector": "#toplinks a[href='/help/judge_code']",
+      "ref": "ui_5fad48925aac4395"
+    },
+    { "selector": "#toplinks a[href='/help/cli']", "ref": "ui_help_cli_tab" },
+    {
+      "selector": "#toplinks a[href$='/validation']",
+      "ref": "ui_validation_tab"
+    },
     { "selector": ".noty_body", "ref": "ui_650500384f0e20cb" },
     { "selector": ".noty_body", "ref": "ui_710a80abb85e7eb5" },
     { "selector": "#toplinks a", "ref": "ui_824c84b4bad7ecca" },

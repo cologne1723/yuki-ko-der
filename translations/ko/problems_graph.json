@@ -1,0 +1,238 @@
+{
+  "$schema": "../translations.schema.json",
+  "locale": "ko",
+  "sourceLocale": "ja",
+  "translations": [
+    {
+      "selector": "#problem-graph .graph-tech",
+      "ref": "ui_graph_selfsolve_status"
+    },
+    {
+      "selector": "#problem-graph .graph-unclear",
+      "ref": "ui_graph_unclear_prefix"
+    },
+    {
+      "selector": "#problem-graph .graph-supplement",
+      "ref": "ui_graph_supplement_prefix"
+    },
+    {
+      "selector": "#problem-graph .graph-review-item > .graph-muted",
+      "ref": "ui_graph_review_time"
+    },
+    {
+      "selector": "#problem-graph .graph-review-handled-note",
+      "ref": "ui_graph_review_response"
+    },
+    {
+      "selector": "#problem-graph-scatter svg title",
+      "ref": "ui_graph_scatter_tooltip"
+    },
+    {
+      "selector": "#problem-graph .graph-level",
+      "attribute": "title",
+      "ref": "ui_graph_level_title"
+    },
+    {
+      "selector": "#problem-graph-tech-stats span",
+      "ref": "ui_graph_stats_median"
+    },
+    {
+      "selector": "#problem-graph-tech-stats span",
+      "ref": "ui_graph_stats_nearest_median"
+    },
+    {
+      "selector": "#problem-graph-tech-stats span",
+      "ref": "ui_graph_stats_iqr"
+    },
+    {
+      "selector": "#problem-graph-tech-stats span",
+      "ref": "ui_graph_stats_range"
+    },
+    {
+      "selector": "#problem-graph .graph-tech-stats-levels span",
+      "ref": "ui_57747aa25e46f15f"
+    },
+    { "selector": "#content .graph-intro", "ref": "ui_graph_intro" },
+    {
+      "selector": "#content .graph-help > summary",
+      "ref": "ui_graph_estimation_help"
+    },
+    {
+      "selector": "#content .ai-rating-criteria > summary",
+      "ref": "ui_graph_estimation_criteria"
+    },
+    {
+      "selector": "#ai-rating-changes > summary",
+      "ref": "ui_graph_estimation_history"
+    },
+    {
+      "selector": "#problem-graph .graph-review-form button",
+      "ref": "ui_f390ecfd63257831"
+    },
+    {
+      "selector": "#problem-graph .graph-ptype-badge",
+      "ref": "ui_78d060c3fc509993"
+    },
+    {
+      "selector": "#problem-graph .graph-ptype-badge",
+      "ref": "ui_03e825596d18f3ee"
+    },
+    { "selector": "#problem-graph th", "ref": "ui_graph_order" },
+    { "selector": "#problem-graph th", "ref": "ui_graph_difficulty_ai" },
+    { "selector": "#problem-graph th", "ref": "ui_graph_prerequisites" },
+    {
+      "selector": "#problem-graph .graph-author-link",
+      "ref": "ui_graph_author"
+    },
+    {
+      "selector": "#problem-graph .graph-author-link",
+      "attribute": "title",
+      "ref": "ui_graph_author_filter_title"
+    },
+    { "selector": "#problem-graph .graph-tech", "ref": "ui_graph_tech_prefix" },
+    {
+      "selector": "#problem-graph .graph-tech",
+      "ref": "ui_graph_similar_prefix"
+    },
+    {
+      "selector": "#problem-graph .graph-rating-split",
+      "ref": "ui_graph_split_rating"
+    },
+    {
+      "selector": "#problem-graph .graph-rating-split",
+      "attribute": "title",
+      "ref": "ui_graph_split_rating_title"
+    },
+    {
+      "selector": "#problem-graph .graph-updated",
+      "ref": "ui_graph_updated_time"
+    },
+    {
+      "selector": "#problem-graph .graph-updated",
+      "attribute": "title",
+      "ref": "ui_graph_updated_title"
+    },
+    { "selector": "#problem-graph-status", "ref": "ui_graph_status_count" },
+    { "selector": "#problem-graph-status", "ref": "ui_graph_status_filtered" },
+    { "selector": "#problem-graph-status", "ref": "ui_graph_empty_data" },
+    {
+      "selector": "#problem-graph-tech-stats span",
+      "ref": "ui_graph_empty_filter"
+    },
+    { "selector": "#problem-graph-scatter p", "ref": "ui_graph_empty_visible" },
+    {
+      "selector": "#problem-graph-tech-stats .graph-muted",
+      "ref": "ui_graph_estimate_notice"
+    },
+    {
+      "selector": "#problem-graph-scatter-button",
+      "ref": "ui_graph_scatter_close"
+    },
+    {
+      "selector": "#problem-graph .graph-review-toggle",
+      "ref": "ui_graph_review_write"
+    },
+    {
+      "selector": "#problem-graph .graph-review-toggle",
+      "ref": "ui_ai_review_rewrite"
+    },
+    {
+      "selector": "#problem-graph .graph-review-note",
+      "ref": "ui_graph_review_note"
+    },
+    {
+      "selector": "#problem-graph .graph-review-handled",
+      "ref": "ui_graph_review_handled"
+    },
+    {
+      "selector": "#problem-graph .graph-review-handled",
+      "attribute": "title",
+      "ref": "ui_graph_review_handled_title"
+    },
+    {
+      "selector": "#problem-graph .graph-legend-item",
+      "attribute": "title",
+      "ref": "ui_graph_rating_filter_title"
+    },
+    {
+      "selector": "#problem-graph .graph-tech-hit",
+      "attribute": "title",
+      "ref": "ui_graph_match_count_title"
+    },
+    {
+      "selector": "#problem-graph-scatter text",
+      "ref": "ui_graph_scatter_algorithm"
+    },
+    {
+      "selector": "#problem-graph-scatter text",
+      "ref": "ui_graph_scatter_insight"
+    },
+    { "selector": "#content > h4", "ref": "ui_ai_rating_sort" },
+    { "selector": "#problem-graph-status", "ref": "ui_graph_loading" },
+    {
+      "selector": "#problem-graph-search-button",
+      "ref": "ui_b40679a18df2ac9e"
+    },
+    { "selector": "#problem-graph .graph-filter", "ref": "ui_graph_sort" },
+    {
+      "selector": "#problem-graph :is(option,.graph-filter)",
+      "ref": "ui_graph_overall"
+    },
+    { "selector": "#problem-graph option", "ref": "ui_graph_algorithm" },
+    { "selector": "#problem-graph option", "ref": "ui_graph_insight" },
+    {
+      "selector": "#problem-graph .graph-filter",
+      "ref": "ui_graph_problem_type"
+    },
+    { "selector": "#problem-graph option", "ref": "ui_graph_normal" },
+    { "selector": "#problem-graph option", "ref": "ui_graph_educational" },
+    { "selector": "#problem-graph .graph-filter", "ref": "ui_graph_writer" },
+    { "selector": "#problem-graph-mine-label", "ref": "ui_graph_my_problems" },
+    {
+      "selector": "#problem-graph .graph-filter",
+      "ref": "ui_graph_self_solve"
+    },
+    {
+      "selector": "#problem-graph option",
+      "ref": "ui_graph_failed_or_partial"
+    },
+    { "selector": "#problem-graph option", "ref": "ui_graph_failed" },
+    { "selector": "#problem-graph option", "ref": "ui_graph_partial" },
+    { "selector": "#problem-graph option", "ref": "ui_graph_solved" },
+    {
+      "selector": "#problem-graph .graph-filter",
+      "ref": "ui_graph_after_editorial"
+    },
+    { "selector": "#problem-graph option", "ref": "ui_graph_understood" },
+    { "selector": "#problem-graph option", "ref": "ui_graph_experiment" },
+    {
+      "selector": "#problem-graph option",
+      "ref": "ui_graph_partly_understood"
+    },
+    { "selector": "#problem-graph option", "ref": "ui_graph_not_understood" },
+    { "selector": "#problem-graph-tech-filter", "ref": "ui_graph_technique" },
+    {
+      "selector": "#problem-graph-tech option",
+      "ref": "ui_graph_choose_technique"
+    },
+    {
+      "selector": "#problem-graph-tech-match option",
+      "ref": "ui_graph_match_all"
+    },
+    {
+      "selector": "#problem-graph-tech-match option",
+      "ref": "ui_graph_nearest"
+    },
+    {
+      "selector": "#problem-graph-tech-match",
+      "attribute": "title",
+      "ref": "ui_graph_match_title"
+    },
+    {
+      "selector": "#problem-graph-author",
+      "attribute": "placeholder",
+      "ref": "ui_graph_writer_placeholder"
+    },
+    { "selector": "#problem-graph-scatter-button", "ref": "ui_graph_scatter" }
+  ]
+}

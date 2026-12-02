@@ -1465,6 +1465,55 @@ test("unavailable verification after cancelling a view stays retryable for its r
 });
 
 for (const engine of ["katex", "mathjax"] as const) {
+  test(`${engine} original view repairs missed typesetting and preserves rendered formulas and controls`, async () => {
+    const f = fixture({ samples: false });
+    try {
+      const doc = f.dom.window.document;
+      doc.querySelector("script")!.src =
+        engine === "katex"
+          ? "https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js"
+          : "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js";
+      const block = doc.querySelector(".block")!;
+      block.before(doc.createTextNode("Original bare formula $B$"));
+      const formula = engine === "katex" ? ".katex" : "mjx-container";
+      const original = block.querySelector("p")!;
+      original.insertAdjacentHTML(
+        "afterend",
+        '<p id="rendered">$R$</p><pre id="original-code"><code>$C$</code></pre><p class="tex2jax_ignore">$I$</p><button id="original-control">control</button>',
+      );
+      doc.querySelector("#rendered")!.innerHTML =
+        engine === "katex"
+          ? '<span class="katex"><span class="katex-mathml"><math><semantics><mtext>$R$</mtext><annotation encoding="application/x-tex">\\text{\\$R\\$}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">$R$</span></span>'
+          : '<mjx-container class="MathJax" jax="CHTML"><mjx-math><mjx-mi>R</mjx-mi></mjx-math></mjx-container>';
+      const rendered = doc.querySelector(`#rendered ${formula}`)!;
+      const renderedHtml = rendered.outerHTML;
+      let clicks = 0;
+      const control =
+        doc.querySelector<HTMLButtonElement>("#original-control")!;
+      control.onclick = () => clicks++;
+      const outcome = await f.engine.translateProblem(() => true, f.catalog());
+      assert.equal(outcome.status, "applied");
+      f.engine.restoreProblem({ renderMath: true });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      assert.equal(doc.querySelector(".block"), block);
+      assert.ok(original.querySelector(formula));
+      assert.ok(doc.querySelector(`#content > div[style] ${formula}`));
+      assert.equal(doc.querySelector(`#rendered ${formula}`), rendered);
+      assert.equal(rendered.outerHTML, renderedHtml);
+      assert.equal(doc.querySelector("#original-code")!.textContent, "$C$");
+      assert.equal(doc.querySelector(".tex2jax_ignore")!.textContent, "$I$");
+      control.click();
+      assert.equal(clicks, 1);
+      f.engine.restoreProblem({ renderMath: true });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      assert.equal(original.querySelectorAll(formula).length, 1);
+      assert.equal(doc.querySelector(`#rendered ${formula}`), rendered);
+      assert.equal(rendered.outerHTML, renderedHtml);
+    } finally {
+      f.close();
+    }
+  });
+
   test(`${engine} profile renders title and pre formulas, keeps code and ignored text, and restores original nodes`, async () => {
     const f = fixture({ samples: false });
     try {

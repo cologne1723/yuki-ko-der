@@ -3,6 +3,8 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    { "selector": "#summary .left", "ref": "ui_user_most_favorited" },
+    { "selector": "#summary .left", "ref": "ui_user_highest_ai_rating" },
     {
       "selector": "#toplinks a",
       "ref": "ui_3c781a44dd66d97b",

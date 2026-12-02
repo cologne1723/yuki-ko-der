@@ -1,4 +1,12 @@
 {
+  "help_cli": "https://yukicoder.me/help/cli",
+  "help_language_features": "https://yukicoder.me/help/language_features",
+  "help_contest": "https://yukicoder.me/help/contest",
+  "help_judge_code": "https://yukicoder.me/help/judge_code",
+  "problems_graph": "https://yukicoder.me/problems/graph",
+  "statistics_ai_questions": "https://yukicoder.me/statistics/ai_questions",
+  "user_ai_code": "https://yukicoder.me/users/10/ai_code",
+  "user_ai_code_detail": "https://yukicoder.me/users/10/ai_code/82",
   "wiki_edit": "https://yukicoder.me/wiki/index/edit",
   "offer_exec": "https://yukicoder.me/offer/exec",
   "problemset": "https://yukicoder.me/problemsets/1",

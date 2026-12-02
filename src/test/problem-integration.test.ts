@@ -13,6 +13,25 @@ const contentCode = await bundle("src/content.ts", [
 
 for (const route of ["no/1", "18"]) {
   test(`route ${route}: full content integration preserves introductory prose and verifies original reference titles across toggles`, async () => {
+    const sourceTitle = route === "no/1" ? "題名 $T$" : "題名";
+    const targetTitle = route === "no/1" ? "제목 $T$" : "제목";
+    const pageContentCode =
+      route === "no/1"
+        ? await bundle("src/content.ts", [
+            {
+              problemNo: 1,
+              problemId: 18,
+              source: sourceTitle,
+              target: targetTitle,
+            },
+            {
+              problemNo: 2,
+              problemId: 19,
+              source: "参照問題",
+              target: "참조 문제",
+            },
+          ])
+        : contentCode;
     const source =
       '<div class="block"><h4>問題文</h4><p>Execution warning</p><p><a href="/problems/no/2">No.2 参照問題</a></p></div>';
     const digest = createHash("sha256").update(source).digest("hex");
@@ -21,10 +40,10 @@ schemaVersion: 1
 locale: ko
 problemNo: 1
 problemId: 18
-sourceTitle: 題名
+sourceTitle: ${sourceTitle}
 sourceHtmlSha256: ${digest}
 reviewStatus: unreviewed
-title: 제목
+title: ${targetTitle}
 ---
 
 Execution warning
@@ -34,7 +53,7 @@ Execution warning
 Translated statement
 `);
     const { dom, close } = page(
-      `<head><script src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js"></script></head><main id="content" data-problem-id="18"><h3>No.1 題名</h3><nav><a href="/problems/no/2">No.2 参照問題</a></nav>${source}</main>`,
+      `<head><script src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js"></script></head><main id="content" data-problem-id="18"><h3>No.1 ${sourceTitle}</h3><nav><a href="/problems/no/2">No.2 参照問題</a></nav>${source}</main>`,
       `https://yukicoder.me/problems/${route}`,
     );
     const calls: string[] = [];
@@ -54,12 +73,12 @@ Translated statement
         if (path.startsWith("https://translations.test/"))
           return new Response(translated);
         if (path.endsWith("/html")) return new Response(source);
-        return Response.json({ No: 1, ProblemId: 18, Title: "題名" });
+        return Response.json({ No: 1, ProblemId: 18, Title: sourceTitle });
       },
     });
     try {
       dom.window.eval(engineCode);
-      dom.window.eval(contentCode);
+      dom.window.eval(pageContentCode);
       for (let i = 0; i < 5; i++) await settle();
       const doc = dom.window.document;
       const notice = () => doc.querySelector("#yukicoder-ko-status")!;
@@ -73,6 +92,12 @@ Translated statement
         notice().querySelector<HTMLButtonElement>("button")!.click();
         await settle();
         assert.equal(doc.querySelector("#content > .block")!.outerHTML, source);
+        assert.match(
+          doc.querySelector("#content > h3")!.firstChild!.textContent!,
+          /^No\.1 題名/,
+        );
+        if (route === "no/1")
+          assert.ok(doc.querySelector("#content > h3 .katex"));
         assert.equal(doc.querySelector("nav a")!.textContent, "No.2 참조 문제");
         notice().querySelector<HTMLButtonElement>("button")!.click();
         for (let j = 0; j < 5; j++) await settle();
@@ -199,9 +224,9 @@ function observerFixture(engine: "katex" | "mathjax" = "katex") {
   dom.window.eval(engineCode);
   const api = host.yukicoderProblemTranslations!;
   host.yukicoderProblemTranslations = {
-    restoreProblem() {
+    restoreProblem(options) {
       state.restores++;
-      api.restoreProblem();
+      api.restoreProblem(options);
     },
     async translateProblem(...args) {
       if (args[2]?.retryVerification) state.sourceRetries++;
@@ -238,6 +263,34 @@ function observerFixture(engine: "katex" | "mathjax" = "katex") {
       button.click();
     },
   };
+}
+
+for (const engine of ["katex", "mathjax"] as const) {
+  for (const action of ["original", "disabled"] as const) {
+    test(`${engine} ${action} view typesets restored original formulas without triggering retranslation`, async () => {
+      const f = observerFixture(engine);
+      try {
+        await f.start();
+        const doc = f.dom.window.document;
+        const calls = f.state.bodyCalls;
+        if (action === "original") f.click("원문 보기");
+        else f.setEnabled(false);
+        await flushPage();
+        assert.match(
+          doc.querySelector(".block p")!.textContent!,
+          /^Japanese body /,
+        );
+        assert.ok(
+          doc.querySelector(
+            engine === "katex" ? ".block .katex" : ".block mjx-container",
+          ),
+        );
+        assert.equal(f.state.bodyCalls, calls);
+      } finally {
+        f.close();
+      }
+    });
+  }
 }
 
 test("translation view after unavailable verification reuses the failure until retry is clicked", async () => {
@@ -548,7 +601,11 @@ test("failed reapplication settles until site targets change again", async () =>
     assert.match(doc.querySelector(".block")!.textContent!, /Translated body/);
     f.click("원문 보기");
     await flushPage();
-    assert.equal(doc.querySelector(".block")!.outerHTML, observerSource);
+    assert.match(
+      doc.querySelector(".block p")!.textContent!,
+      /^Japanese body /,
+    );
+    assert.equal(doc.querySelector(".block annotation")!.textContent, "N");
     assert.equal(f.state.catalogs, 1);
   } finally {
     f.close();
@@ -638,10 +695,11 @@ test("a site rebuild during initial asynchronous preparation recovers without an
     assert.equal(f.state.bodyCalls, 2);
     f.click("원문 보기");
     await flushPage();
-    assert.equal(
-      doc.querySelector("#content > .block")!.outerHTML,
-      observerSource,
+    assert.match(
+      doc.querySelector(".block p")!.textContent!,
+      /^Japanese body /,
     );
+    assert.ok(doc.querySelector(".block mjx-container mjx-mi"));
   } finally {
     f.close();
   }

@@ -19,7 +19,14 @@
           },
           "attribute": {
             "type": "string",
-            "enum": ["alt", "aria-label", "placeholder", "title", "value"]
+            "enum": [
+              "alt",
+              "aria-label",
+              "placeholder",
+              "title",
+              "value",
+              "data-label"
+            ]
           },
           "preserveBoundaryWhitespace": { "type": "boolean" }
         },

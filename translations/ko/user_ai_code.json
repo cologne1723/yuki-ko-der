@@ -1,0 +1,24 @@
+{
+  "$schema": "../translations.schema.json",
+  "locale": "ko",
+  "sourceLocale": "ja",
+  "translations": [
+    {
+      "selector": "#content > p > a[href$='/ai_code']",
+      "ref": "ui_ai_code_back"
+    },
+    { "selector": "#content th", "ref": "ui_ai_code_author" },
+    { "selector": "#content th", "ref": "ui_ai_code_reference_url" },
+    { "selector": "#ai_code_url_copy", "ref": "ui_ai_code_copy_link" },
+    { "selector": "#ai_code_copy", "ref": "ui_ai_code_copy_code" },
+    { "selector": "#content a[href$='/raw']", "ref": "ui_ai_code_open_text" },
+    { "selector": "#content > p", "ref": "ui_ai_code_update_notice" },
+    { "selector": "#content th", "ref": "ui_986266f0c316295b" },
+    { "selector": "#content th", "ref": "ui_ai_code_size" },
+    { "selector": "#content h3", "ref": "ui_ai_code_heading" },
+    { "selector": "#content > p", "ref": "ui_ai_code_intro" },
+    { "selector": "#content > div.mb-2", "ref": "ui_ai_code_language" },
+    { "selector": "#content :is(strong,a)", "ref": "ui_ai_code_all_count" },
+    { "selector": "#content th", "ref": "ui_ai_code_updated" }
+  ]
+}

@@ -20,9 +20,9 @@ test("redacts submission code before Ace initializes while retaining problem exa
   }
 });
 
-test("removes Ace buffers and unopened code editor dialogs from snapshots", async () => {
+test("removes Ace and CodeMirror buffers and unopened code editor dialogs from snapshots", async () => {
   const dom = new JSDOM(
-    '<button>Run</button><div class="ace_editor"><div class="ace_text-layer">private-buffer</div></div><div id="modal_code_editor">private-dialog</div>',
+    '<button>Run</button><div class="ace_editor"><div class="ace_text-layer">private-buffer</div></div><div class="cm-editor"><div class="cm-content">private-buffer</div></div><div id="problem-html-editor">private-buffer</div><div id="rich_source">private-buffer</div><pre id="ai_code_source">private-buffer</pre><div id="modal_code_editor">private-dialog</div>',
   );
   try {
     const original = dom.window.document.documentElement.outerHTML;

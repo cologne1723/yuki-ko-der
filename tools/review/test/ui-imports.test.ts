@@ -10,6 +10,57 @@ import { CollectionReviewStore } from "../src/collection-review.ts";
 import { createZip } from "../../ui-collector/src/export.ts";
 import { fixture } from "./collection-fixture.ts";
 
+test("mobile table labels survive collection import and save as attribute translations", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "ui-import-mobile-label-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, "translations/ko"), { recursive: true });
+  await writeFile(
+    join(root, "translations/ko.messages.json"),
+    JSON.stringify({
+      messages: [
+        {
+          id: "known",
+          source: "日本語",
+          target: "한국어",
+          reviewStatus: "unreviewed",
+        },
+      ],
+    }),
+  );
+  await writeFile(
+    join(root, "translations/ko/main.json"),
+    JSON.stringify({
+      translations: [{ ref: "known", selector: "td", attribute: "data-label" }],
+    }),
+  );
+  const bundle = fixture(
+    '<html><head></head><body><table><tr><td data-collector-node="1" data-label="日本語">1050</td></tr></table></body></html>',
+  );
+  bundle.findings[0].kind = "data-label";
+  Object.assign(bundle.occurrences[0], {
+    kind: "data-label",
+    category: "interface",
+    liveCssSelectorHint: "td",
+    snapshotNodeLocator: '//*[@data-collector-node="1"]/@data-label',
+  });
+  const collections = new CollectionReviewStore(root);
+  await collections.import(createZip(bundle));
+  const store = new UiImportStore(new UiReviewStore(root), collections, root);
+  const task = (await store.list()).tasks[0];
+  assert.equal(task.locations[0].verified, true);
+  assert.equal(task.locations[0].attribute, "data-label");
+  await store.save(task.id, {
+    revision: task.revision,
+    action: "save-draft",
+    target: "표 제목",
+  });
+  assert.equal(
+    JSON.parse(await readFile(join(root, "translations/ko/main.json"), "utf8"))
+      .translations[0].attribute,
+    "data-label",
+  );
+});
+
 test("aggregate button labels that runtime cannot translate remain unverified", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "ui-import-aggregate-"));
   t.after(() => rm(root, { recursive: true, force: true }));

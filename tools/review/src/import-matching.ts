@@ -83,6 +83,7 @@ export async function collectImportTasks(
           "alt",
           "aria-label",
           "placeholder",
+          "data-label",
         ].includes(observation.kind)
           ? observation.kind
           : observation.kind === "button-label" &&

@@ -59,12 +59,20 @@ test("dictionary scopes use original attributes while locators refer to redacted
 
 test("collects rendered text and interface attributes", async () => {
   const doc = page(
-    `<main><article class="problem-statement">日本語の説明</article><button aria-label="実行">実行</button><input placeholder="名前を入力"><input type="submit" value="送信"></main>`,
+    `<main><article class="problem-statement">日本語の説明</article><button aria-label="実行">実行</button><input placeholder="名前を入力"><input type="submit" value="送信"><table><tr><td data-label="AI推定難易度">1050</td></tr></table></main>`,
   );
   const candidates = collectCandidates(doc);
   assert.ok(candidates.some((candidate) => candidate.text === "日本語の説明"));
   assert.ok(candidates.some((candidate) => candidate.kind === "aria-label"));
   assert.ok(candidates.some((candidate) => candidate.kind === "placeholder"));
+  assert.ok(
+    candidates.some(
+      (candidate) =>
+        candidate.kind === "data-label" &&
+        candidate.attribute === "data-label" &&
+        candidate.text === "AI推定難易度",
+    ),
+  );
   assert.ok(
     candidates.some(
       (candidate) =>

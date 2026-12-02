@@ -77,6 +77,7 @@ export function collectCandidates(
       ["alt", "alt"],
       ["aria-label", "aria-label"],
       ["placeholder", "placeholder"],
+      ["data-label", "data-label"],
     ];
     for (const [kind, attr] of attrs) {
       const value = element.getAttribute(attr) ?? "";

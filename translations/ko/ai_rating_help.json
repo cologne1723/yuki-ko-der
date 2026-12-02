@@ -1,0 +1,218 @@
+{
+  "$schema": "../translations.schema.json",
+  "locale": "ko",
+  "sourceLocale": "ja",
+  "translations": [
+    {
+      "selector": "#content .ai-rating-help p",
+      "ref": "ui_help_e69683827fe9815c"
+    },
+    {
+      "selector": "#content .ai-rating-help p",
+      "ref": "ui_help_d6e0e6c047a2eada"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_b5e1499c24035fff"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_669e0eb92d0c363f"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_9f85cd66e43c9ece"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_e733e2f41f594c8c"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_c4516beb7f1f5820"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_4d1f9529b6b8b0eb"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_d5e296483165d82d"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_1169bc5c64249b55"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_2165297815808c5b"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_78f19f0af4ba2bd1"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_55e53cfd434419de"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_0a09485fc19abb7c"
+    },
+    { "selector": "#content .ai-rating-help b", "ref": "ui_graph_self_solve" },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_c43bf6221a35c494"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_a07c0904cc74f409"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_cf9a7399075aa54c"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_53e9e36b9bcb2f45"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_f144d3e21235ef37"
+    },
+    { "selector": "#content .ai-rating-help b", "ref": "ui_graph_technique" },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_24a58c268bd6c66a"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_9fad5cce054f3e09"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_bce5469f0b8f5a3e"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_b06c3fafa2e11a8b"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_afcd3523c6d2b63b"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_3f8aa49f8842f75f"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_23692ecd7f95f15e"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_2b85eacfb7b1a183"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_767b8dce57d2256f"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_b07de57a13fb2b58"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_c8a982e81f8c4a96"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_e93962cf2cc6702c"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_5a3ae834ca91462a"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_eb2b3b84064e2369"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_graph_after_editorial"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_801f410529d81112"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_2b3d19d882db03ca"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_36fd656200d4dae7"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_b1e485a5ec02b718"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_ce6d9bb575039f14"
+    },
+    {
+      "selector": "#content .ai-rating-help b",
+      "ref": "ui_help_1c569521bce98132"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_4503434a3a177e77"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_d076fc60e823dc17"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_ee99ab4a999c7f13"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_4f91a1e4bd6ec2d8"
+    },
+    {
+      "selector": "#content .ai-rating-help dd",
+      "ref": "ui_help_d12213f0155a7ffd"
+    },
+    {
+      "selector": "#content .ai-rating-help dd",
+      "ref": "ui_help_3e1c536ec399f084"
+    },
+    {
+      "selector": "#content .ai-rating-help dd",
+      "ref": "ui_help_632b122ae6dc3e1d"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_c159dea79fe43eb8"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_4236b2d49fe14c4e"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_30af5e3d2257ab2f"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_103a0b3700bed354"
+    },
+    {
+      "selector": "#content .ai-rating-help li",
+      "ref": "ui_help_729557369f92036c"
+    },
+    { "selector": "title", "ref": "ui_help_fdadfbfea082886f" }
+  ]
+}

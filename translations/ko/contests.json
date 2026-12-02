@@ -3,6 +3,10 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    {
+      "selector": "#content .contest-tag-recruiting",
+      "ref": "ui_contest_recruiting"
+    },
     { "selector": "#toplinks a", "ref": "ui_41ef26891107b5a3" },
     { "selector": "#toplinks a", "ref": "ui_406c11fd7b024ac5" },
     { "selector": "#content", "ref": "ui_404333a453db0bc8" },

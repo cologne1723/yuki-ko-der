@@ -32,7 +32,7 @@ export const usageSchema = z.strictObject({
   selector: text,
   variant: z.number().int().min(0).optional(),
   attribute: z
-    .enum(["alt", "aria-label", "placeholder", "title", "value"])
+    .enum(["alt", "aria-label", "placeholder", "title", "value", "data-label"])
     .optional(),
   preserveBoundaryWhitespace: z.boolean().optional(),
 });

@@ -3,6 +3,31 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    {
+      "selector": "#mobile-nav-toggle",
+      "attribute": "aria-label",
+      "ref": "ui_mobile_menu_toggle"
+    },
+    {
+      "selector": "#mobile-home",
+      "attribute": "aria-label",
+      "ref": "ui_mobile_home"
+    },
+    {
+      "selector": "#tabs-menu-toggle",
+      "attribute": "aria-label",
+      "ref": "ui_mobile_tabs_toggle"
+    },
+    { "selector": "#tabs-menu-button > span", "ref": "ui_mobile_other_tabs" },
+    {
+      "selector": "#toplinks a[href='/problems/graph']",
+      "ref": "ui_ai_rating_sort"
+    },
+    {
+      "selector": "#toplinks a[href='/statistics/ai_questions']",
+      "ref": "ui_ai_questions"
+    },
+    { "selector": "#toplinks a[href$='/ai_code']", "ref": "ui_ai_code" },
     { "selector": "#sidelinks > a[href='/']", "ref": "ui_5dc14e1bc6daa7b0" },
     {
       "selector": "#sidelinks > a[href='/problems']",

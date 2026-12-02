@@ -28,7 +28,7 @@ declare global {
           catalog?: ProblemCatalog,
           options?: { refresh?: boolean; retryVerification?: boolean },
         ): Promise<ProblemOutcome>;
-        restoreProblem(): void;
+        restoreProblem(options?: { renderMath?: boolean }): void;
       }
     | undefined;
 }
@@ -96,10 +96,10 @@ declare global {
     };
   }
   const { notify } = notices;
-  // Include the submission's source container before Ace initializes, as well
-  // as dynamically created Ace editors. Modal controls remain translatable.
+  // Protect source containers before initialization and both editor engines.
+  // Controls around the editors remain translatable.
   const editorSelector =
-    ".ace_editor, #content[data-submission-id] #code, #modal_code_editor";
+    ".ace_editor, .cm-editor, #content[data-submission-id] #code, #modal_code_editor, #problem-html-editor, #rich_source, #ai_code_source";
   const mutations = new TranslationMutations(document, editorSelector);
   mutations.watch(
     [...problemTitleSelectors, "#content a[href]", "#tags_tbody"],
@@ -185,7 +185,9 @@ declare global {
     titlesReady = false;
     pageTitleEnabled = true;
     titleHistory.restore();
-    globalThis.yukicoderProblemTranslations?.restoreProblem();
+    globalThis.yukicoderProblemTranslations?.restoreProblem({
+      renderMath: !globallyEnabled,
+    });
     history.restore();
     notices.clear();
     if (!live()) return;
@@ -197,7 +199,9 @@ declare global {
       checkProblem = undefined;
       retrySource = undefined;
       retryLoading = undefined;
-      globalThis.yukicoderProblemTranslations?.restoreProblem();
+      globalThis.yukicoderProblemTranslations?.restoreProblem({
+        renderMath: true,
+      });
       restorePageTitle();
       notices.notifyText("source", "");
       notices.notifyText("problem", "일본어 원문입니다");

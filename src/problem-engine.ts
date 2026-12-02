@@ -4,6 +4,7 @@ import {
   sourceStatementNodes,
 } from "translation-core/problem-document";
 import { detectProblemRenderProfile } from "translation-core/problem-render-profile";
+import { renderProblemMath } from "translation-core/problem-math";
 import { sampleDataValues } from "translation-core/problem-samples";
 import {
   createProblemLoader,
@@ -54,11 +55,55 @@ export function createProblemEngine(host: Window & typeof globalThis) {
   let session: Session | undefined;
   let applicationRevision = 0;
   let activeReplacement: Replacement | undefined;
-  function restoreProblem() {
+  function restoreProblem(options: { renderMath?: boolean } = {}) {
     applicationRevision++;
     const previous = activeReplacement;
     activeReplacement = undefined;
     previous?.restore();
+    if (options.renderMath) {
+      // The site's one-time typesetting can finish while the originals are
+      // detached. Repair restored TeX using the same bundled renderer, keeping
+      // the original elements, controls, and already-rendered formulas intact.
+      const revision = applicationRevision;
+      const content = document.querySelector<HTMLElement>(
+        "#content[data-problem-id]",
+      );
+      const profile = detectProblemRenderProfile(document);
+      if (!content || !profile) return;
+      const title = content.querySelector<HTMLElement>(":scope > h3");
+      const roots = [
+        ...(title ? [title] : []),
+        ...sourceStatementNodes(content).flatMap((node) => {
+          if (node.nodeType === 1) return [node as HTMLElement];
+          if (node.nodeType !== 3 || !/\$|\\[([]/u.test(node.textContent ?? ""))
+            return [];
+          // Bare statement text also needs a render root. Keep this transparent
+          // wrapper so a quick language toggle can retain the same nodes even
+          // while MathJax is still preparing their output.
+          const scope = document.createElement("div");
+          scope.style.display = "contents";
+          node.replaceWith(scope);
+          scope.append(node);
+          return [scope];
+        }),
+      ];
+      void (async () => {
+        // Let the content controller restore translated title/UI text before
+        // typesetting replaces their tracked text nodes.
+        await Promise.resolve();
+        for (const root of roots) {
+          if (revision !== applicationRevision) return;
+          if (!root.isConnected) continue;
+          await renderProblemMath(root as HTMLElement, profile, {
+            fontUrl: (host.browser ?? host.chrome)?.runtime?.getURL?.(
+              "mathjax/fonts/woff-v2",
+            ),
+          });
+        }
+      })().catch((error) => {
+        console.warn("[yukicoder-ko] Original math rendering failed", error);
+      });
+    }
   }
 
   function verifySource(

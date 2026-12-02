@@ -60,77 +60,79 @@ for (const insertion of ["text", "paragraph", "empty-text"] as const) {
     }
   });
 }
-test("submission editors stay untouched and do not trigger rescans while surrounding UI translates", async () => {
-  const { dom, close } = page(
-    '<main id="content" data-submission-id="1184874"><div id="code">source</div><button>source</button></main><div id="source_code_modal"><div id="modal_code_editor">source</div><button>source</button></div>',
-    "https://yukicoder.me/submissions/1184874",
-  );
-  let changed!: Change;
-  Object.assign(dom.window, {
-    chrome: {
-      runtime: {
-        getURL: (p: string) => p,
-        sendMessage: async () => statusCatalog("제목"),
-      },
-      storage: {
-        local: { get: async () => ({}) },
-        onChanged: {
-          addListener: (fn: Change) => {
-            changed = fn;
+for (const editorClass of ["ace_editor", "cm-editor"]) {
+  test(`${editorClass} submission editors stay untouched and do not trigger rescans while surrounding UI translates`, async () => {
+    const { dom, close } = page(
+      '<main id="content" data-submission-id="1184874"><div id="code">source</div><button>source</button></main><div id="source_code_modal"><div id="modal_code_editor">source</div><button>source</button></div>',
+      "https://yukicoder.me/submissions/1184874",
+    );
+    let changed!: Change;
+    Object.assign(dom.window, {
+      chrome: {
+        runtime: {
+          getURL: (p: string) => p,
+          sendMessage: async () => statusCatalog("제목"),
+        },
+        storage: {
+          local: { get: async () => ({}) },
+          onChanged: {
+            addListener: (fn: Change) => {
+              changed = fn;
+            },
           },
         },
       },
-    },
-    fetch: async () =>
-      Response.json({
-        translations: [
-          { selector: "div, button", source: "source", target: "target" },
-        ],
-      }),
+      fetch: async () =>
+        Response.json({
+          translations: [
+            { selector: "div, button", source: "source", target: "target" },
+          ],
+        }),
+    });
+    try {
+      dom.window.eval(code);
+      await settle();
+      const doc = dom.window.document;
+      const editor = doc.querySelector("#code")!;
+      const modal = doc.querySelector("#modal_code_editor")!;
+      assert.equal(editor.textContent, "source");
+      assert.equal(modal.textContent, "source");
+      assert.deepEqual(
+        [...doc.querySelectorAll("button")].map((e) => e.textContent),
+        ["target", "target"],
+      );
+      let queries = 0;
+      const query = doc.querySelectorAll.bind(doc);
+      doc.querySelectorAll = ((selector: string) => {
+        queries++;
+        return query(selector);
+      }) as typeof doc.querySelectorAll;
+      editor.className = `${editorClass} editor-focused`;
+      editor.innerHTML = '<div class="ace_line">source</div>';
+      modal.textContent = "changed code";
+      await settle();
+      assert.equal(queries, 0);
+      assert.equal(editor.textContent, "source");
+      const ui = doc.createElement("button");
+      ui.textContent = "source";
+      doc.querySelector("#source_code_modal")!.append(ui);
+      const dynamic = doc.createElement("div");
+      dynamic.className = editorClass;
+      dynamic.innerHTML = "<div>source</div>";
+      doc.querySelector("#content")!.append(dynamic);
+      await settle();
+      assert.equal(ui.textContent, "target");
+      assert.equal(dynamic.textContent, "source");
+      changed({ translationEnabled: { newValue: false } }, "local");
+      await settle();
+      assert.equal(ui.textContent, "source");
+      assert.equal(editor.textContent, "source");
+      assert.equal(modal.textContent, "changed code");
+    } finally {
+      close();
+    }
   });
-  try {
-    dom.window.eval(code);
-    await settle();
-    const doc = dom.window.document;
-    const editor = doc.querySelector("#code")!;
-    const modal = doc.querySelector("#modal_code_editor")!;
-    assert.equal(editor.textContent, "source");
-    assert.equal(modal.textContent, "source");
-    assert.deepEqual(
-      [...doc.querySelectorAll("button")].map((e) => e.textContent),
-      ["target", "target"],
-    );
-    let queries = 0;
-    const query = doc.querySelectorAll.bind(doc);
-    doc.querySelectorAll = ((selector: string) => {
-      queries++;
-      return query(selector);
-    }) as typeof doc.querySelectorAll;
-    editor.className = "ace_editor ace_focus";
-    editor.innerHTML = '<div class="ace_line">source</div>';
-    modal.textContent = "changed code";
-    await settle();
-    assert.equal(queries, 0);
-    assert.equal(editor.textContent, "source");
-    const ui = doc.createElement("button");
-    ui.textContent = "source";
-    doc.querySelector("#source_code_modal")!.append(ui);
-    const dynamic = doc.createElement("div");
-    dynamic.className = "ace_editor";
-    dynamic.innerHTML = "<div>source</div>";
-    doc.querySelector("#content")!.append(dynamic);
-    await settle();
-    assert.equal(ui.textContent, "target");
-    assert.equal(dynamic.textContent, "source");
-    changed({ translationEnabled: { newValue: false } }, "local");
-    await settle();
-    assert.equal(ui.textContent, "source");
-    assert.equal(editor.textContent, "source");
-    assert.equal(modal.textContent, "changed code");
-  } finally {
-    close();
-  }
-});
+}
 test("dynamic contest problem options translate titles and preserve selection, values and restoration", async () => {
   const { dom, close } = page('<body><main id="content"></main></body>');
   let changed!: Change;

@@ -1,0 +1,10 @@
+{
+  "$schema": "../translations.schema.json",
+  "locale": "ko",
+  "sourceLocale": "ja",
+  "translations": [
+    { "selector": "#content h4", "ref": "ui_ai_questions_count" },
+    { "selector": "#content p.description", "ref": "ui_ai_questions_intro" },
+    { "selector": "#content > p", "ref": "ui_ai_questions_login" }
+  ]
+}

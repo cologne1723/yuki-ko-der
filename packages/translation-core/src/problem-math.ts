@@ -14,7 +14,7 @@ const TEX_OPTIONS: renderMathInElement.RenderMathInElementOptions = {
     { left: "\\[", right: "\\]", display: true },
   ],
   ignoredTags: ["script", "noscript", "style", "textarea", "code", "option"],
-  ignoredClasses: ["tex2jax_ignore"],
+  ignoredClasses: ["tex2jax_ignore", "katex", "MathJax"],
 };
 
 export async function renderProblemMath(
@@ -28,7 +28,7 @@ export async function renderProblemMath(
     );
   if (profile.engine === "katex") {
     if (
-      root.closest(".tex2jax_ignore") ||
+      root.closest(".tex2jax_ignore, .katex, .MathJax, mjx-container") ||
       TEX_OPTIONS.ignoredTags?.some((tag) => tag === root.tagName.toLowerCase())
     )
       return;

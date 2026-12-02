@@ -3,6 +3,41 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    { "selector": "#content p", "ref": "ui_help_improvement_updated" },
+    { "selector": "#content p", "ref": "ui_help_feature_request_prefix" },
+    { "selector": "#content li", "ref": "ui_help_ac_updated" },
+    { "selector": "#content li", "ref": "ui_help_wa_updated" },
+    { "selector": "#content li", "ref": "ui_help_mle_updated" },
+    { "selector": "#content li", "ref": "ui_help_ole_updated" },
+    { "selector": "#content p", "ref": "ui_help_stdin_updated" },
+    { "selector": "#content p", "ref": "ui_help_hidden_contest_updated" },
+    { "selector": "#content p", "ref": "ui_help_easy_updated" },
+    { "selector": "#content p", "ref": "ui_help_cpu_updated" },
+    { "selector": "#content p", "ref": "ui_help_occupy_updated" },
+    { "selector": "#content p", "ref": "ui_help_timing_updated" },
+    { "selector": "#content p", "ref": "ui_help_precision_updated" },
+    { "selector": "#content p", "ref": "ui_help_classes_updated" },
+    { "selector": "#content p", "ref": "ui_help_source_limit_updated" },
+    { "selector": "#content p", "ref": "ui_help_scala_updated" },
+    { "selector": "#content p", "ref": "ui_help_cli_prefix" },
+    { "selector": "#content b", "ref": "ui_help_submit_token" },
+    { "selector": "#content p", "ref": "ui_help_cli_suffix" },
+    { "selector": "#content a[href='/help/cli']", "ref": "ui_help_cli_title" },
+    {
+      "selector": "#content p:has(> a[href='/help/cli'])",
+      "ref": "ui_help_please_read"
+    },
+    { "selector": "#content b", "ref": "ui_563353f15881499d" },
+    { "selector": "#content p", "ref": "ui_4029fca3ede05123" },
+    {
+      "selector": "#content a[href^='https://docs.google.com/forms/']",
+      "ref": "ui_help_feature_form"
+    },
+    {
+      "selector": "#content p:has(> a[href^='https://docs.google.com/forms/'])",
+      "ref": "ui_help_or"
+    },
+    { "selector": "#content p", "ref": "ui_01ea03e68e613542" },
     {
       "selector": "#toplinks a",
       "ref": "ui_4cd235ac2d741633"

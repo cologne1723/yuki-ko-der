@@ -13,7 +13,13 @@ export const MAX_TOTAL_BYTES = 100 * 1024 * 1024;
 
 export type FindingCategory = "interface" | "content" | "uncertain";
 export type TextKind =
-  "text" | "title" | "alt" | "aria-label" | "placeholder" | "button-label";
+  | "text"
+  | "title"
+  | "alt"
+  | "aria-label"
+  | "placeholder"
+  | "data-label"
+  | "button-label";
 
 export type DictionaryScope = DictionaryIdentity["scopes"][number];
 

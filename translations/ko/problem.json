@@ -3,6 +3,11 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    { "selector": "#content .ai-review-send", "ref": "ui_ai_review_rewrite" },
+    {
+      "selector": "#content .problem-header-main > div",
+      "ref": "ui_ai_rating_prefix"
+    },
     {
       "selector": "#content a[href^='/problems/'][href$='/testcase.zip']",
       "ref": "ui_076f31875c92a267"

@@ -3,6 +3,40 @@
   "locale": "ko",
   "sourceLocale": "ja",
   "translations": [
+    { "selector": "#content th", "ref": "ui_ai_rating" },
+    {
+      "selector": "#content td.col-ai-rating",
+      "attribute": "data-label",
+      "ref": "ui_ai_rating"
+    },
+    {
+      "selector": "#content option[value='ai_rating_asc']",
+      "ref": "ui_ai_rating_ascending"
+    },
+    {
+      "selector": "#content option[value='ai_rating_desc']",
+      "ref": "ui_ai_rating_descending"
+    },
+    {
+      "selector": "#content input[name='no']",
+      "attribute": "aria-label",
+      "ref": "ui_problem_no_from"
+    },
+    {
+      "selector": "#content input[name='no']",
+      "attribute": "placeholder",
+      "ref": "ui_from_placeholder"
+    },
+    {
+      "selector": "#content input[name='no_to']",
+      "attribute": "aria-label",
+      "ref": "ui_problem_no_to"
+    },
+    {
+      "selector": "#content input[name='no_to']",
+      "attribute": "placeholder",
+      "ref": "ui_to_placeholder"
+    },
     { "selector": "#toplinks a", "ref": "ui_d0e49d808cba9f27" },
     { "selector": "#toplinks a", "ref": "ui_f273a00cb28e4a91" },
     { "selector": "#toplinks a", "ref": "ui_78d060c3fc509993" },

@@ -63,7 +63,7 @@ export function sanitizeClone(document: Document): {
     // buffers outside its hidden textarea, before serialization or extraction.
     if (
       element.matches(
-        ".ace_editor, #modal_code_editor, #content[data-submission-id] #code",
+        ".ace_editor, .cm-editor, #modal_code_editor, #problem-html-editor, #rich_source, #ai_code_source, #content[data-submission-id] #code",
       )
     ) {
       element.remove();

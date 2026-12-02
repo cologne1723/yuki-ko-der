@@ -76,9 +76,13 @@ export function collectionsRoutes(
       return c.json({
         ...(await uiStore.draftOptions(o.exactText, url.pathname)),
         selector,
-        attribute: ["title", "alt", "aria-label", "placeholder"].includes(
-          o.kind,
-        )
+        attribute: [
+          "title",
+          "alt",
+          "aria-label",
+          "placeholder",
+          "data-label",
+        ].includes(o.kind)
           ? o.kind
           : o.kind === "button-label" && /^input\b/iu.test(selector)
             ? "value"

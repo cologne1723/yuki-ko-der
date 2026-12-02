@@ -22,6 +22,7 @@ const kind = z.enum([
   "alt",
   "aria-label",
   "placeholder",
+  "data-label",
   "button-label",
 ]);
 const counts = z.looseObject({
