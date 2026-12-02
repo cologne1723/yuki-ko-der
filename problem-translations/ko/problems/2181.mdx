@@ -10,37 +10,44 @@ machineReview: unreviewed
 title: "LRM Question 2"
 ---
 
-다음 값을 $M$으로 나눈 나머지를 구하라냥.
+## 문제 설명
 
-$$\sum_{n=L}^{R}\left(\left(\prod_{i=1}^{n}\frac1{i^2}\right)\sum_{i=1}^{n-1}\left(\prod_{j=1}^{i}(n-j+1)^2\prod_{j=i+1}^{n}j^2\right)\right)$$
+양의 정수 $L, R, M$이 주어집니다. 다음 값을 $M$으로 나눈 나머지를 구하세요.
+
+$\displaystyle \sum_{n=L}^{R} \left( \left( \prod_{i=1}^{n} \dfrac{ 1 }{ i^{2} } \right) \sum_{i=1}^{n-1} \left( \prod_{j=1}^{i} (n - j + 1)^{2} \prod_{j=i+1}^{n} j^{2} \right) \right)$
+
+단, 이 문제의 제한 아래에서 위 식의 값은 항상 음이 아닌 정수가 됨이 보장됩니다.
 
 <details>
-<summary>$\sum$, $\prod$의 정의 (클릭하여 펼치기)</summary>
+<summary><b>$\sum, \prod$의 정의 (클릭하여 펼치기)</b></summary>
 
-길이가 $n$인 수열 $a=(a_1,a_2,\dots,a_n)$에 대해 다음과 같이 정의합니다.
+길이가 $n$인 수열 $a = ( a_{1}, a_{2}, \dots, a_{n} )$에 대해, $\displaystyle \sum_{i=l}^{r} a_{i}$ 및 $\displaystyle \prod_{i=l}^{r} a_{i}$는 다음과 같이 정의됩니다.
 
-$$\sum_{i=l}^{r}a_i=a_l+a_{l+1}+\cdots+a_r$$
-$$\prod_{i=l}^{r}a_i=a_l\times a_{l+1}\times\cdots\times a_r$$
+- $\displaystyle \sum_{i=l}^{r} a_{i} = a_{l} + a_{l+1} + \cdots + a_{r}$
+- $\displaystyle \prod_{i=l}^{r} a_{i} = a_{l} \times a_{l+1} \times \cdots \times a_{r}$
 
-단, $n,l,r$은 모두 $1\le l\le r\le n$을 만족하는 정수입니다.
+단, $n,l,r$은 모두 $1 \leq l \leq r \leq n$을 만족하는 정수입니다.
 
 </details>
 
-## 조건
-
-- $2\le L\le R\le10^{18}$
-- $R-L\le10^5$
-- $1\le M\le10^6$
-
 ## 입력
 
+입력은 다음 형식으로 주어집니다.
+
 ```text
-L R M
+$L\ R\ M$
 ```
+
+## 제한
+
+- $2 \leq L \leq R \leq 10^{18}$
+- $R - L \leq 10^{5}$
+- $1 \leq M \leq 10^{6}$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-답을 출력하라냥.
+답을 한 줄에 출력하세요.
 
 ## 예제
 
@@ -58,6 +65,22 @@ L R M
 4
 ```
 
+$\displaystyle f(L,R) = \sum_{n=L}^{R} \left( \left( \prod_{i=1}^{n} \dfrac{ 1 }{ i^{2} } \right) \sum_{i=1}^{n-1} \left( \prod_{j=1}^{i} (n - j + 1)^{2} \prod_{j=i+1}^{n} j^{2} \right) \right)$라 하고,
+
+$\begin{aligned} &g_{1}(n) = \prod_{i=1}^{n} \dfrac{ 1 }{ i^{2} }, \\ &g_{2}(n) = \sum_{i=1}^{n-1} \left( \prod_{j=1}^{i} (n - j + 1)^{2} \prod_{j=i+1}^{n} j^{2} \right), \\ &h_{1}(i) = \prod_{j=1}^{i} (n - j + 1)^{2}, \\ &h_{2}(i) = \prod_{j=i+1}^{n} j^{2} \end{aligned}$
+
+로 두면,
+
+$\displaystyle g_{2}(n) = \sum_{i=1}^{n-1} ( h_{1}(i) \times h_{2}(i) )$
+
+이고,
+
+$\displaystyle f(L,R) = \sum_{n=L}^{R} ( g_{1}(n) \times g_{2}(n) )$
+
+입니다.
+
+이때 $f(2,5) = 340$이며, 이를 $8$로 나눈 나머지는 $4$입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -72,6 +95,8 @@ L R M
 0
 ```
 
+$f(2,2) = 4$이며, 이는 $2$로 나누어떨어집니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -85,3 +110,5 @@ L R M
 ```text
 599998
 ```
+
+$f(L,R)$의 값은 매우 커질 수 있습니다.

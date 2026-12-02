@@ -10,21 +10,35 @@ machineReview: unreviewed
 title: "일변수 이차식 mod 홀수 소수"
 ---
 
-홀수 소수 $P$가 주어진다냥. $K=(P-1)/2$라 할 때, 합동식 $n^2+3n+K^2+4K+2\equiv0\pmod P$가 정수해를 가지는지 판정하라냥.
+## 문제 설명
+
+입력으로 홀수 소수 $P$가 주어집니다.
+
+양의 정수 $\dfrac{P - 1}{2}$를 $K$라고 할 때, 합동식
+
+$\displaystyle n^2 + 3n + K^2 + 4K + 2 \equiv 0 \pmod{P}$
+
+에 정수해 $n$이 존재하는지 판정하세요.
 
 ## 입력
 
 ```text
-P
+$P$
 ```
 
-## 조건
+## 제한
 
-- $P$는 $10^9$ 미만의 홀수 소수이다냥.
+- $P$는 $10^9$ 미만의 홀수 소수입니다.
 
 ## 출력
 
-정수해가 존재하면 `YES`, 없으면 `NO`를 출력하라냥.
+양의 정수 $\dfrac{P - 1}{2}$를 $K$라고 할 때, 합동식
+
+$\displaystyle n^2 + 3n + K^2 + 4K + 2 \equiv 0 \pmod{P}$
+
+에 정수해 $n$이 존재하면 `YES`, 존재하지 않으면 `NO`를 출력하세요.
+
+마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -42,6 +56,12 @@ P
 NO
 ```
 
+이번에는 $P = 3$이므로 $K = 1$입니다. 법 $3$에 대한 합동식의 정수해 $n$의 존재 여부를 조사하려면 $n \in \{0,1,2\}$인 경우만 생각하면 충분하지만,
+
+$\displaystyle \begin{array}{rcl} &\displaystyle (0^2 + 3 \times 0 + 1^2 + 4 \times 1 + 2) \bmod 3 &\displaystyle = &\displaystyle 7 \bmod 3 = 1 \neq 0 \\ &\displaystyle (1^2 + 3 \times 1 + 1^2 + 4 \times 1 + 2) \bmod 3 &\displaystyle = &\displaystyle 11 \bmod 3 = 2 \neq 0 \\ &\displaystyle (2^2 + 3 \times 2 + 1^2 + 4 \times 1 + 2) \bmod 3 &\displaystyle = &\displaystyle 17 \bmod 3 = 2 \neq 0 \end{array}$
+
+이므로 정수해는 존재하지 않습니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -56,6 +76,12 @@ NO
 NO
 ```
 
+이번에는 $P = 5$이므로 $K = 2$입니다. 법 $5$에 대한 합동식의 정수해 $n$의 존재 여부를 조사하려면 $n \in \{0,1,2,3,4\}$인 경우만 생각하면 충분하지만,
+
+$\displaystyle \begin{array}{rcl} &\displaystyle (0^2 + 3 \times 0 + 2^2 + 4 \times 2 + 2) \bmod 5 &\displaystyle = &\displaystyle 14 \bmod 5 = 4 \neq 0 \\ &\displaystyle (1^2 + 3 \times 1 + 2^2 + 4 \times 2 + 2) \bmod 5 &\displaystyle = &\displaystyle 18 \bmod 5 = 3 \neq 0 \\ &\displaystyle (2^2 + 3 \times 2 + 2^2 + 4 \times 2 + 2) \bmod 5 &\displaystyle = &\displaystyle 24 \bmod 5 = 4 \neq 0 \\ &\displaystyle (3^2 + 3 \times 3 + 2^2 + 4 \times 2 + 2) \bmod 5 &\displaystyle = &\displaystyle 32 \bmod 5 = 2 \neq 0 \\ &\displaystyle (4^2 + 3 \times 4 + 2^2 + 4 \times 2 + 2) \bmod 5 &\displaystyle = &\displaystyle 42 \bmod 5 = 2 \neq 0 \\ \end{array}$
+
+이므로 정수해는 존재하지 않습니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -69,3 +95,9 @@ NO
 ```text
 YES
 ```
+
+이번에는 $P = 7$이므로 $K = 3$입니다. $n = 5$라고 하면
+
+$\displaystyle n^2 + 3n + K^2 + 4K + 2 = 5^2 + 3 \times 5 + 3^2 + 4 \times 3 + 2 = 63 \equiv 0 \pmod{7}$
+
+이 됩니다.

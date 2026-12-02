@@ -7,24 +7,45 @@ sourceTitle: "三立法和 mod 333"
 sourceHtmlSha256: "992779ade5877975a8af45dfb8d00d4b6f9e99d8ccf749fe5268fae8e8575d1d"
 humanReview: []
 machineReview: unreviewed
-title: "세 제곱합 mod 333"
+title: "세 세제곱의 합 mod 333"
 ---
 
-정수 $A$가 주어질 때, $x^3+y^3+z^3\equiv A\pmod{333}$이고 $x^4+y^4+z^4\le4444^4$인 양의 정수 순서쌍이 아닌 순서 있는 세쌍 $(x,y,z)$의 개수를 구하라냥.
+## 주의
 
-## 조건
+이 문제의 실행 시간 제한은 $100$ms입니다.
 
-- $A$는 $333$ 이하의 양의 정수이다냥.
+## 문제 설명
+
+양의 정수 $A$가 주어집니다.
+
+다음 두 조건
+
+$\displaystyle \left\{ \begin{array}{rcl} \displaystyle x^3 + y^3 + z^3 &\displaystyle \equiv &\displaystyle A \pmod{333} \\ \displaystyle x^4 + y^4 + z^4 &\displaystyle \leq &\displaystyle 4\,444^4 \end{array} \right.$
+
+을 모두 만족하는 세 양의 정수의 순서쌍 $(x,y,z)$의 총 개수를 구하세요.
 
 ## 입력
 
 ```text
-A
+$A$
 ```
+
+## 제한
+
+- $1 \le A \le 333$
+- $A$는 정수입니다.
 
 ## 출력
 
-조건을 만족하는 세쌍의 개수를 출력하라냥.
+다음 두 조건
+
+$\displaystyle \left\{ \begin{array}{rcl} \displaystyle x^3 + y^3 + z^3 &\displaystyle \equiv &\displaystyle A \pmod{333} \\ \displaystyle x^4 + y^4 + z^4 &\displaystyle \leq &\displaystyle 4\,444^4 \end{array} \right.$
+
+을 모두 만족하는 세 양의 정수의 순서쌍 $(x,y,z)$의 총 개수를 한 줄에 출력하세요.
+
+단, 그러한 $(x,y,z)$의 개수는 유한개임이 알려져 있습니다.
+
+마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -42,6 +63,12 @@ A
 65944976
 ```
 
+다음 두 조건
+
+$\displaystyle \left\{ \begin{array}{rcl} \displaystyle x^3 + y^3 + z^3 &\displaystyle \equiv &\displaystyle 3 \pmod{333} \\ \displaystyle x^4 + y^4 + z^4 &\displaystyle \leq &\displaystyle 4\,444^4 \end{array} \right.$
+
+을 모두 만족하는 세 양의 정수의 순서쌍 $(x,y,z)$의 예로는 $(1,1,1)$이 있습니다. 그러한 $(x,y,z)$의 총 개수는 $65\,944\,976$개입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -56,6 +83,12 @@ A
 0
 ```
 
+다음 두 조건
+
+$\displaystyle \left\{ \begin{array}{rcl} \displaystyle x^3 + y^3 + z^3 &\displaystyle \equiv &\displaystyle 4 \pmod{333} \\ \displaystyle x^4 + y^4 + z^4 &\displaystyle \leq &\displaystyle 4\,444^4 \end{array} \right.$
+
+을 모두 만족하는 세 양의 정수의 순서쌍 $(x,y,z)$는 존재하지 않습니다. 왜냐하면 $333$은 $9$의 배수이므로 첫 번째 조건으로부터 $x^3 + y^3 + z^3 \equiv 4 \pmod{9}$가 도출되지만, 세제곱수를 $9$로 나눈 나머지는 $0, 1, 8$의 $3$가지뿐이고, 이들 중에서 중복을 허용해 $3$개의 수를 어떻게 골라 더하더라도 법 $9$에서 $4$와 일치하지 않기 때문입니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -69,3 +102,9 @@ A
 ```text
 499924557
 ```
+
+다음 두 조건
+
+$\displaystyle \left\{ \begin{array}{rcl} \displaystyle x^3 + y^3 + z^3 &\displaystyle \equiv &\displaystyle 10 \pmod{333} \\ \displaystyle x^4 + y^4 + z^4 &\displaystyle \leq &\displaystyle 4\,444^4 \end{array} \right.$
+
+을 모두 만족하는 세 양의 정수의 순서쌍 $(x,y,z)$의 예로는 $(2,1,1)$, $(1,2,1)$, $(1,1,2)$ 등이 있습니다. 그러한 $(x,y,z)$의 총 개수는 $499\,924\,557$개입니다.

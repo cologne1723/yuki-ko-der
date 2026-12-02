@@ -159,8 +159,8 @@ export function sampleDataPres(sample: Element): Element[] {
   const outputOnly =
     [...sample.ownerDocument.querySelectorAll("p")].some(
       (paragraph) =>
-        /\boutput-only\b/iu.test(paragraph.textContent ?? "") &&
-        /入力は与えられません|입력은 주어지지 않습니다/u.test(
+        /\boutput[- ]only\b/iu.test(paragraph.textContent ?? "") &&
+        /入力は(?:与えられ|あり)ません|입력은 주어지지 않습니다|입력은 없습니다/u.test(
           paragraph.textContent ?? "",
         ),
     ) ||
@@ -170,7 +170,7 @@ export function sampleDataPres(sample: Element): Element[] {
           block.querySelector(":scope > h4")?.textContent?.trim() ?? "",
         ) &&
         [...block.querySelectorAll(":scope > p")].some((p) =>
-          /^(?:入力は与えられません。|입력은 주어지지 않습니다\.)/u.test(
+          /^(?:入力は(?:与えられ|あり)ません。|입력은 주어지지 않습니다\.|입력은 없습니다\.)/u.test(
             p.textContent?.trim() ?? "",
           ),
         ),

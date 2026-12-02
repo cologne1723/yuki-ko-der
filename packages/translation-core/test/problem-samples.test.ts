@@ -862,6 +862,17 @@ test("unnumbered h4 sample block with paragraph IO labels collects only labeled 
   assert.ok(sampleWarnings(source, translated("00\n01"), "mdx", true).length);
 });
 
+test("space-separated output only and 入力はありません omit empty input placeholders", () => {
+  const source = blocks(
+    '<div class="block"><h4>注意</h4><p>この問題は output only です。入力はありません。</p></div><div class="block"><h4>入力</h4><p>入力はありません。</p></div><div class="block"><div class="sample"><h6>入力</h6><pre></pre><h6>出力</h6><pre>0 0\n1 4\n4 1</pre></div></div>',
+  );
+  const translated = blocks(
+    '<div class="block"><div class="sample"><h6>출력</h6><pre>0 0\n1 4\n4 1</pre></div></div>',
+  );
+  assert.deepEqual(sampleDataValues(source), ["0 0\n1 4\n4 1"]);
+  assert.deepEqual(sampleWarnings(source, translated, "mdx", true), []);
+});
+
 test("output-only sample retains a deliberately invalid operation sequence without treating ordinary worked code as IO", () => {
   const output = "5\nplus 3 1 2\nplus 4 4 4\ndiv 5 3\ndiv 5 2\nplus 100 2 5";
   const statement = (outputOnly: boolean) =>

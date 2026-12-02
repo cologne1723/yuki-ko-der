@@ -56,33 +56,63 @@ export async function sourceImageTranslations(
   );
 }
 
-// No.3272's second IMG contains the literal typo "imrage/png".
-// Restrict correction to the saved source hash and verify the PNG signature;
+const imageMimeCorrections: readonly {
+  problemNo: number;
+  sourceHtmlSha256: string;
+  fromPrefix: string;
+  toPrefix: string;
+  magicHex: string;
+  formatLabel: string;
+}[] = [
+  {
+    // No.2238 embeds a JFIF JPEG with MIME "application/octet-stream".
+    problemNo: 2238,
+    sourceHtmlSha256:
+      "0af152fb0e88b374ae14d3d4786a2ff18c2d9f8edd4efe7e9cd0a33ac0ab2afd",
+    fromPrefix: "data:application/octet-stream;base64,",
+    toPrefix: "data:image/jpeg;base64,",
+    magicHex: "ffd8ffe0",
+    formatLabel: "JPEG",
+  },
+  {
+    // No.3272's second IMG contains the literal typo "imrage/png".
+    problemNo: 3272,
+    sourceHtmlSha256:
+      "331fda851b0571dde5243241b6d8511b92415f5687d691694343f787e5bf3b81",
+    fromPrefix: "data:imrage/png;base64,",
+    toPrefix: "data:image/png;base64,",
+    magicHex: "89504e470d0a1a0a",
+    formatLabel: "PNG",
+  },
+];
+
+// Restrict each MIME correction to its saved source hash and verify magic bytes;
 // neither arbitrary MIME mismatches nor changed source snapshots are accepted.
 export function correctSourceImageMime(
   problemNo: number,
   originalHtml: string,
   document: Document,
 ): void {
-  if (
-    problemNo !== 3272 ||
-    createHash("sha256").update(originalHtml).digest("hex") !==
-      "331fda851b0571dde5243241b6d8511b92415f5687d691694343f787e5bf3b81"
-  )
-    return;
-  const prefix = "data:imrage/png;base64,";
+  const hash = createHash("sha256").update(originalHtml).digest("hex");
+  const rule = imageMimeCorrections.find(
+    (entry) => entry.problemNo === problemNo && entry.sourceHtmlSha256 === hash,
+  );
+  if (!rule) return;
   const images = [...document.querySelectorAll("img[src]")].filter((image) =>
-    image.getAttribute("src")!.startsWith(prefix),
+    image.getAttribute("src")!.startsWith(rule.fromPrefix),
   );
   if (images.length !== 1)
-    throw new Error("No.3272 MIME correction count mismatch");
+    throw new Error(`No.${problemNo} MIME correction count mismatch`);
   const src = images[0].getAttribute("src")!;
-  const bytes = Buffer.from(src.slice(prefix.length), "base64");
-  if (!bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")))
-    throw new Error("No.3272 corrected image is not PNG");
+  const bytes = Buffer.from(src.slice(rule.fromPrefix.length), "base64");
+  const magic = Buffer.from(rule.magicHex, "hex");
+  if (!bytes.subarray(0, magic.length).equals(magic))
+    throw new Error(
+      `No.${problemNo} corrected image is not ${rule.formatLabel}`,
+    );
   images[0].setAttribute(
     "src",
-    "data:image/png;base64," + src.slice(prefix.length),
+    rule.toPrefix + src.slice(rule.fromPrefix.length),
   );
 }
 

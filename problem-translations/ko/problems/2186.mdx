@@ -10,37 +10,58 @@ machineReview: unreviewed
 title: "거듭제곱의 한쪽 극한"
 ---
 
-비음이 아닌 정수 $A,B$가 주어질 때 다음 한쪽 극한을 구하라냥.
+## 문제 설명
 
-$$\lim_{x\to B+0}A^x$$
+음이 아닌 정수 $A, B$가 주어집니다.
 
-## 조건
+한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 값을 구하세요.
 
 <details>
-<summary>한쪽 극한의 정의를 모르는 사람을 위한 설명 (클릭하면 열립니다)</summary>
+<summary>이하, 한쪽 극한의 정의를 모르는 사람을 위한 설명입니다. (클릭하여 열기)</summary>
 
-다음 조건을 만족하는 실수 $\alpha$가 유일하게 존재합니다.
-
-- 임의의 양의 실수 $\epsilon$에 대해, 다음 조건을 만족하는 양의 실수 $\delta$가 존재합니다.
-  - 임의의 양의 실수 $x$에 대해 $0<x-B<\delta$이면 $|A^x-\alpha|<\epsilon$입니다.
-
-이러한 $\alpha$를 $\displaystyle\lim_{x\to B+0}A^x$라고 씁니다.
+> **정의 (한쪽 극한)**
+>
+> 다음 조건을 만족하는 실수 $\alpha$가 단 하나 존재합니다.
+>
+> - 임의의 양의 실수 $\epsilon$에 대해, 다음 조건을 만족하는 양의 실수 $\delta$가 존재합니다.
+>   - 임의의 양의 실수 $x$에 대해, $0 < x - B < \delta$이면 $|A^x - \alpha| < \epsilon$입니다.
+>
+> 그러한 $\alpha$를
+>
+> $\displaystyle \lim_{x \to B + 0} A^x$
+>
+> 로 표기합니다.
 
 </details>
-
-- $A,B$는 $10$ 이하의 비음이 아닌 정수이다냥.
-- 답은 비음이 아닌 정수이다냥.
 
 ## 입력
 
 ```text
-A
-B
+$A$
+$B$
 ```
+
+## 제한
+
+- $0 \le A \le 10$
+- $0 \le B \le 10$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-한쪽 극한의 값을 출력하라냥.
+한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 값을 한 줄에 출력하고, 마지막에 줄바꿈을 출력하세요.
+
+단, 이 값은 $A, B$의 제한 하에서 음이 아닌 정수임이 알려져 있습니다.
+
+부호나 소수점을 사용하지 않고 출력하세요.
 
 ## 예제
 
@@ -59,6 +80,28 @@ B
 1
 ```
 
+이번에는 $A = 1$, $B = 2$입니다.
+
+$\alpha = 1$로 정했을 때 $\alpha$가 한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 정의를 만족함을 보여 봅시다.
+
+$\epsilon$을 양의 실수라고 합니다. 양의 실수 $\delta$를 $100$으로 정합니다. 이 $\delta$가 조건 "임의의 양의 실수 $x$에 대해, $0 < x - B < \delta$이면 $|A^x - \alpha| < \epsilon$이다"를 만족함을 확인하면 됩니다.
+
+$x$를 양의 실수라 하고, $0 < x - B < \delta$라고 합니다. 이때 다음이 성립합니다.
+
+$\displaystyle |A^x - \alpha| = |1^x - 1| = |1 - 1| = 0 < \epsilon$
+
+따라서 $\delta$가 실제로 조건을 만족함을 확인할 수 있습니다.
+
+이상으로부터 $\alpha$가 실제로 한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 정의를 만족함을 확인할 수 있습니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -74,6 +117,58 @@ B
 8
 ```
 
+이번에는 $A = 2$, $B = 3$입니다.
+
+$\alpha = 8$로 정했을 때 $\alpha$가 한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 정의를 만족함을 보여 봅시다.
+
+$\epsilon$을 양의 실수라고 합니다. 실수 $\delta$를
+
+$\displaystyle \delta = \log_2 \left( 1 + \frac{1}{8} \epsilon \right)$
+
+로 정하면, 이는 $1$보다 큰 양의 실수에 $\log_2$를 적용한 것이므로 양수가 됩니다.
+
+이 $\delta$가 조건 "임의의 양의 실수 $x$에 대해, $0 < x - B < \delta$이면 $|A^x - \alpha| < \epsilon$이다"를 만족함을 확인하면 됩니다.
+
+$x$를 양의 실수라 하고, $0 < x - B < \delta$라고 합니다. 이때 다음이 성립합니다.
+
+$\displaystyle |A^x - \alpha| = |2^x - 8| = 8 \times |2^{x-B} - 1|$
+
+$0 < x - B < \delta$이므로
+
+$\displaystyle 2^0 < 2^{x-B} < 2^{\delta}$
+
+즉,
+
+$\displaystyle 1 < 2^{x-B} < 1 + \frac{1}{8} \epsilon$
+
+이 됩니다. 따라서 각 변에서 $1$을 빼면 다음을 얻습니다.
+
+$\displaystyle 0 < 2^{x-B} - 1 < \frac{1}{8} \epsilon$
+
+절댓값의 정의로부터 특히 다음이 성립합니다.
+
+$\displaystyle |2^{x-B} - 1| < \frac{1}{8} \epsilon$
+
+이 사실과 앞서 보인 등식
+
+$\displaystyle |A^x - \alpha| = 8 \times |2^{x-B} - 1|$
+
+을 합치면
+
+$\displaystyle |A^x - \alpha| < \epsilon$
+
+이 되므로, $\delta$가 실제로 조건을 만족함을 확인할 수 있습니다.
+
+이상으로부터 $\alpha$가 실제로 한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 정의를 만족함을 확인할 수 있습니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -88,3 +183,55 @@ B
 ```text
 9
 ```
+
+이번에는 $A = 3$, $B = 2$입니다.
+
+$\alpha = 9$로 정했을 때 $\alpha$가 한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 정의를 만족함을 보여 봅시다.
+
+$\epsilon$을 양의 실수라고 합니다. 실수 $\delta$를
+
+$\displaystyle \delta = \log_3 \left( 1 + \frac{1}{9} \epsilon \right)$
+
+로 정하면, 이는 $1$보다 큰 양의 실수에 $\log_3$를 적용한 것이므로 양수가 됩니다.
+
+이 $\delta$가 조건 "임의의 양의 실수 $x$에 대해, $0 < x - B < \delta$이면 $|A^x - \alpha| < \epsilon$이다"를 만족함을 확인하면 됩니다.
+
+$x$를 양의 실수라 하고, $0 < x - B < \delta$라고 합니다. 이때 다음이 성립합니다.
+
+$\displaystyle |A^x - \alpha| = |3^x - 9| = 9 \times |3^{x-B} - 1|$
+
+$0 < x - B < \delta$이므로
+
+$\displaystyle 3^0 < 3^{x-B} < 3^{\delta}$
+
+즉,
+
+$\displaystyle 1 < 3^{x-B} < 1 + \frac{1}{9} \epsilon$
+
+이 됩니다. 따라서 각 변에서 $1$을 빼면 다음을 얻습니다.
+
+$\displaystyle 0 < 3^{x-B} - 1 < \frac{1}{9} \epsilon$
+
+절댓값의 정의로부터 특히 다음이 성립합니다.
+
+$\displaystyle |3^{x-B} - 1| < \frac{1}{9} \epsilon$
+
+이 사실과 앞서 보인 등식
+
+$\displaystyle |A^x - \alpha| = 9 \times |3^{x-B} - 1|$
+
+을 합치면
+
+$\displaystyle |A^x - \alpha| < \epsilon$
+
+이 되므로, $\delta$가 실제로 조건을 만족함을 확인할 수 있습니다.
+
+이상으로부터 $\alpha$가 실제로 한쪽 극한
+
+$\displaystyle \lim_{x \to B + 0} A^x$
+
+의 정의를 만족함을 확인할 수 있습니다.
