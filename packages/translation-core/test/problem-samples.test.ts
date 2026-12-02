@@ -861,3 +861,27 @@ test("unnumbered h4 sample block with paragraph IO labels collects only labeled 
   );
   assert.ok(sampleWarnings(source, translated("00\n01"), "mdx", true).length);
 });
+
+test("output-only sample retains a deliberately invalid operation sequence without treating ordinary worked code as IO", () => {
+  const output = "5\nplus 3 1 2\nplus 4 4 4\ndiv 5 3\ndiv 5 2\nplus 100 2 5";
+  const statement = (outputOnly: boolean) =>
+    blocks(
+      `<div class="block"><h4>問題文</h4><p><strong>${outputOnly ? "この問題はoutput-onlyです。" : "操作列の説明です。"}</strong></p></div><div class="block"><h4>サンプル</h4><p>正しい形式の操作列の一例を示します。この例は条件を満たさず不正解となります。</p><pre>${output}</pre></div>`,
+    );
+  const translated = (value: string) =>
+    blocks(
+      `<div class="block"><div class="sample" data-file=""><h5>예제 1</h5><h6>출력</h6><pre>${value}</pre></div></div>`,
+    );
+  const source = statement(true);
+  assert.deepEqual(sampleDataValues(source), [output]);
+  assert.deepEqual(sampleWarnings(source, translated(output), "mdx", true), []);
+  assert.ok(
+    sampleWarnings(
+      source,
+      translated(output.replace("plus 100", "plus 99")),
+      "mdx",
+      true,
+    ).length,
+  );
+  assert.deepEqual(sampleDataValues(statement(false)), []);
+});

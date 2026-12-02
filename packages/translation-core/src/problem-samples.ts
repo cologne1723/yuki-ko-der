@@ -305,6 +305,25 @@ function paragraphSampleSection(
     const elements = [...block.querySelectorAll(":scope > pre")];
     if (elements.length) result.push({ name: "出力例", file: "", elements });
   }
+  // Output-only sources can demonstrate a correctly formatted but invalid
+  // answer (No. 2545). Keep that explicitly labeled example as output data.
+  if (
+    !result.length &&
+    !block.querySelector(".sample") &&
+    block.querySelector(":scope > h4")?.textContent?.trim() === "サンプル"
+  ) {
+    const elements = [...block.querySelectorAll(":scope > pre")];
+    const label = elements[0]?.previousElementSibling;
+    if (
+      elements.length === 1 &&
+      label?.matches("p") &&
+      /(?:操作列|出力).*(?:一例|例)/u.test(label.textContent ?? "") &&
+      [...block.ownerDocument.querySelectorAll(".block > p > strong")].some(
+        (element) => /output-only/iu.test(element.textContent ?? ""),
+      )
+    )
+      result.push({ name: "サンプル", file: "", elements });
+  }
   // No. 5026 puts an unnumbered sample directly under <h4>サンプル</h4>
   // starting with <p>入力</p><pre>...</pre><p>出力</p><pre>...</pre> and no .sample wrapper.
   if (
