@@ -7,27 +7,41 @@ sourceTitle: Dilated Water Simulation
 sourceHtmlSha256: 41f4f6dfd77d5a8dd59b44a1863dd68d62a4f2e82b0cf085c1e8577d0989dcbd
 humanReview: []
 machineReview: unreviewed
-title: "Dilated Water Simulation"
+title: Dilated Water Simulation
 ---
 
-$L$개의 용기가 있고 용기 $i$의 용량은 $V_i$입니다. 처음에는 용기 1이 가득 차 있습니다. $t$번째 작업에서는 용기 $1+(t-1)\bmod L$의 물을 다음 용기가 가득 차거나 원래 용기가 빌 때까지 붓습니다. $N$번 작업 후 각 용기의 물의 양을 출력하세요.
+테스터 모집도 대회 본선도 아무것도 잘 풀리지 않아 미비점이 존재할 가능성이 높으므로 미증명 문제에 배치했습니다.
 
-## 조건
+이 문제는 noya2 씨가 출제한 「[Water Simulation](https://yukicoder.me/problems/no/1935)」을 단순한 방법으로 어렵게 만든 문제입니다.
 
-- $4\le L\le200000$, $1\le N\le10^{18}$
-- $1\le V_i\le10^9$
+## 문제 설명
+
+$L$개의 용기(용기 $1$, 용기 $2$, $\ldots$, 용기 $L$)가 있습니다. 용기 $i$의 용량은 $V_i$입니다. 처음에 용기 $1$에는 부피 $V_1$의 물이 들어 있으며, 다른 용기에는 아무것도 들어 있지 않습니다.
+
+연산 $t$ ($t = 1, 2, 3, \ldots$)를 다음과 같이 정의합니다.
+
+- $a = 1 + ((t - 1) \bmod L)$, $b = 1 + (t \bmod L)$로 둡니다. 용기 $a$에 들어 있는 물을 용기 $b$가 가득 차거나 용기 $a$에 들어 있는 물이 없어질 때까지 용기 $b$에 붓습니다.
+
+연산 $1$부터 순서대로 연산 $N$까지 수행한 뒤 각 용기에 들어 있는 물의 양을 구하세요.
 
 ## 입력
 
 ```text
-L
-V1 V2 ... VL
-N
+$L$
+$V_1\ V_2\ \ldots\ V_L$
+$N$
 ```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $4 \leq L \leq 200\,000$
+- $1 \leq N \leq 10^{18}$
+- $1 \leq V_i \leq 10^{9}$
 
 ## 출력
 
-각 용기의 물의 양을 공백으로 구분해 출력하세요.
+$N$번의 연산 후 용기 $1, 2, \ldots, L$에 들어 있는 물의 부피를 공백으로 구분해 순서대로 출력하세요.
 
 ## 예제
 
@@ -46,6 +60,8 @@ N
 ```text
 26 0 5 0
 ```
+
+이는 [Water Simulation](https://yukicoder.me/problems/no/1935)의 예제 $3$과 같은 의미입니다.
 
 ### 예제 2 {file=""}
 

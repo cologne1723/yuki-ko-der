@@ -10,29 +10,45 @@ machineReview: unreviewed
 title: "A in S ?"
 ---
 
-$M$개의 조건 $(L_i,R_i,X_i,Y_i)$와 $M$개의 정수 $A_j$가 주어집니다. 각 $A_j$에 대해 $L_i\le A_j\le R_i$이고 $A_j\equiv Y_i\pmod {X_i}$인 조건의 개수를 출력하세요.
+## 문제 설명
+
+$j=1,2,\ldots,M$에 대해 다음 $2$가지 조건을 모두 만족하는 $1$ 이상 $N$ 이하의 정수 $i$의 개수를 구하세요.
+
+- $L_i\le A_j \le R_i$
+- $A_j\equiv Y_i\pmod {X_i}$
 
 <details>
-<summary>$A_j\equiv Y_i\pmod{X_i}$란?</summary>
+<summary>$A_j\equiv Y_i\pmod {X_i}$란</summary>
 
-$A_j-Y_i$가 $X_i$의 배수라는 뜻입니다.
+$A_j-Y_i$가 $X_i$의 배수임을 뜻합니다.
 
 </details>
 
-## 조건
-
-- $1\le N,M\le10^5$
-- $1\le L_i\le R_i,X_i\le10^5$
-- $0\le Y_i<X_i$
-- $1\le A_j\le10^5$
-
 ## 입력
 
-조건 $N$개와 정수 $A_1,\ldots,A_M$가 주어집니다.
+```text
+$N\ M$
+$L_1\ R_1\ X_1\ Y_1$
+$L_2\ R_2\ X_2\ Y_2$
+$\vdots$
+$L_N\ R_N\ X_N\ Y_N$
+$A_1\ A_2\ \ldots\ A_M$
+```
+
+## 제한
+
+- $1\le N\le 10^5$
+- $1\le L_i\le R_i\le 10^5$
+- $0\le Y_i < X_i \le 10^5$
+- $1\le M\le 10^5$
+- $1\le A_j\le 10^5$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-각 $A_j$에 대한 답을 한 줄에 하나씩 출력하세요.
+$M$줄에 걸쳐 출력하세요.
+
+$k$번째 줄($1\le k\le M$)에는 $j=k$인 경우의 답을 출력하세요.
 
 ## 예제
 
@@ -55,6 +71,12 @@ $A_j-Y_i$가 $X_i$의 배수라는 뜻입니다.
 2
 0
 ```
+
+$j=1$일 때 $i=2,3$이 조건을 만족합니다.
+
+$j=2$일 때 $i=1,3$이 조건을 만족합니다.
+
+$j=3$일 때 조건을 만족하는 $i$는 존재하지 않습니다.
 
 ### 예제 2 {file=""}
 

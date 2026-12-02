@@ -10,35 +10,56 @@ machineReview: unreviewed
 title: "ω의 거듭제곱"
 ---
 
-주어진 재귀적 정의로 자연수 $n$을 집합 $f(n)$으로 변환합니다. 입력된 비음이 아닌 정수 $N,M$에 대해 $f(N)\in f(M)$인지 판정하세요. 두 수는 2진수로 주어집니다.
+## 문제 설명
+
+이 문제는 [순서수 연산](https://ja.wikipedia.org/wiki/%E9%A0%86%E5%BA%8F%E6%95%B0#%E9%A0%86%E5%BA%8F%E6%95%B0%E3%81%AE%E6%BC%94%E7%AE%97)을 바탕으로 한 문제입니다. 순서수 연산의 통상적인 정의를 서술하려면 순서수의 복잡한 정의를 설명해야 하지만, 여기서는 일반적인 집합의 언어만을 사용하여 순서수 연산을 확장하는 집합 연산을 도입합니다.
+
+집합 $X, Y$와 음이 아닌 정수 $n$에 대해, 집합 $X + \omega^Y \times n$을 다음과 같이 재귀적으로 정의합니다.
+
+$\displaystyle X + \omega^Y \times n = \left\{ \begin{array}{ll} X & (n = 0) \\ X \cup \{X\} & (n = 1 \land Y = \{\}) \\ \bigcup_{y \in Y} \bigcup_{m = 0}^{\infty} (X + \omega^y \times m) & (n = 1 \land Y \neq \{\}) \\ (X + \omega^Y \times (n-1)) + \omega^Y \times 1 & (n > 1) \end{array} \right.$
+
+단, 현대 집합론에서는 집합의 모든 원소가 집합이 되도록 정식화되므로, $Y$의 각 원소 $y$ 또한 집합이며 위 식의 $X + \omega^y \times m$이 잘 정의됨(well-formed)에 주의하세요.
+
+이와 같이 정의한 연산에서 $\{\} + \omega^{\{\{\}\}} \times 1$은 순서수의 문맥에서는 $\omega$라 표기하며, 순서수 $\alpha, \beta$와 양의 정수 $n$에 대한 $\alpha + \omega^{\beta} \times n$은 이번 정식화와 통상적인 순서수 연산에서 엄밀히 일치합니다. 임의의 순서수는 통상적인 순서수 연산에 대한 $\omega$의 거듭제곱의 $0$개 이상의 유한합으로 나타낼 수 있음이 알려져 있으며, 특히 $\omega$를 밑으로 하는 [칸토어 정규형](https://en.wikipedia.org/wiki/Ordinal_arithmetic#Cantor_normal_form)이라는 표현 방법을 사용하면 순서수 사이의 $\in$ 관계를 사전순으로 판정할 수 있음이 알려져 있습니다. 단, 칸토어 정규형의 사전순 정의 자체에 지수 부분에 나타나는 순서수들의 $\in$ 관계가 사용됨에 주의하세요.
+
+양의 정수 $n$에 대해, $n = (2a+1)2^b$를 만족하는 유일한 음이 아닌 정수의 쌍 $(a,b)$를 $(n_0,n_1)$로 나타냅니다.
+
+음이 아닌 정수 $n$에 대해, 집합 $f(n)$을 다음 재귀식으로 정의합니다.
+
+$\displaystyle f(n) = \left\{ \begin{array}{ll} \displaystyle \{\} &\displaystyle (n = 0) \\ \displaystyle f(n_0) + \omega^{f(n_1)} \times 1 &\displaystyle (n \neq 0) \end{array} \right.$
 
 <details>
-<summary>계산 예시 (클릭하여 펼치기)</summary>
+<summary>계산 예시: (클릭하여 펼치기)</summary>
 
 예를 들어 $f(0),f(1),f(3)$은 다음과 같이 구할 수 있습니다.
 
-$$
-\displaystyle
-\begin{array}{rcl}
-\displaystyle f(0) &\displaystyle = &\displaystyle \{\} \\
-\displaystyle f(1) &\displaystyle = &\displaystyle f((2 \times 0 + 1)2^0) = f(0) + \omega^{f(0)} \times 1 = \{\} + \omega^{\{\}} \times 1 = \{\} \cup \{\{\}\} = \{\{\}\} \\
-\displaystyle f(3) &\displaystyle = &\displaystyle f((2 \times 1 + 1)2^0) = f(1) + \omega^{f(0)} \times 1 = \{\{\}\} + \omega^{\{\}} \times 1 = \{\{\}\} \cup \{\{\{\}\}\} = \{\{\},\{\{\}\}\}
-\end{array}
-$$
+$\displaystyle \begin{array}{rcl} \displaystyle f(0) &\displaystyle = &\displaystyle \{\} \\ \displaystyle f(1) &\displaystyle = &\displaystyle f((2 \times 0 + 1)2^0) = f(0) + \omega^{f(0)} \times 1 = \{\} + \omega^{\{\}} \times 1 = \{\} \cup \{\{\}\} = \{\{\}\} \\ \displaystyle f(3) &\displaystyle = &\displaystyle f((2 \times 1 + 1)2^0) = f(1) + \omega^{f(0)} \times 1 = \{\{\}\} + \omega^{\{\}} \times 1 = \{\{\}\} \cup \{\{\{\}\}\} = \{\{\},\{\{\}\}\} \end{array}$
 
 </details>
 
-## 조건
+음이 아닌 정수 $N$과 $M$이 주어집니다.
 
-- $N,M<2^{10^5}$
+$f(N) \in f(M)$이 성립하는지 판정하세요.
 
 ## 입력
 
-첫째 줄에 $N$, 둘째 줄에 $M$이 2진법으로 주어집니다.
+입력은 표준 입력으로 $2$줄에 걸쳐 주어집니다.
+
+첫째 줄에 $N$이 $2$진법 표기로 주어집니다.
+
+둘째 줄에 $M$이 $2$진법 표기로 주어집니다.
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $0 \leq N < 2^{10^5}$
+- $0 \leq M < 2^{10^5}$
 
 ## 출력
 
-성립하면 `Yes`, 아니면 `No`를 출력하세요.
+$f(N) \in f(M)$이 성립하면 `Yes`, 성립하지 않으면 `No`를 출력하세요.
+
+마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -57,6 +78,8 @@ $$
 No
 ```
 
+$f(0) = \{\}$입니다. $\{\} \in \{\}$은 성립하지 않습니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -72,6 +95,8 @@ No
 Yes
 ```
 
+$f(0) = \{\}$이고 $f(1) = \{\{\}\}$입니다. $\{\} \in \{\{\}\}$이 성립합니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -81,8 +106,12 @@ Yes
 11
 ```
 
+**입력이 $2$진법 표기로 주어진다는 점에 주의하세요.**
+
 #### 출력
 
 ```text
 Yes
 ```
+
+$f(1) = \{\{\}\}$이고 $f(3) = \{\{\},\{\{\}\}\}$입니다. $\{\{\}\} \in \{\{\},\{\{\}\}\}$이 성립합니다.

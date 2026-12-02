@@ -10,23 +10,36 @@ machineReview: unreviewed
 title: "Turtleman and Gaming Console"
 ---
 
-$N$종류의 게임기가 있습니다. $A_i$가 `o`이면 $i$번째 게임기가 Coderraria를 지원하고, $B_i$가 `o`이면 Turtleman이 그 게임기를 가지고 있습니다.
+## 문제 설명
 
-새 게임기를 사지 않고 Coderraria를 구매해 플레이할 수 있는지 판정하세요.
+거북이 Turtleman은 슈퍼마켓에서 대히트 게임 Coderraria의 패키지를 발견했습니다. 그는 Coderraria에 관심이 있어서 플레이할 수 있는지 확인해 보기로 했습니다.
 
-## 조건
+게임기는 $N$종류 있습니다. $i$번째 게임기가 Coderraria를 지원하면 $A_i$는 `o`, 그렇지 않으면 `x`입니다.
 
-- $1\le N\le100$
-- $A_i,B_i$는 `o` 또는 `x`입니다.
-- $A$에는 `o`가 하나 이상 있습니다.
+하지만 Turtleman은 부자가 아니므로 몇몇 게임기만 가지고 있습니다.
+
+Turtleman이 게임기 $i$를 가지고 있으면 $B_i$는 `o`, 그렇지 않으면 $B_i$는 `x`입니다.
+
+Turtleman이 새 게임기를 사지 않고 Coderraria를 사서 플레이할 수 있을까요? 단, Coderraria의 가격은 무시할 수 있습니다.
 
 ## 입력
 
-첫째 줄에 $N$, 둘째 줄에 $A$, 셋째 줄에 $B$가 주어집니다.
+```text
+$N$
+$A_1A_2\dots A_N$
+$B_1B_2\dots B_N$
+```
+
+## 제한
+
+- $1 \leq N \leq 100$
+- $A_i~(1 \leq i \leq N)$와 $B_i~(1 \leq i \leq N)$는 `o` 또는 `x`입니다.
+- $A$에는 `o`가 $1$개 이상 포함됩니다.
+- $N$은 정수입니다.
 
 ## 출력
 
-가능하면 `Lucky Turtleman`, 불가능하면 `Unlucky Turtleman`을 출력하세요.
+Turtleman이 새 게임기를 사지 않고 Coderraria를 사서 플레이할 수 있으면 `Lucky Turtleman`, 그렇지 않으면 `Unlucky Turtleman`을 출력하세요.
 
 ## 예제
 
@@ -46,6 +59,8 @@ xoo
 Lucky Turtleman
 ```
 
+이 경우 Yukirraria는 게임기 $1$과 $3$을 지원하고, Turtleman은 게임기 $2$와 $3$을 가지고 있습니다. Turtleman은 Yukirraria 게임기 $3$ 에디션을 사면 Coderraria를 플레이할 수 있습니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -61,6 +76,8 @@ xxxxxxxxxx
 ```text
 Unlucky Turtleman
 ```
+
+Turtleman은 게임기를 하나도 가지고 있지 않다는 것을 깨달아 버렸습니다.
 
 ### 예제 3 {file=""}
 

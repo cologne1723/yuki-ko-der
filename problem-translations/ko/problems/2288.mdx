@@ -10,37 +10,65 @@ machineReview: unreviewed
 title: "Somen Sliders"
 ---
 
-정점 $0,1,\ldots,N,N+1$로 이루어진 유향 그래프에서, 양 끝점 이외의 정점을 공유하지 않는 $0$에서 $N+1$까지의 경로 집합 $\mathcal P,\mathcal Q$가 주어집니다. $\mathcal P$와 $\mathcal Q$의 경로는 공통 변을 갖지 않습니다.
+## 문제 설명
 
-각 $R\in\mathcal R$에 대해 어떤 정점 $u$가 존재하여 $R$에서 $u$ 이전의 변은 $\mathcal P$의 변이고 이후의 변은 $\mathcal Q$의 변인 경로 집합 $\mathcal R$를 만들고자 합니다. 또한 모든 $P\in\mathcal P$의 첫 변과 모든 $Q\in\mathcal Q$의 마지막 변이 각각 $\mathcal R$에 포함되어야 합니다.
+$0, 1, \cdots, N, N + 1$의 $N + 2$개 정점을 갖는 유향 그래프 위의, 양 끝점 이외의 정점이 서로소인 $0(N+1)$ 경로 집합 $\mathcal{P} = \{P_1, \cdots, P_X\}, \mathcal{Q} = \{Q_1, \cdots, Q_Y\}$가 주어집니다. $1 \le i \le X$에 대해 $P_i$에 포함된 **간선의 수**는 $K_i$개이고, $j$번째 정점($0$번째 정점부터 시작한다고 합니다)은 $u_{i, j}$입니다. 또한 $1 \le i \le Y$에 대해 $Q_i$에 포함된 **간선의 수**는 $L_i$개이고, $j$번째 정점($0$번째 정점부터 시작한다고 합니다)은 $v_{i, j}$입니다. 여기서 **$\mathcal{P}$의 경로와 $\mathcal{Q}$의 경로는 공통 간선을 갖지 않는 것으로 합니다**. 단, **$\mathcal{P}$의 경로와 $\mathcal{Q}$의 경로 사이에 평행 간선이 존재할 수는 있습니다**(즉, 어떤 두 정점 $u, v$에 대해 $u$에서 $v$로 가는 간선이 $\mathcal{P}$와 $\mathcal{Q}$ 양쪽 모두에 포함되어 있을 수는 있지만, 이들은 서로 다른 간선으로 취급합니다). 또한 **$\mathcal{P}, \mathcal{Q}$의 모든 경로의 길이는 $2$ 이상인 것으로 합니다**.
 
-이러한 $\mathcal R$이 존재하는지 판정하고, 존재한다면 $\lvert E(\mathcal P)\cap E(\mathcal R)\rvert$의 최댓값을 구하세요.
+이 $\mathcal{P}, \mathcal{Q}$로부터 당신은 다음 조건을 모두 만족하는 경로 집합 $\mathcal{R}$을 구성하고자 합니다.
 
-## 조건
+- $\mathcal{R}$은 양 끝점 이외의 정점이 서로소인 $0(N+1)$ 경로 집합입니다.
+- 각 $R \in \mathcal{R}$에 대해 $R$ 위의 어떤 정점 $u$가 존재하여, $R$에서 $u$ 이전의 간선은 $E(\mathcal{P})$에 포함되고 $u$ 이후의 간선은 $E(\mathcal{Q})$에 포함됩니다.
+- 각 $P \in \mathcal{P}$에 대해 $P$의 첫 번째 간선은 $E(\mathcal{R})$에 포함됩니다.
+- 각 $Q \in \mathcal{Q}$에 대해 $Q$의 마지막 간선은 $E(\mathcal{R})$에 포함됩니다.
+
+단, 경로 집합 $\mathcal{X}$에 대해 $E(\mathcal{X})$는 $\mathcal{X}$의 경로 중 어느 하나에라도 포함된 간선 전체의 집합으로 합니다.
+
+이러한 $\mathcal{R}$이 존재하는지 판정하고, 존재한다면 $|E(\mathcal{P}) \cap E(\mathcal{R})|$가 최대일 때의 값을 구하세요.
 
 <details>
-<summary>양 끝점 이외의 정점이 서로소인 $0(N+1)$ 경로 집합이란? (클릭하면 설명이 표시됩니다)</summary>
+<summary>양 끝점 이외의 정점이 서로소인 $0(N+1)$ 경로 집합이란 (클릭하면 설명이 표시됩니다)</summary>
 
-경로 집합 $\mathcal X$가 다음 조건을 만족하면, $\mathcal X$를 양 끝점 이외의 정점이 서로소인 $0(N+1)$ 경로 집합이라고 합니다.
+경로 집합 $\mathcal{X}$가 다음 조건을 모두 만족할 때, $\mathcal{X}$를 양 끝점 이외의 정점이 서로소인 $0(N+1)$ 경로 집합이라고 합니다.
 
-- 모든 $P\in\mathcal X$의 시작점은 $0$이고 끝점은 $N+1$입니다.
-- 모든 $P\in\mathcal X$는 사이클을 포함하지 않습니다.
-- 서로 다른 모든 $P,Q\in\mathcal X$는 $0,N+1$ 이외의 공통 정점을 갖지 않습니다.
+- 모든 $P \in \mathcal{X}$의 시작점은 $0$이고 끝점은 $N + 1$입니다.
+- 모든 $P \in \mathcal{X}$는 사이클을 갖지 않습니다.
+- 서로 다른 모든 $P, Q \in \mathcal{X}$는 $0, N + 1$ 이외의 공통 정점을 갖지 않습니다.
 
 </details>
 
-- $1\le N\le 10^5$
-- $1\le X,Y\le N$
-- 각 경로의 길이는 2 이상입니다.
-- 경로 내부 정점은 각 집합 안에서 서로 다릅니다.
-
 ## 입력
 
-첫째 줄에 $N,X,Y$가 주어지고, 이어서 $\mathcal P$의 $X$개 경로와 $\mathcal Q$의 $Y$개 경로가 주어집니다. 각 경로는 길이와 정점 열로 주어집니다.
+```text
+$N\ X\ Y$
+$K_1$
+$u_{1,0}\ u_{1,1}\ \cdots\ u_{1, K_1}$
+$\vdots$
+$K_X$
+$u_{X,0}\ u_{X,1}\ \cdots\ u_{X, K_X}$
+$L_1$
+$v_{1,0}\ v_{1,1}\ \cdots\ v_{1, L_1}$
+$\vdots$
+$L_Y$
+$v_{Y,0}\ v_{Y,1}\ \cdots\ v_{Y, L_Y}$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le N \le 10^5$
+- $1 \le X, Y \le N$
+- $2 \le K_i \le N + 1$
+- $u_{i,0} = 0$이고 $u_{i,K_i} = N + 1$입니다.
+- $1 \le j < K_i$에 대해 $1 \le u_{i,j} \le N$입니다.
+- $1 \le j < K_i, 1 \le j' < K_{i'}$에 대해 $i \neq i'$ 또는 $j \neq j'$이면 $u_{i,j} \neq u_{i', j'}$입니다.
+- $2 \le L_i \le N + 1$
+- $v_{i,0} = 0$이고 $v_{i,L_i} = N + 1$입니다.
+- $1 \le j < L_i$에 대해 $1 \le v_{i,j} \le N$입니다.
+- $1 \le j < L_i, 1 \le j' < L_{i'}$에 대해 $i \neq i'$ 또는 $j \neq j'$이면 $v_{i,j} \neq v_{i', j'}$입니다.
 
 ## 출력
 
-조건을 만족하는 $\mathcal R$이 존재하면 교집합 변 개수의 최댓값을, 존재하지 않으면 $-1$을 출력하세요.
+조건을 만족하는 경로 집합 $\mathcal{R}$이 존재하면 $|E(\mathcal{P}) \cap E(\mathcal{R})|$의 최댓값을 출력하세요. 그렇지 않으면 $-1$을 출력하세요.
 
 ## 예제
 
@@ -66,6 +94,8 @@ title: "Somen Sliders"
 4
 ```
 
+조건을 만족하는 경로 집합으로는 $\mathcal{R}_1 = \{0→_\mathcal{P}3→_\mathcal{P}1→_\mathcal{Q}5, 0→_\mathcal{P}2→_\mathcal{P}4→_\mathcal{Q}5\}, \mathcal{R}_2 = \{0→_\mathcal{P}3→_\mathcal{Q}4→_\mathcal{Q}5, 0→_\mathcal{P}2→_\mathcal{Q}1→_\mathcal{Q}5\}$가 있으며, $|\mathcal{P} \cap \mathcal{R}_1| = 4, |\mathcal{P} \cap \mathcal{R}_2| = 2$이므로 답은 $4$가 됩니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -84,6 +114,8 @@ title: "Somen Sliders"
 2
 ```
 
+조건을 만족하는 경로 집합은 $\{0→_\mathcal{P}1→_\mathcal{P}3, 0→_\mathcal{Q}2→_\mathcal{Q}3\}$입니다. 두 번째 조건에서의 $u$는 $0$ 또는 $N + 1$이어도 된다는 점에 주의하세요.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -101,6 +133,8 @@ title: "Somen Sliders"
 ```text
 4
 ```
+
+조건을 만족하는 경로 집합에는 $\{0→_\mathcal{P}1→_\mathcal{P}2→_\mathcal{P}3→_\mathcal{P}4→_\mathcal{Q}5\}$나 $\{0→_\mathcal{P}1→_\mathcal{P}2→_\mathcal{Q}3→_\mathcal{Q}4→_\mathcal{Q}5\}$ 등이 있습니다. $\{0→_\mathcal{P}1→_\mathcal{P}2→_\mathcal{P}3→_\mathcal{P}4→_\mathcal{P}5\}$는 조건을 만족하지 않는다는 점에 주의하세요.
 
 ### 예제 4 {file=""}
 

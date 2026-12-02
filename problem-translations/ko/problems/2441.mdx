@@ -10,35 +10,54 @@ machineReview: unreviewed
 title: 행렬 거듭제곱
 ---
 
-정수 계수 $2\times2$ 정사각행렬 $M$이 주어집니다. 행렬 곱셈의 정의에 따라 $M^3$을 계산하세요.
+## 문제 설명
+
+입력으로 정수 계수 $2$차 정사각행렬 $M$이 주어집니다.
+
+$M^3$을 구하세요.
 
 <details>
-<summary>행렬의 곱셈을 모르는 사람을 위한 설명 (눌러서 펼치기)</summary>
+<summary>행렬의 곱셈을 모르는 사람을 위한 설명입니다. (클릭하여 펼치기)</summary>
 
-정수 계수 $2$차 정사각 행렬은 대략 정수를 $2$행 $2$열로 배열한 데이터입니다. 예를 들어 $\begin{pmatrix}1&2\\3&4\end{pmatrix}$는 정수 계수 $2$차 정사각 행렬입니다.
+정수 계수 $2$차 정사각행렬은 대략적으로 말하면 정수를 $2$행 $2$열로 나열한 데이터로 표현되는 개념입니다. 예를 들어
 
-정수 계수 $2$차 정사각 행렬 $A,B$를 다음과 같이 나타내겠습니다. 여기서 $a,b,c,d,e,f,g,h$는 정수입니다.
+$\left(\begin{array}{cc} 1 & 2 \\ 3 & 4 \end{array}\right)$
 
-$A=\begin{pmatrix}\textcolor{red}{a}&\textcolor{red}{b}\\\textcolor{blue}{c}&\textcolor{blue}{d}\end{pmatrix},\quad B=\begin{pmatrix}\textcolor{magenta}{e}&\textcolor{purple}{f}\\\textcolor{magenta}{g}&\textcolor{purple}{h}\end{pmatrix}$
+은 정수 계수 $2$차 정사각행렬의 예시입니다. $2$개의 정수 계수 $2$차 정사각행렬 $A$와 $B$가 주어졌을 때, 각각을
 
-두 행렬의 곱 $AB$는 다음과 같이 정의됩니다.
+$A = \left(\begin{array}{cc} \textcolor{red}{a} & \textcolor{red}{b} \\ \textcolor{blue}{c} & \textcolor{blue}{d} \end{array}\right), B = \left(\begin{array}{cc} \textcolor{magenta}{e} & \textcolor{purple}{f} \\ \textcolor{magenta}{g} & \textcolor{purple}{h} \end{array}\right)$
 
-$AB=\begin{pmatrix}\textcolor{red}{a}\textcolor{magenta}{e}+\textcolor{red}{b}\textcolor{magenta}{g}&\textcolor{red}{a}\textcolor{purple}{f}+\textcolor{red}{b}\textcolor{purple}{h}\\\textcolor{blue}{c}\textcolor{magenta}{e}+\textcolor{blue}{d}\textcolor{magenta}{g}&\textcolor{blue}{c}\textcolor{purple}{f}+\textcolor{blue}{d}\textcolor{purple}{h}\end{pmatrix}$
+($\textcolor{red}{a},\textcolor{red}{b},\textcolor{blue}{c},\textcolor{blue}{d},\textcolor{magenta}{e},\textcolor{purple}{f},\textcolor{magenta}{g},\textcolor{purple}{h}$는 정수)로 나타내면 $A$와 $B$의 곱 $AB$는 다음 식으로 정의됩니다.
 
-실수의 곱셈을 이용해 실수의 양의 정수 거듭제곱을 정의하듯, 행렬의 곱셈을 이용해 행렬의 양의 정수 거듭제곱도 정의합니다. 구체적으로 $M^2$는 $M$과 $M$ 자신의 곱 $MM$이고, $M^3$은 $M^2$와 $M$의 곱 $M^2M$입니다. 이 정의에 따라 $M^3$을 구하세요.
+$AB = \left(\begin{array}{cc} \textcolor{red}{a} \textcolor{magenta}{e} + \textcolor{red}{b} \textcolor{magenta}{g} & \textcolor{red}{a} \textcolor{purple}{f} + \textcolor{red}{b} \textcolor{purple}{h} \\ \textcolor{blue}{c} \textcolor{magenta}{e} + \textcolor{blue}{d} \textcolor{magenta}{g} & \textcolor{blue}{c} \textcolor{purple}{f} + \textcolor{blue}{d} \textcolor{purple}{h} \end{array}\right)$
+
+실수의 곱셈을 이용해 실수의 양의 정수 제곱을 정의하는 것과 마찬가지로, 행렬의 곱셈을 이용해 행렬의 양의 정수 제곱도 정의합니다. 구체적으로 $M^2$는 $M$과 $M$ 자신의 곱 $MM$으로 정의하고, $M^3$은 $M^2$와 $M$의 곱 $M^2 M$으로 정의합니다. 이 정의에 따라 $M^3$을 구하세요.
 
 </details>
 
 ## 입력
 
+$M = \left(\begin{array}{cc} M_{1,1} & M_{1,2} \\ M_{2,1} & M_{2,2} \end{array}\right)$로 나타낼 때, 입력은 다음 형식으로 표준 입력으로 주어집니다.
+
 ```text
-M11 M12
-M21 M22
+$M_{1,1}\ M_{1,2}$
+$M_{2,1}\ M_{2,2}$
 ```
+
+## 제한
+
+- $M$의 각 성분은 $-100$ 이상 $100$ 이하의 정수입니다.
 
 ## 출력
 
-$M^3$을 같은 형식으로 출력하세요.
+$M^3 = \left(\begin{array}{cc} N_{1,1} & N_{1,2} \\ N_{2,1} & N_{2,2} \end{array}\right)$로 나타낼 때, 다음 형식으로 출력하세요.
+
+```text
+$N_{1,1}\ N_{1,2}$
+$N_{2,1}\ N_{2,2}$
+```
+
+마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -58,6 +77,8 @@ $M^3$을 같은 형식으로 출력하세요.
 0 0
 ```
 
+$\left(\begin{array}{cc} 0 & 0 \\ 0 & 0 \end{array}\right)^3 = \left(\begin{array}{cc} 0 & 0 \\ 0 & 0 \end{array}\right)$입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -74,6 +95,8 @@ $M^3$을 같은 형식으로 출력하세요.
 0 1
 ```
 
+$\left(\begin{array}{cc} 1 & 0 \\ 0 & 1 \end{array}\right)^3 = \left(\begin{array}{cc} 1 & 0 \\ 0 & 1 \end{array}\right)$입니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -89,3 +112,5 @@ $M^3$을 같은 형식으로 출력하세요.
 1 0
 0 -1
 ```
+
+$\left(\begin{array}{cc} 1 & 0 \\ 0 & -1 \end{array}\right)^3 = \left(\begin{array}{cc} 1 & 0 \\ 0 & -1 \end{array}\right)$입니다.
