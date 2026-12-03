@@ -128,7 +128,17 @@ markdown.inline.ruler.before("escape", "problem_tex", (state, silent) => {
   // Preserve the site's delimiters verbatim, including leading whitespace and
   // multiline TeX. Deciding what renders as math belongs to the math renderer.
   if (!pair) return false;
-  const end = rest.indexOf(pair[1], pair[0].length);
+  let end = -1;
+  for (let i = pair[0].length; i <= rest.length - pair[1].length; i++) {
+    if (pair[1].startsWith("$") && rest[i] === "\\") {
+      i++;
+      continue;
+    }
+    if (rest.startsWith(pair[1], i)) {
+      end = i;
+      break;
+    }
+  }
   if (end < 0) return false;
   const content = rest.slice(0, end + pair[1].length);
   if (!silent) {

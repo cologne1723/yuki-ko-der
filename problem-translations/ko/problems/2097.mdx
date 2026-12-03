@@ -10,7 +10,13 @@ machineReview: unreviewed
 title: "AND^k"
 ---
 
-길이 $N$이고 각 원소가 $0$ 이상 $2^M$ 미만인 모든 수열 $A$에 대해 $(A_1\mathbin{\mathrm{AND}}\cdots\mathbin{\mathrm{AND}}A_N)^k$의 합을 구하세요.
+## 문제 설명
+
+양의 정수 $N, M, L$이 주어집니다. $k=1,2,\dots,L$에 대해 다음 문제를 해결하세요.
+
+길이가 $N$이고 각 원소가 $0$ 이상 $2^M$ **미만**의 정수인 수열 $A$는 $2^{NM}$개 있습니다. 이 모든 수열에 대한 $(A_1\ \mathrm{AND}\ A_2\ \mathrm{AND} \dots \mathrm{AND}\ A_N)^k$의 총합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
+
+---
 
 <details>
 <summary>$\mathrm{AND}$란? (클릭하여 펼치기)</summary>
@@ -19,17 +25,26 @@ $\mathrm{AND}$는 비트별 논리곱을 나타냅니다.
 
 </details>
 
+---
+
 ## 입력
 
 ```text
-N M L
+$N\ M\ L$
 ```
 
-$1\le N,M,L\le10^5$입니다.
+## 제한
+
+- $1 \le N \le 10^5$
+- $1 \le M \le 10^5$
+- $1 \le L \le 10^5$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-$k=1,2,\ldots,L$에 대한 답을 한 줄씩 출력하세요.
+$L$줄에 걸쳐 출력하세요.
+
+$i$번째 줄에는 $k=i$일 때의 답을 출력하세요.
 
 ## 예제
 
@@ -47,6 +62,10 @@ $k=1,2,\ldots,L$에 대한 답을 한 줄씩 출력하세요.
 12
 24
 ```
+
+$k=1$일 때 구해야 하는 답은 $\displaystyle \sum_{x=0}^3 \sum_{y=0}^3 (x\ \mathrm{AND}\ y)^1=12$입니다.
+
+$k=2$일 때 구해야 하는 답은 $\displaystyle \sum_{x=0}^3 \sum_{y=0}^3 (x\ \mathrm{AND}\ y)^2=24$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

@@ -522,3 +522,22 @@ test("inline math keeps leading whitespace and multiline TeX with the site's del
     dom.window.close();
   }
 });
+
+test("inline math skips backslash-escaped dollar signs without missing line breaks before closing $", () => {
+  for (const tex of [
+    String.raw`$\$$`,
+    String.raw`$1\$2\&3\$4\&5=21$`,
+    String.raw`$150\$200$`,
+    String.raw`$a\\$`,
+  ]) {
+    const dom = new JSDOM(
+      compileProblemMarkdown(`${fixtureHeader}## Statement\n\n${tex}\n`),
+    );
+    assert.equal(
+      dom.window.document.querySelector(".block > p")!.textContent,
+      tex,
+    );
+    assert.equal(dom.window.document.querySelector("em"), null);
+    dom.window.close();
+  }
+});

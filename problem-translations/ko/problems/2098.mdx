@@ -10,21 +10,50 @@ machineReview: unreviewed
 title: "[Cherry Alpha *] Introduction"
 ---
 
-Cherry 콘테스트의 부제목 $S$가 주어집니다. 해당 부제목으로 열린 콘테스트의 회차를 구하세요.
+## 도입
 
-## 대응표
+<font color="red">이 절에서는 이 문제의 배경을 설명합니다. 이 부분은 문제와 직접적인 관련이 없습니다.</font>
 
-`Zelkova and Cherry`는 1st, `BANNED CONTEST`는 2nd, `Stray Bullet`은 3rd, `Early Summer Rain`은 4th, `Do you know Cherry Contest?`는 Alpha입니다.
+Kazun이 yukicoder에서 주최하는 Cherry 콘테스트는 이번이 $5$회째(Mathematics 시절을 포함하면 $6$회째)입니다.
+
+Cherry 콘테스트에서는 문제 이름 앞에 [Cherry 1st Tune A]처럼 "Cherry" 뒤에 이 콘테스트를 나타내는 넘버링과 어떤 규칙(여기서는 설명하지 않습니다)에 따라 결정되는 문자(`(없음)`, `*`, `A`, `B`, `C`, `D`, `N`)가 붙으며(서로 다른 문제에 같은 문자가 붙을 수도 있습니다), 어떤 의미에서 문제 코드의 역할을 합니다.
+
+## 문제 설명
+
+지금까지 yukicoder에서 개최되었거나 현재 yukicoder에서 개최되고 있는 Cherry 콘테스트의 **부제목**이 문자열 $S$로 주어집니다.
+
+그러면 그 **부제목** $S$로 개최된 콘테스트의 **넘버링**은 무엇인가요?
+
+각 회차별 **부제목**과 **넘버링**의 대응은 다음 표와 같습니다.
+
+| 넘버링 | 부제목 | 개최일 |
+| --- | --- | --- |
+| 1st | Zelkova and Cherry | 2021/01/22 |
+| 2nd | BANNED CONTEST | 2021/06/11 |
+| 3rd | Stray Bullet | 2021/10/29 |
+| 4th | Early Summer Rain | 2022/06/17 |
+| Alpha | Do you know Cherry Contest? | 2022/10/14 |
 
 ## 입력
 
 ```text
-S
+$S$
 ```
+
+엄밀히는 $S$ 바로 뒤에 줄바꿈 문자와 EOF가 이어지도록 주어집니다.
+
+## 제한
+
+- $S$는 다음 중 하나입니다.
+  - `Zelkova and Cherry`
+  - `BANNED CONTEST`
+  - `Stray Bullet`
+  - `Early Summer Rain`
+  - `Do you know Cherry Contest?`
 
 ## 출력
 
-해당 회차를 출력하세요.
+답을 반각 영숫자로 $1$줄에 출력하세요. 마지막 줄바꿈을 잊지 마세요.
 
 ## 예제
 
@@ -42,6 +71,10 @@ Do you know Cherry Contest?
 Alpha
 ```
 
+현재 개최되고 있는 콘테스트의 부제목은 Do you know Cherry Contest?입니다. 그리고 이번 콘테스트의 넘버링은 `Alpha`입니다.
+
+여기서 콘테스트의 넘버링은 서수(1st, 2nd, 3rd, 4th, $\cdots$)에 한정되지 않는다는 점에 주의하세요.
+
 ### 예제 2 {file="0_Sample_2.txt"}
 
 #### 입력
@@ -56,6 +89,10 @@ Zelkova and Cherry
 1st
 ```
 
+제$1$회 Cherry 콘테스트는 Zelkova 콘테스트와의 동시 개최였습니다. 그 영향으로 부제목은 Fault가 아니라 Zelkova and Cherry입니다.
+
+여기서 $S$에 포함된 공백의 개수는 일정하지 않다는 점에 주의하세요.
+
 ### 예제 3 {file="0_Sample_3.txt"}
 
 #### 입력
@@ -69,3 +106,5 @@ Early Summer Rain
 ```text
 4th
 ```
+
+제$4$회 Cherry 콘테스트는 이른바 생일 콘테스트도 겸하고 있었습니다.

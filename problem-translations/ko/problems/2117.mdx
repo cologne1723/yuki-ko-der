@@ -10,26 +10,63 @@ machineReview: unreviewed
 title: "중국인의 나머지 정리 입문"
 ---
 
-정수 $B_0,B_1>0$과 정수 $C_0,C_1$이 주어집니다. 연립 합동식 $n\equiv C_0\pmod{B_0}$, $n\equiv C_1\pmod{B_1}$을 만족하는 정수 $n$을 구하세요.
+## 참고
+
+대회 종료 후 Twitter에서 kotatsugame_t 씨로부터 문제문 표기법에 관한 아래와 같은 지적을 받았고<sup>[1]</sup>, kotatsugame_t 씨 및 henkoudekimasu 씨로부터 대회 종료 후라도 수정하는 편이 좋겠다는 제안을 받아<sup>[2][3]</sup> 지적에 따라 수정했습니다.
+
+- 경쟁 프로그래밍 문제문에서는 mod 표기에 원칙적으로 $[\textrm{mod} \ast]$를 사용하지 않고 $\pmod{\ast}$를 사용해야 합니다.
+- 경쟁 프로그래밍 문제문에서는 수열의 원소 표기에 원칙적으로 $[ \ ]$를 사용하지 않고 아래 첨자(subscript)를 사용해야 합니다.
+- 경쟁 프로그래밍 문제문에서는 원칙적으로 $[ \ ]$를 $2$가지 용법으로 사용하지 말아야 합니다.
+
+보다 정확한 지적·제안 내용은 페이지 하단의 출처에서 확인하실 수 있습니다.
+
+이번에 경쟁 프로그래밍의 관습을 알지 못해 부적절한 문제문을 작성하여 참가자 여러분께 불쾌감을 드린 점 진심으로 사과드립니다.
+
+참고로 문제의 내용 자체에는 변경이 없습니다.
+
+## 문제 설명
+
+입력으로 양의 정수 $B_0, B_1$과 정수 $C_0, C_1$이 주어집니다.
+
+연립 합동식
+
+$\displaystyle \left\{ \begin{array}{rcll} \displaystyle n & \displaystyle \equiv & \displaystyle C_0 & \displaystyle \pmod{B_0} \\ \displaystyle n & \displaystyle \equiv & \displaystyle C_1 & \displaystyle \pmod{B_1} \end{array} \right.$
+
+을 만족하는 음이 아닌 정수 $n$이 존재하는지 판정하고, 존재한다면 그 최솟값을 구하세요.
 
 <details>
-<summary>합동식을 모르는 사람을 위한 설명 (클릭하면 열립니다)</summary>
+<summary>아래는 합동식을 모르는 분들을 위한 설명입니다. (클릭하여 열기)</summary>
 
-정수 $a,n$에 대해, $n$이 $a$의 배수라는 것은 $n=ka$를 만족하는 정수 $k$가 존재한다는 뜻입니다. 다만 문헌에 따라 $a=0$인 경우를 제외하거나, $n$이나 $a$가 양수인 경우만 고려하는 등 ‘배수’라는 용어에는 다소 관습의 차이가 있습니다.
+정수 $a$와 $n$에 대해, $n$이 $a$의 배수라는 것은 $n = ka$를 만족하는 정수 $k$가 존재한다는 뜻입니다. 다만 문헌에 따라 $a$가 $0$인 경우를 제외하거나 $n$이나 $a$가 양수인 경우만 생각하는 등, 배수라는 용어에는 다소 관습의 차이가 있습니다.
 
-양의 정수 $b$와 정수 $n,m$에 대해, $n\equiv m\pmod b$라는 것은 $n-m$이 $b$의 배수라는 뜻입니다. 또한 $n\equiv m\pmod b$를 “법 $b$에서 $n$과 $m$은 합동이다”라고 읽습니다. 등호를 사용한 수식은 등식이라고 하지만, 합동 기호 $\equiv$를 사용한 수식은 합동식이라고 합니다.
+양의 정수 $b$와 정수 $n$, $m$에 대해, $n \equiv m \pmod{b}$라는 것은 $n - m$이 $b$의 배수라는 뜻입니다. 또한 $n \equiv m \pmod{b}$는 "$b$를 법으로 하여 $n$과 $m$은 합동이다"와 같이 읽습니다. 등호를 사용한 수식은 등식이라고 부르지만, 합동 기호 $\equiv$를 사용한 수식은 합동식이라고 부릅니다.
 
 </details>
 
 ## 입력
 
 ```text
-B_0 B_1 C_0 C_1
+$B_0\ C_0$
+$B_1\ C_1$
 ```
+
+## 제한
+
+- $1 \le B_0 \le 100$
+- $-100 \le C_0 \le 100$
+- $1 \le B_1 \le 100$
+- $-100 \le C_1 \le 100$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-조건을 만족하는 해를 문제의 형식에 맞게 출력하세요.
+연립 합동식
+
+$\displaystyle \left\{ \begin{array}{rcll} \displaystyle n & \displaystyle \equiv & \displaystyle C_0 & \displaystyle \pmod{B_0} \\ \displaystyle n & \displaystyle \equiv & \displaystyle C_1 & \displaystyle \pmod{B_1} \end{array} \right.$
+
+을 만족하는 음이 아닌 정수 $n$이 존재한다면 그 최솟값을 한 줄에 출력하고, 존재하지 않는다면 `NaN`을 출력하세요.
+
+마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -42,11 +79,19 @@ B_0 B_1 C_0 C_1
 2 4
 ```
 
+이처럼 $C_0$이나 $C_1$이 $B_0$이나 $B_1$보다 클 수도 있습니다.
+
 #### 출력
 
 ```text
 0
 ```
+
+$n = 0$은 연립 합동식
+
+$\displaystyle \left\{ \begin{array}{rcll} \displaystyle n & \displaystyle \equiv & \displaystyle 3 & \displaystyle \pmod{1} \\ \displaystyle n & \displaystyle \equiv & \displaystyle 4 & \displaystyle \pmod{2} \end{array} \right.$
+
+의 가장 작은 음이 아닌 정수해입니다.
 
 ### 예제 2 {file=""}
 
@@ -57,11 +102,19 @@ B_0 B_1 C_0 C_1
 3 -1
 ```
 
+이처럼 $C_0$이나 $C_1$이 음수일 수도 있습니다. 음의 정수에 대한 나머지를 다루어 본 적이 없는 분은, 언어에 따라 의도한 대로 동작하지 않을 수 있으므로 주의하세요.
+
 #### 출력
 
 ```text
 5
 ```
+
+$n = 5$는 연립 합동식
+
+$\displaystyle \left\{ \begin{array}{rcll} \displaystyle n & \displaystyle \equiv & \displaystyle -1 & \displaystyle \pmod{2} \\ \displaystyle n & \displaystyle \equiv & \displaystyle -1 & \displaystyle \pmod{3} \end{array} \right.$
+
+의 가장 작은 음이 아닌 정수해입니다.
 
 ### 예제 3 {file=""}
 
@@ -77,3 +130,19 @@ B_0 B_1 C_0 C_1
 ```text
 NaN
 ```
+
+음이 아닌 정수 $c$에 대해, $n = c$가 연립 합동식
+
+$\displaystyle \left\{ \begin{array}{rcll} \displaystyle n & \displaystyle \equiv & \displaystyle 3 & \displaystyle \pmod{6} \\ \displaystyle n & \displaystyle \equiv & \displaystyle 2 & \displaystyle \pmod{4} \end{array} \right.$
+
+을 만족한다고 가정하면, $B_0 = 6$이나 $B_1 = 4$를 법으로 하여 $c$와 $c \% (B_0 B_1)$이 합동이므로 $n = c \% (B_0 B_1)$ 또한 이 연립 합동식의 해가 됩니다. 따라서 이 연립 합동식이 음이 아닌 정수해를 $1$개라도 가진다면, 더 강하게 $B_0 B_1 = 6 \times 4 = 24$ 미만의 음이 아닌 정수해도 가진다는 것을 알 수 있습니다.
+
+그런데 $24$ 미만의 각 음이 아닌 정수에 대해 그것이 이 연립 합동식의 해인지 여부를 조사해 보면, 이 연립 합동식이 $24$ 미만의 음이 아닌 정수해를 가지지 않음을 알 수 있습니다. 따라서 이 연립 합동식은 음이 아닌 정수해를 $1$개도 가지지 않습니다.
+
+## 출처
+
+참고에 기재한 지적 내용의 출처입니다.
+
+1. [kotatsugame_t 씨의 트윗](https://twitter.com/kotatsugame_t/status/1588920843190427648)
+2. [kotatsugame_t 씨의 트윗](https://twitter.com/kotatsugame_t/status/1589218328501178369)
+3. [henkoudekimasu 씨의 트윗](https://twitter.com/henkoudekimasu/status/1589121745621221376)
