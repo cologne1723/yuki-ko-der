@@ -6,96 +6,92 @@ problemId: 1321
 sourceTitle: "往復漸化式"
 sourceHtmlSha256: "619d36654b265b8b178058df1af69b476d224bf480a65b8084e20ac7e587ff25"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "왕복 점화식"
 ---
 
-## 문제
+## 문제 설명
 
-3 × 3 행렬 Aᵢ (0 ≤ i < n)와 2 × 2 행렬 Bᵢ (0 < i ≤ n)가 있습니다. 초기값은 모두 단위 행렬입니다.
+$3\times3$ 행렬 $A_i$ ($0\le i<n$)와 $2\times2$ 행렬 $B_i$ ($0<i\le n$)는 처음에 모두 단위 행렬입니다. 초기값 $a_0$와 $b_n$이 주어질 때, $0\le i\le n$인 삼차원 열벡터 $a_i$와 이차원 열벡터 $b_i$를 다음 점화식으로 정의합니다.
 
-3차원 벡터열 aᵢ (0 ≤ i ≤ n)와 2차원 벡터열 bᵢ (0 ≤ i ≤ n)를 다음과 같이 정의합니다.
+$$
+a_{i+1}=A_i a_i
+$$
 
-- aᵢ₊₁ = Aᵢaᵢ
-- bᵢ₋₁ = Bᵢbᵢ + [[6i, 6i+1, 6i+2], [6i+3, 6i+4, 6i+5]]aᵢ
+$$
+b_{i-1}=B_i b_i+\begin{pmatrix}6i&6i+1&6i+2\\6i+3&6i+4&6i+5\end{pmatrix}a_i
+$$
 
-점화식의 초기값으로 a₀, bₙ이 주어집니다. 다음 4종류의 쿼리를 처리하세요.
+다음 네 종류의 쿼리를 주어진 순서대로 총 $q$개 처리하세요.
 
-1. `a i`: Aᵢ를 변경합니다.
-2. `b i`: Bᵢ를 변경합니다.
-3. `ga i`: aᵢ의 각 원소를 10^9 + 7로 나눈 나머지를 출력합니다.
-4. `gb i`: bᵢ의 각 원소를 10^9 + 7로 나눈 나머지를 출력합니다.
+- `a`, `b`: 각각 $A_i$, $B_i$를 입력으로 주어진 행렬로 바꿉니다.
+- `ga`, `gb`: 각각 $a_i$, $b_i$의 각 성분을 $10^9+7$로 나눈 나머지를 출력합니다.
 
 ## 입력
 
-첫째 줄에 n, 둘째 줄에 a₀의 세 원소, 셋째 줄에 bₙ의 두 원소, 넷째 줄에 쿼리 수 q가 주어집니다. 이후 q개 줄에 쿼리가 주어집니다.
-
 ```text
-n
-a₀₍₀₎ a₀₍₁₎ a₀₍₂₎
-bₙ₍₀₎ bₙ₍₁₎
-q
-query₁
-⋮
-query_q
+$n$
+$a_{0(0)} \ a_{0(1)} \ a_{0(2)}$
+$b_{n(0)} \ b_{n(1)}$
+$q$
+$query_1$
+$\vdots$
+$query_q$
 ```
 
-- 1 ≤ n ≤ 100000
-- 1 ≤ q ≤ 10000
-- a₀ = [a₀₍₀₎, a₀₍₁₎, a₀₍₂₎]ᵀ
-- bₙ = [bₙ₍₀₎, bₙ₍₁₎]ᵀ
-- a₀와 bₙ의 원소는 각각 0 이상 100 미만의 정수입니다.
-- `ga` 또는 `gb` 쿼리가 적어도 하나 존재합니다.
+초기 벡터는 $a_0=(a_{0(0)},a_{0(1)},a_{0(2)})^T$, $b_n=(b_{n(0)},b_{n(1)})^T$입니다.
 
 ### 쿼리 a
 
 ```text
-a i a00 a01 a02 a10 a11 a12 a20 a21 a22
+$\texttt{a}\ i\ a_{00}\ a_{01}\ a_{02}\ a_{10}\ a_{11}\ a_{12}\ a_{20}\ a_{21}\ a_{22}$
 ```
 
-Aᵢ를 다음 행렬로 변경합니다.
-
-```text
-[[a00, a01, a02],
- [a10, a11, a12],
- [a20, a21, a22]]
-```
-
-- 0 ≤ i < n
-- Aᵢ의 원소는 0 이상 100 미만의 정수입니다.
+$A_i$를 $\begin{pmatrix}a_{00}&a_{01}&a_{02}\\a_{10}&a_{11}&a_{12}\\a_{20}&a_{21}&a_{22}\end{pmatrix}$로 바꿉니다. 인덱스 범위는 $0\le i<n$입니다.
 
 ### 쿼리 b
 
 ```text
-b i b00 b01 b10 b11
+$\texttt{b}\ i\ b_{00}\ b_{01}\ b_{10}\ b_{11}$
 ```
 
-Bᵢ를 다음 행렬로 변경합니다.
-
-```text
-[[b00, b01],
- [b10, b11]]
-```
-
-- 0 < i ≤ n
-- Bᵢ의 원소는 0 이상 100 미만의 정수입니다.
+$B_i$를 $\begin{pmatrix}b_{00}&b_{01}\\b_{10}&b_{11}\end{pmatrix}$로 바꿉니다. 인덱스 범위는 $0<i\le n$입니다.
 
 ### 쿼리 ga, gb
 
 ```text
-ga i
-gb i
+$\texttt{ga}\ i$
+$\texttt{gb}\ i$
 ```
 
-- 0 ≤ i ≤ n
+두 조회 쿼리 모두 $0\le i\le n$입니다.
+
+## 제한
+
+- $1\le n\le 100\,000$
+- $1\le q\le 10\,000$
+- 초기 벡터와 갱신할 행렬의 각 성분은 $0$ 이상 $100$ 미만의 정수입니다.
+- 조회 쿼리가 적어도 하나 주어집니다.
 
 ## 출력
 
-`ga` 쿼리에는 `a0 a1 a2`, `gb` 쿼리에는 `b0 b1` 형식으로 출력합니다.
+`ga` 쿼리마다 다음 형식으로 출력하세요.
 
-## 샘플
+```text
+$a_0\ a_1\ a_2$
+```
 
-### 샘플 1 {file="sample1.in"}
+`gb` 쿼리마다 다음 형식으로 출력하세요.
+
+```text
+$b_0\ b_1$
+```
+
+## 예제
+
+### 예제 1 {file=""}
+
+#### 입력
 
 ```text
 1
@@ -112,7 +108,7 @@ ga 1
 gb 0
 ```
 
-### 샘플 1 출력 {file="sample1.out"}
+#### 출력
 
 ```text
 1 2 3
@@ -123,9 +119,39 @@ gb 0
 264 381
 ```
 
-처음 두 쿼리에서는 A₀, B₁이 단위 행렬이므로 a₁ = (1,2,3)ᵀ, b₀ = (48,67)ᵀ입니다. A₀를 변경한 뒤에는 a₁ = (6,12,18)ᵀ, b₀ = (268,377)ᵀ이고, B₁을 변경한 뒤에는 b₀ = (264,381)ᵀ입니다.
+처음에는 $A_0$과 $B_1$이 모두 단위 행렬입니다.
 
-### 샘플 2 {file="sample2.in"}
+$$
+a_1 = A_0 a_0 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0  \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 1 \\2  \\ 3 \end{pmatrix}  = \begin{pmatrix} 1 \\2  \\ 3 \end{pmatrix}
+$$
+
+$$
+b_0 = B_1 b_1 + \begin{pmatrix} 6&7&8\\9&10&11 \end{pmatrix} a_1= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 4 \\ 5\end{pmatrix} + \begin{pmatrix} 6&7&8\\9&10&11 \end{pmatrix} \begin{pmatrix} 1 \\2  \\ 3 \end{pmatrix} = \begin{pmatrix} 48  \\ 67 \end{pmatrix}
+$$
+
+다음 두 조회 쿼리에서는 $A_0$이 바뀌었습니다.
+
+$$
+a_1 = A_0 a_0 = \begin{pmatrix} 1 &1 &1\\ 2 &2 &2\\ 3 &3 &3\end{pmatrix} \begin{pmatrix} 1 \\2  \\ 3 \end{pmatrix}  = \begin{pmatrix} 6\\12\\18 \end{pmatrix}
+$$
+
+$$
+b_0 = B_1 b_1 + \begin{pmatrix} 6&7&8\\9&10&11 \end{pmatrix} a_1= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 4 \\ 5\end{pmatrix} + \begin{pmatrix} 6&7&8\\9&10&11 \end{pmatrix} \begin{pmatrix}6\\12\\18 \end{pmatrix} = \begin{pmatrix} 268 \\377 \end{pmatrix}
+$$
+
+마지막 두 조회 쿼리에서는 $B_1$이 바뀌었습니다.
+
+$$
+a_1 = A_0 a_0 = \begin{pmatrix} 1 &1 &1\\ 2 &2 &2\\ 3 &3 &3\end{pmatrix} \begin{pmatrix} 1 \\2  \\ 3 \end{pmatrix}  = \begin{pmatrix} 6\\12\\18 \end{pmatrix}
+$$
+
+$$
+b_0 = B_1 b_1 + \begin{pmatrix} 6&7&8\\9&10&11 \end{pmatrix} a_1= \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 4 \\ 5\end{pmatrix} + \begin{pmatrix} 6&7&8\\9&10&11 \end{pmatrix} \begin{pmatrix} 6\\ 12\\ 18 \end{pmatrix} = \begin{pmatrix}264 \\381 \end{pmatrix}
+$$
+
+### 예제 2 {file=""}
+
+#### 입력
 
 ```text
 5
@@ -153,7 +179,7 @@ ga 3
 gb 4
 ```
 
-### 샘플 2 출력 {file="sample2.out"}
+#### 출력
 
 ```text
 114 63 84

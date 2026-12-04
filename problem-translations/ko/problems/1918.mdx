@@ -10,24 +10,37 @@ machineReview: unreviewed
 title: "Simple Math ?"
 ---
 
-다음을 $10^9+7$로 나눈 나머지를 구하세요.
+## 문제 설명
 
-$$\sum_{i=1}^{N}\left\lfloor\sqrt{ai}\right\rfloor$$
+$\displaystyle \sum_{i=1}^N \lfloor \sqrt{ai} \rfloor$을 $10^9+7$로 나눈 나머지를 구하세요. 단, $\lfloor x\rfloor$는 $x$를 넘지 않는 가장 큰 정수를 나타냅니다.
 
-여기서 $\lfloor x\rfloor$는 $x$ 이하인 최대 정수입니다.
+$T$개의 테스트 케이스가 주어집니다.
 
 ## 입력
 
 ```text
-T
-a N
+$T$
+$\text{case}_1$
+$\vdots$
+$\text{case}_T$
 ```
 
-$1\le T\le10$, $1\le a\le10^6$, $1\le N\le10^{12}$입니다.
+각 테스트 케이스는 다음 형식으로 주어집니다.
+
+```text
+$a\ N$
+```
+
+## 제한
+
+- $1\leq T\leq 10$
+- $1\leq a\leq 10^6$
+- $1\leq N\leq 10^{12}$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-각 테스트 케이스의 답을 출력하세요.
+$T$줄에 걸쳐 출력하세요. $i$번째 줄에는 $i$번째 테스트 케이스의 답을 출력하세요.
 
 ## 예제
 
@@ -49,3 +62,7 @@ $1\le T\le10$, $1\le a\le10^6$, $1\le N\le10^{12}$입니다.
 10
 666660886
 ```
+
+- $1$번째 테스트 케이스의 경우 $\lfloor \sqrt{1} \rfloor+\lfloor \sqrt{2} \rfloor+\lfloor \sqrt{3} \rfloor+\lfloor \sqrt{4} \rfloor+\lfloor \sqrt{5} \rfloor=1+1+1+2+2=7$입니다.
+- $2$번째 테스트 케이스의 경우 $\lfloor \sqrt{2} \rfloor+\lfloor \sqrt{4} \rfloor+\lfloor \sqrt{6} \rfloor+\lfloor \sqrt{8} \rfloor+\lfloor \sqrt{10} \rfloor=1+2+2+2+3=10$입니다.
+- $3$번째 테스트 케이스의 경우 $10^9+7$로 나눈 나머지를 구하세요.

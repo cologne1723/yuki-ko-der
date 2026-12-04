@@ -10,19 +10,27 @@ machineReview: unreviewed
 title: "Extended Fib Series"
 ---
 
-$N$개의 계단이 있습니다. yassu는 한 번에 최대 $L$개 계단을 오를 수 있습니다. 0번째 계단에서 출발해 $N$번째 계단에 도착하는 방법의 수를 구하세요.
+## 문제 설명
+
+yassu군은 $N$칸으로 이루어진 계단을 오르려고 합니다. 그는 한 걸음에 최대 $L$칸 올라갈 수 있습니다.
+
+$0$번째 칸에서 출발하여 $N$번째 칸에 도달하는 이동 방법이 몇 가지인지 구하고, $10^9 + 7$로 나눈 나머지를 출력하세요.
 
 ## 입력
 
 ```text
-N L
+$N\ L$
 ```
 
-$1\le N,L\le10^5$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \leq N \leq 10^5$
+- $1 \leq L \leq 10^5$
 
 ## 출력
 
-방법의 수를 $10^9+7$로 나눈 나머지를 출력하세요.
+이동 방법의 수를 $10^9+7$로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -39,6 +47,16 @@ $1\le N,L\le10^5$입니다.
 ```text
 7
 ```
+
+조건을 만족하는 이동 방법은 다음 $7$가지입니다.
+
+- $0$번째 칸 $\rightarrow$ $1$번째 칸 $\rightarrow$ $2$번째 칸 $\rightarrow$ $3$번째 칸 $\rightarrow$ $4$번째 칸
+- $0$번째 칸 $\rightarrow$ $1$번째 칸 $\rightarrow$ $2$번째 칸 $\rightarrow$ $4$번째 칸
+- $0$번째 칸 $\rightarrow$ $1$번째 칸 $\rightarrow$ $3$번째 칸 $\rightarrow$ $4$번째 칸
+- $0$번째 칸 $\rightarrow$ $1$번째 칸 $\rightarrow$ $4$번째 칸
+- $0$번째 칸 $\rightarrow$ $2$번째 칸 $\rightarrow$ $3$번째 칸 $\rightarrow$ $4$번째 칸
+- $0$번째 칸 $\rightarrow$ $2$번째 칸 $\rightarrow$ $4$번째 칸
+- $0$번째 칸 $\rightarrow$ $3$번째 칸 $\rightarrow$ $4$번째 칸
 
 ### 예제 2 {file=""}
 
@@ -67,3 +85,5 @@ $1\le N,L\le10^5$입니다.
 ```text
 438993203
 ```
+
+$10^9+7$로 나눈 나머지를 구하세요.

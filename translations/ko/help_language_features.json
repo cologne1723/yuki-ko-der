@@ -86,6 +86,7 @@
     { "selector": "#content li", "ref": "ui_help_eea1116f386d96c3" },
     { "selector": "#content li", "ref": "ui_help_1e9dd2c049743726" },
     { "selector": "#content li", "ref": "ui_help_a0e33ac4661e9eed" },
+    { "selector": "#content li", "ref": "ui_help_language_modulus_pair_end" },
     { "selector": "#content li", "ref": "ui_help_f1f832110ad7ae99" },
     { "selector": "#content li", "ref": "ui_help_270f7992fe0cef7e" },
     { "selector": "#content li", "ref": "ui_help_dbec0ede87d676f9" },

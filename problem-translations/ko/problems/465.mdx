@@ -6,19 +6,21 @@ problemId: 1467
 sourceTitle: "PPPPPPPPPPPPPPPPAPPPPPPPP"
 sourceHtmlSha256: "4d910175da6edbfa1806580cf79cfd908a93fb1c6b09a1592783b87f3986bd6e"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "PPPPPPPPPPPPPPPPAPPPPPPPP"
 ---
 
-## 문제
+## 참고
 
 이 문제는 [Advent Calendar Contest 2016](http://www.adventar.org/calendars/1659)의 15일 차 문제입니다.
 
-$P_1,P_2,P_3$를 길이가 1 이상인 임의의 회문, $A$를 길이가 1 이상인 임의의 문자열이라고 합니다.
+## 문제 설명
+
+$P_1,P_2,P_3$는 비어 있지 않은 회문이고, $A$는 비어 있지 않은 임의의 문자열입니다.
 
 문자열 $S$가 입력으로 주어집니다.
 
-$P_1,P_2,A,P_3$를 이 순서대로 이어 붙여 만든 문자열을 $PPAP$라고 할 때, $PPAP=S$가 되는 $(P_1,P_2,A,P_3)$의 조합은 몇 가지인가요?
+$P_1,P_2,A,P_3$를 이 순서대로 이어 붙여 만든 문자열을 $PPAP$라고 할 때, $PPAP=S$가 되는 $(P_1,P_2,A,P_3)$가 몇 가지인지 구하세요.
 
 ## 입력
 
@@ -26,35 +28,34 @@ $P_1,P_2,A,P_3$를 이 순서대로 이어 붙여 만든 문자열을 $PPAP$라�
 $S$
 ```
 
-첫 번째 줄에 문자열 $S$가 주어집니다.
+## 제한
 
-$4\leq\lvert S\rvert\leq500\,000$
-
-$S$는 반각 영소문자만으로 이루어집니다.
+- $4\leq\lvert S\rvert\leq500\,000$
+- $S$는 영문 소문자(`a`–`z`)로만 이루어집니다.
 
 ## 출력
 
 답을 나타내는 정수를 한 줄에 출력하세요.
 
-마지막에 줄바꿈을 출력하세요.
+마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
-입력:
+#### 입력
 
 ```text
 testsetlevelisminim
 ```
 
-출력:
+#### 출력
 
 ```text
 8
 ```
 
-다음 8가지입니다.
+가능한 분할은 다음 여덟 가지입니다.
 
 - `(t, e, stsetlevelis, minim)`
 - `(t, e, stsetlevelismini, m)`
@@ -65,29 +66,29 @@ testsetlevelisminim
 - `(testset, level, is, minim)`
 - `(testset, level, ismini, m)`
 
-### 샘플 2 {file="sample2.in"}
+### 예제 2 {file=""}
 
-입력:
+#### 입력
 
 ```text
 xxoxxxxoxxoxxoxxxxoxxxxoxxxxoxxoxxoxxxxoxx
 ```
 
-출력:
+#### 출력
 
 ```text
 92
 ```
 
-### 샘플 3 {file="sample3.in"}
+### 예제 3 {file=""}
 
-입력:
+#### 입력
 
 ```text
 ppppppppppppppppapppppppp
 ```
 
-출력:
+#### 출력
 
 ```text
 1009

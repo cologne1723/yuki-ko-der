@@ -6,15 +6,13 @@ problemId: 1013
 sourceTitle: "文字列検索"
 sourceHtmlSha256: "a8ae8ad356e7d34a8d26fdfe0897ad5ff41aed9d7b2a47f4d1ce6b67326c961c"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "문자열 검색"
 ---
 
-## 문제
+## 문제 설명
 
-대문자 알파벳으로 이루어진 문자열 S가 하나 주어집니다. 이어서 서로 다른 M개의 문자열 Cᵢ (i = 0, 1, ..., M − 1)가 주어집니다.
-
-문자열 S 안에 문자열 Cᵢ가 부분 문자열로 각각 몇 번 포함되는지 세어 그 합을 출력하세요.
+알파벳 대문자로 이루어진 문자열 $S$와 서로 다른 문자열 $C_0,C_1,\ldots,C_{M-1}$이 주어집니다. 각 $C_i$가 $S$에서 연속한 부분 문자열로 등장하는 횟수를 모두 더하세요. 시작 위치가 다르면 서로 겹쳐도 각각 셉니다.
 
 ## 입력
 
@@ -27,20 +25,23 @@ $\vdots$
 $C_{M-1}$
 ```
 
-- S는 대문자 알파벳만으로 이루어집니다.
-- $1 \leq \lvert S\rvert \leq 50\,000 = 5 \times 10^4$
-- 1 ≤ M ≤ 5000 = 5 × 10^3
-- Cᵢ는 대문자 알파벳만으로 이루어집니다.
-- $1 \leq \lvert C_i\rvert \leq 10$
-- Cᵢ는 서로 모두 다른 문자열입니다.
+## 제한
+
+- $S$와 각 $C_i$는 알파벳 대문자로만 이루어집니다.
+- $1 \le \lvert S\rvert \le 50\,000 = 5 \times 10^4$
+- $M$은 정수이며 $1 \le M \le 5\,000 = 5 \times 10^3$입니다.
+- $1 \le \lvert C_i\rvert \le 10$
+- $C_0,C_1,\ldots,C_{M-1}$은 모두 서로 다릅니다.
 
 ## 출력
 
-모든 부분 문자열의 개수 합을 출력하세요. 마지막에 개행을 출력하세요.
+주어진 문자열들의 등장 횟수의 합을 출력하세요. 마지막에 줄바꿈을 출력하세요.
 
-## 샘플
+## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
+
+#### 입력
 
 ```text
 ABCDABCD
@@ -50,15 +51,17 @@ DA
 ABCDABCD
 ```
 
-### 샘플 1 출력 {file="sample1.out"}
+#### 출력
 
 ```text
 4
 ```
 
-문자열 `ABCDABCD` 안에 `A`는 2개, `DA`는 1개, `ABCDABCD`는 1개 포함됩니다. 따라서 답은 2 + 1 + 1 = 4입니다.
+`ABCDABCD`에서 `A`는 두 번, `DA`와 `ABCDABCD`는 각각 한 번 등장하므로 답은 $2+1+1=4$입니다.
 
-### 샘플 2 {file="sample2.in"}
+### 예제 2 {file=""}
+
+#### 입력
 
 ```text
 YUKICODER
@@ -67,7 +70,7 @@ X
 ABCDEFGHIJ
 ```
 
-### 샘플 2 출력 {file="sample2.out"}
+#### 출력
 
 ```text
 0
@@ -75,7 +78,9 @@ ABCDEFGHIJ
 
 하나도 포함되지 않는 경우도 있습니다.
 
-### 샘플 3 {file="sample3.in"}
+### 예제 3 {file=""}
+
+#### 입력
 
 ```text
 AAAA
@@ -86,13 +91,15 @@ AAA
 AAAA
 ```
 
-### 샘플 3 출력 {file="sample3.out"}
+#### 출력
 
 ```text
 10
 ```
 
-### 샘플 4 {file="sample4.in"}
+### 예제 4 {file=""}
+
+#### 입력
 
 ```text
 ABAACABCAACBABABACBBAC
@@ -106,7 +113,7 @@ BA
 CBBAC
 ```
 
-### 샘플 4 출력 {file="sample4.out"}
+#### 출력
 
 ```text
 26
