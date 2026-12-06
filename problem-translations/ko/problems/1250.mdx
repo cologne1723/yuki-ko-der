@@ -6,13 +6,13 @@ problemId: 4921
 sourceTitle: "汝は倍数なりや?"
 sourceHtmlSha256: "18dc8eefbcaf656077f6be38d7e4f7482528fa0793b29cb172fddbbfaddd5a6f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "너는 배수인가?"
 ---
 
 ## 문제 설명
 
-$N$개 정수 $A_1,\ldots,A_N$의 곱이 $H$의 배수인지 판정하세요.
+$N$개의 정수 $A_1,\ldots,A_N$의 곱 $A_1\times\dots\times A_N$이 $H$의 배수인지 판정하세요.
 
 ## 입력
 
@@ -21,13 +21,16 @@ $N\ H$
 $A_1\ \cdots\ A_N$
 ```
 
+## 제한
+
 - $1\leq N\leq2\times10^5$
 - $1\leq H\leq10^9$
 - $\lvert A_i\rvert\leq10^9$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-곱이 $H$의 배수이면 `YES`, 아니면 `NO`를 출력하세요.
+곱 $A_1\times\dots\times A_N$이 $H$의 배수이면 `YES`, 아니면 `NO`를 출력하세요.
 
 ## 예제
 
@@ -46,6 +49,8 @@ $A_1\ \cdots\ A_N$
 YES
 ```
 
+$1\times2\times3=6$은 $3$의 배수입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -60,6 +65,8 @@ YES
 ```text
 NO
 ```
+
+$4$는 $5$의 배수가 아닙니다.
 
 ### 예제 3 {file="01_sample_03.txt"}
 

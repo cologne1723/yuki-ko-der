@@ -6,26 +6,29 @@ problemId: 4973
 sourceTitle: "小学校1年生の夢"
 sourceHtmlSha256: "1441056744e1b12b7ed1668b129c8ac5689f494d92759b8075aa225e14c62256"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "초등학교 1학년의 꿈"
 ---
 
 ## 문제 설명
 
-Yuki 초등학교 1학년 1반 담임으로서 수학 시험을 채점하고 있습니다. 시험에는 $A+B$를 계산하는 문제가 있습니다. 답안에는 이 문제의 답으로 $C$가 적혀 있습니다. 이 답이 맞는지 판정하세요.
+Yuki 초등학교 1학년 1반 담임으로서 산수 시험을 채점하고 있습니다. 시험에는 $A+B$를 계산하는 문제가 있습니다. 답안에는 이 문제의 답으로 $C$가 적혀 있습니다. 이 답이 맞는지 판정하세요.
 
 ## 입력
 
 ```text
-A B C
+$A\ B\ C$
 ```
+
+## 제한
 
 - $0\leq A,B\leq100$
 - $0\leq C\leq200$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-답안이 맞으면 `Correct`, 틀리면 `Incorrect`를 출력하세요.
+답안이 맞으면 `Correct`, 틀리면 `Incorrect`를 출력하고 마지막에 줄바꿈을 넣으세요.
 
 ## 예제
 
@@ -43,6 +46,8 @@ A B C
 Correct
 ```
 
+$3+5=8$이므로 답이 맞습니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -57,6 +62,8 @@ Correct
 Incorrect
 ```
 
+$4+1=5\neq7$이므로 답이 틀렸습니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -70,3 +77,5 @@ Incorrect
 ```text
 Correct
 ```
+
+일본의 학습지도요령에 따르면 세 자리 수끼리의 덧셈은 3학년 때 배울 텐데요…
