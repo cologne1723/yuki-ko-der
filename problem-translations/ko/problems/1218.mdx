@@ -6,7 +6,7 @@ problemId: 4732
 sourceTitle: "Something Like a Theorem"
 sourceHtmlSha256: "98af5be40a67152017ebdf83cb055657c088bfcf5f49c32bee02521fb6dc725f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Something Like a Theorem"
 ---
 
@@ -17,16 +17,19 @@ title: "Something Like a Theorem"
 ## 입력
 
 ```text
-n z
+$n\ z$
 ```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $1\leq n\leq100$
 - $1\leq z$
 - $z^n\leq10^6$
 
 ## 출력
 
-조건을 만족하는 양의 정수쌍이 존재하면 `Yes`, 존재하지 않으면 `No`를 출력하세요.
+조건을 만족하는 양의 정수쌍이 존재하면 `Yes`, 존재하지 않으면 `No`를 한 줄에 출력하세요.
 
 ## 예제
 
@@ -39,6 +42,8 @@ n z
 ```text
 Yes
 ```
+
+$(x,y)=(3,4)$는 $3^2+4^2=5^2$이므로 조건을 만족합니다. $(5,0)$은 $y=0$이 양의 정수가 아니므로 조건을 만족하지 않습니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 #### 입력

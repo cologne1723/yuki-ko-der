@@ -6,9 +6,13 @@ problemId: 4833
 sourceTitle: "I hate I hate Matrix Construction"
 sourceHtmlSha256: "c5ed60790319299194157ddf79dcc3d29ab75de9f1465474c073a773c5ecfd6f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "I hate I hate Matrix Construction"
 ---
+
+## 모티브
+
+[I hate Matrix Construction](https://atcoder.jp/contests/abc164/tasks/abc164_f)은 재미있는 문제입니다.
 
 ## 문제 설명
 
@@ -26,11 +30,14 @@ title: "I hate I hate Matrix Construction"
 ## 입력
 
 ```text
-N
-S_1 S_2 \ldots S_N
-T_1 T_2 \ldots T_N
+$N$
+$S_1\ S_2\ \cdots\ S_N$
+$T_1\ T_2\ \cdots\ T_N$
 ```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $1\leq N\leq500$
 - $0\leq S_i,T_i\leq2$
 
@@ -56,6 +63,8 @@ T_1 T_2 \ldots T_N
 2
 ```
 
+조건을 만족하는 행렬의 예로 $\left(\begin{array}{ccc} 1 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 0 & 0 \end{array}\right)$, $\left(\begin{array}{ccc} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{array}\right)$, $\left(\begin{array}{ccc} 1 & 0 & 0 \\ 1 & 0 & 1 \\ 0 & 0 & 0 \end{array}\right)$ 등이 있습니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -71,3 +80,5 @@ T_1 T_2 \ldots T_N
 ```text
 4
 ```
+
+조건을 만족하는 행렬의 예로 $\left(\begin{array}{ccc} 0 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{array}\right)$, $\left(\begin{array}{ccc} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \end{array}\right)$ 등이 있습니다.

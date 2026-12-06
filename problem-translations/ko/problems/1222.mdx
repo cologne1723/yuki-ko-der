@@ -6,30 +6,35 @@ problemId: 3252
 sourceTitle: "-101"
 sourceHtmlSha256: "f2f03c1de2ee12b04a7d69494de48626997719735c1724d15d2562e25592460f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "-101"
 ---
 
 ## 문제 설명
 
-$-1\leq A_i\leq1$인 길이 $N$의 정수 수열 중 다음 조건을 만족하는 수열의 개수를 $10^9+7$로 나눈 나머지를 구하세요.
+다음 조건을 만족하는 길이 $N$의 정수 수열 $(A_1,A_2,\ldots,A_N)$의 개수를 $10^9+7$로 나눈 나머지를 구하세요.
 
-$\displaystyle\prod_{i=L_j}^{R_j}A_i=P_j\quad(1\leq j\leq M)$
+- $-1\leq A_i\leq1$ ($1\leq i\leq N$)
+- $\displaystyle\prod_{i=L_j}^{R_j}A_i\left(=A_{L_j}\times\cdots\times A_{R_j}\right)=P_j$ ($1\leq j\leq M$)
 
 ## 입력
 
 ```text
-N M
-L_1 R_1 P_1
-\vdots
-L_M R_M P_M
+$N\ M$
+$L_1\ R_1\ P_1$
+$L_2\ R_2\ P_2$
+$\vdots$
+$L_M\ R_M\ P_M$
 ```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $1\leq N\leq2\times10^5$
 - $0\leq M\leq N$
 - $1\leq L_i\leq R_i\leq N$
 - $-1\leq P_i\leq1$
-- 서로 다른 제약은 $R_i$가 서로 다릅니다.
+- $\color{red}{i\neq j\iff R_i\neq R_j}$
 
 ## 출력
 
@@ -53,6 +58,8 @@ L_M R_M P_M
 2
 ```
 
+각 항이 $-1,0,1$ 중 하나이고 $A_1\times A_2=-1$, $A_2\times A_3=0$이어야 합니다. 이를 모두 만족하는 수열은 $(1,-1,0)$과 $(-1,1,0)$ 두 개입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -70,6 +77,8 @@ L_M R_M P_M
 0
 ```
 
+조건을 만족하는 수열이 없습니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -83,6 +92,8 @@ L_M R_M P_M
 ```text
 886041711
 ```
+
+구간 곱에 관한 조건이 없으므로 $A_1$부터 $A_{100}$까지 각 항을 $-1,0,1$ 중에서 자유롭게 고를 수 있습니다. 따라서 가능한 수열은 $3^{100}$개이며, 이를 $10^9+7$로 나눈 나머지를 출력합니다.
 
 ### 예제 4 {file="01_sample_04.txt"}
 

@@ -6,23 +6,21 @@ problemId: 5248
 sourceTitle: "ζ関数"
 sourceHtmlSha256: "342f30c3474b1ca7b4706439bf6d63910b3263859da2782eabb740c20eff8e46"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "제타 함수"
 ---
 
 ## 문제 설명
 
-$10$ 이상의 양의 정수 $N$이 주어집니다. 리만 제타 함수
-
-$\displaystyle\zeta(N)=\sum_{i=1}^{\infty}\frac1{i^N}$
-
-의 값을 출력하세요. 수렴이 보장됩니다.
+$10$ 이상의 양의 정수 $N$이 주어집니다. 리만 제타 함수 $\displaystyle\zeta(N)=\sum_{i=1}^{\infty}\frac{1}{i^N}$의 값을 출력하세요. 이 급수는 수렴한다고 보장됩니다.
 
 ## 입력
 
 ```text
-N
+$N$
 ```
+
+## 제한
 
 - $10\leq N\leq10^5$
 
@@ -32,7 +30,7 @@ $\zeta(N)$를 출력하세요. 절대 오차와 상대 오차 중 작은 쪽이 
 
 ## 예제
 
-### 예제 1 {file="01_sample_01.txt"}
+### 예제 1 {file=""}
 #### 입력
 ```text
 10
@@ -41,3 +39,5 @@ $\zeta(N)$를 출력하세요. 절대 오차와 상대 오차 중 작은 쪽이 
 ```text
 1.0009945749585496
 ```
+
+$\zeta(10)=\frac{\pi^{10}}{93\,555}$입니다.

@@ -6,15 +6,15 @@ problemId: 4734
 sourceTitle: "せしすせそ"
 sourceHtmlSha256: "1f81270d66cbe9e456f8c4873de30828ce4a105221557e002cf67a762cda2b57"
 humanReview: []
-machineReview: unreviewed
-title: "문자 치환"
+machineReview: approved
+title: "세시스세소"
 ---
 
 ## 문제 설명
 
 `abcdefghijklmnopqrstuvwxyz`에서 정확히 한 문자가 다른 문자로 치환된 문자열 $S$가 주어집니다.
 
-원래 문자열에서 $X$가 $Y$로 치환되어 $S$가 되었다면 `XtoY`를 출력하세요. 자세한 내용은 예제를 참고하세요.
+원래 문자열에서 `X`가 `Y`로 치환되어 $S$가 되었다면 `XtoY`를 출력하세요. 자세한 내용은 예제를 참고하세요.
 
 ## 입력
 
@@ -22,9 +22,11 @@ title: "문자 치환"
 $S$
 ```
 
+## 제한
+
 - $\lvert S\rvert=26$
 - $S$는 영문 소문자로만 이루어집니다.
-- $S$와 `abcdefghijklmnopqrstuvwxyz`의 편집 거리는 1입니다.
+- $S$와 `abcdefghijklmnopqrstuvwxyz`의 [편집 거리(레벤슈타인 거리)](https://ja.wikipedia.org/wiki/%E3%83%AC%E3%83%BC%E3%83%99%E3%83%B3%E3%82%B7%E3%83%A5%E3%82%BF%E3%82%A4%E3%83%B3%E8%B7%9D%E9%9B%A2)는 $1$입니다. 즉, 두 문자열은 정확히 한 위치에서만 다릅니다.
 
 ## 출력
 
@@ -54,6 +56,8 @@ abcdefghujklmnopqrstuvwxyz
 itou
 ```
 
+`i`가 `u`로 치환되었습니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 #### 입력
 ```text
@@ -63,3 +67,5 @@ abcdefghijklmnnpqrstuvwxyz
 ```text
 oton
 ```
+
+`o`가 `n`으로 치환되었습니다.
