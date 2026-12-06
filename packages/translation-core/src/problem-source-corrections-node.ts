@@ -65,6 +65,16 @@ const imageMimeCorrections: readonly {
   formatLabel: string;
 }[] = [
   {
+    // No.583 uses "png" as the entire MIME type for its embedded PNG.
+    problemNo: 583,
+    sourceHtmlSha256:
+      "30923e46199fa14b33a98e2c3f6150f5a6639a7be45082c2e48ceff57a3d43b8",
+    fromPrefix: "data:png;base64,",
+    toPrefix: "data:image/png;base64,",
+    magicHex: "89504e470d0a1a0a",
+    formatLabel: "PNG",
+  },
+  {
     // No.2238 embeds a JFIF JPEG with MIME "application/octet-stream".
     problemNo: 2238,
     sourceHtmlSha256:
