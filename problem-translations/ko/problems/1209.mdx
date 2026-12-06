@@ -6,32 +6,35 @@ problemId: 4462
 sourceTitle: "XOR Into You"
 sourceHtmlSha256: "693080a63cbdbf0a3ef2f25138e7556028ed53eb3fe15a221677ebb6d6b99469"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "XOR Into You"
 ---
 
 ## 문제 설명
 
-길이 $N$인 수열 $A$가 있습니다. 다음 작업을 원하는 만큼 수행할 수 있습니다.
+길이 $N$인 수열 $A=\{A_1, A_2, ... A_N\}$가 있습니다. ユウ는 다음 작업을 원하는 만큼 수행할 수 있습니다.
 
 정수 $i$ ($1\leq i\leq N-2$)를 골라 $A_{i+1}$을 $A_i\mathbin{\oplus}A_{i+1}\mathbin{\oplus}A_{i+2}$로 바꿉니다. 여기서 $\oplus$는 비트별 배타적 논리합입니다.
 
-수열을 $B$와 같게 만들 수 있는지 판정하고, 가능하다면 필요한 최소 작업 횟수를 구하세요.
+ユウ의 목표는 수열 $A$를 수열 $B=\{B_1, B_2, ... B_N\}$와 같게 만드는 것입니다. 이 목표를 달성할 수 있는지 판정하고, 가능하다면 필요한 최소 작업 횟수를 구하세요.
 
 ## 입력
 
 ```text
-N
-A_1 A_2 \ldots A_N
-B_1 B_2 \ldots B_N
+$N$
+$A_1\ A_2\ \cdots\ A_N$
+$B_1\ B_2\ \cdots\ B_N$
 ```
 
+## 제한
+
+- 입력은 모두 정수입니다.
 - $3\leq N\leq 10^5$
-- $0\leq A_i,B_i<2^{30}$
+- $0\leq A_i,B_i<2^{30}$ ($1\leq i\leq N$)
 
 ## 출력
 
-만들 수 없으면 $-1$, 만들 수 있으면 최소 작업 횟수를 출력하세요.
+만들 수 없으면 $-1$, 만들 수 있으면 최소 작업 횟수를 한 줄에 출력하세요. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -51,6 +54,8 @@ B_1 B_2 \ldots B_N
 1
 ```
 
+작업을 한 번 수행하면 수열 $A$를 $B$와 같게 만들 수 있습니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -67,6 +72,8 @@ B_1 B_2 \ldots B_N
 -1
 ```
 
+어떻게 작업해도 수열 $A$를 $B$와 같게 만들 수 없습니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -82,6 +89,8 @@ B_1 B_2 \ldots B_N
 ```text
 0
 ```
+
+처음부터 수열 $A$와 $B$가 같은 경우도 있습니다.
 
 ### 예제 4 {file="01_sample_04.txt"}
 
