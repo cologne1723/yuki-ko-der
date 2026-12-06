@@ -6,54 +6,57 @@ problemId: 2855
 sourceTitle: "Triple Primes"
 sourceHtmlSha256: "23f5d058be47651ef9dec139c4ee5c259df40826f1c52cf78e6ea2c2e158f979"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Triple Primes"
 ---
 
-## 문제
+## 문제 설명
 
-$p+q=r^2$를 만족하는 $N$ 이하의 소수 순서쌍 $(p,q,r)$의 개수를 구하세요.
+세 수 $p,q,r$가 모두 $N$ 이하의 소수이고 $p+q=r^2$를 만족하는 순서 있는 세쌍 $(p,q,r)$의 개수를 구하세요.
 
 ## 입력
 
-~~~text
+```text
 $N$
-~~~
+```
 
-$1\leq N\leq5\times10^5$이며 입력은 정수입니다.
+## 제한
+
+- $1\leq N\leq5\times10^5$
+- $N$은 정수입니다.
 
 ## 출력
 
 답을 한 줄에 출력하세요.
 
-## 샘플
+## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
 #### 입력
 
-~~~text
+```text
 10
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 3
-~~~
+```
 
-조건을 만족하는 것은 $(2,2,2),(7,2,3),(2,7,3)$입니다.
+조건을 만족하는 세쌍 $(p,q,r)$는 $(2,2,2)$, $(7,2,3)$, $(2,7,3)$입니다.
 
-### 샘플 2 {file="sample2.in"}
+### 예제 2 {file=""}
 
 #### 입력
 
-~~~text
+```text
 500000
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 81
-~~~
+```
