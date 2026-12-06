@@ -6,9 +6,13 @@ problemId: 4843
 sourceTitle: "無限和"
 sourceHtmlSha256: "5aced551236187eb3c66b5e0277d0f4067a5ea7b14f7fceed2dd47b439037f9d"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "무한합"
 ---
+
+## 공지
+
+23:07에 입력 제한을 벗어난 테스트 케이스가 포함된 것을 확인해 재채점했습니다.
 
 ## 문제 설명
 
@@ -16,7 +20,7 @@ title: "무한합"
 
 $\displaystyle \sum_{a_1=1}^{\infty}\sum_{a_2=1}^{\infty}\cdots\sum_{a_n=1}^{\infty}\frac{1}{{a_1}^2B}$
 
-단,
+여기서 $A$와 $B$는 다음과 같습니다.
 
 $A=\displaystyle\prod_{k=1}^{n}{a_k}^2$
 
@@ -27,10 +31,12 @@ $B=\displaystyle\sum_{k=1}^{n}\frac{A}{{a_k}^2}$
 ## 입력
 
 ```text
-n
+$n$
 ```
 
-- $1 \leq n \leq 50$
+## 제한
+
+- $n$은 정수이며 $1 \leq n \leq 50$입니다.
 
 ## 출력
 

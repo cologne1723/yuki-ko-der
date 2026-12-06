@@ -6,13 +6,19 @@ problemId: 4813
 sourceTitle: "Can you draw a Circle?"
 sourceHtmlSha256: "ae2246bd41dedfddd76ddfca46e77fa6f6beda22614f15f3a116adf957fd8b63"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Can you draw a Circle?"
 ---
 
+## 공지
+
+**사과와 정정**
+
+출제자가 의도한 풀이와 테스트 케이스에 오류가 있었습니다. 죄송합니다. 현재는 수정되었습니다.
+
 ## 문제 설명
 
-xy평면 위의 원이 다음 방정식으로 주어집니다.
+$xy$평면 위의 원이 다음 방정식으로 주어집니다.
 
 $a x^2 + b y^2 + c x + d y + e = f$
 
@@ -21,13 +27,19 @@ $a x^2 + b y^2 + c x + d y + e = f$
 ## 입력
 
 ```text
-a b c d e f
+$a\ b\ c\ d\ e\ f$
 ```
+
+## 제한
 
 - 모든 입력은 정수입니다.
 - $-100 \leq a,b,c,d,e,f \leq 100$
 - $a \neq 0$, $b \neq 0$, $a=b$입니다.
-- 주어지는 방정식은 양의 반지름을 갖는 원을 나타냅니다.
+- 주어지는 방정식은 반드시 원을 나타내며, **반지름은 양수**입니다. (8월 21일 22:31 추가)
+
+---
+
+8월 26일 20:26에 테스트 케이스를 추가했습니다.
 
 ## 출력
 

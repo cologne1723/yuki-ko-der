@@ -6,15 +6,15 @@ problemId: 4961
 sourceTitle: "I want to be a high achiever"
 sourceHtmlSha256: "00344132e1733a9cd8ee036ed0c467d651539c2b8a312221650455c12a3ef301"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "I want to be a high achiever"
 ---
 
 ## 문제 설명
 
-Mitsubachi 군은 중학교를 졸업하면서 생활기록부를 받았습니다. 생활기록부에는 $N$개 과목의 평가와 평균 평가가 적혀 있습니다.
+Mitsubachi 군은 중학교를 졸업하면서 성적표를 받았습니다. 성적표에는 $N$개 과목의 평가와 평균 평가가 적혀 있습니다.
 
-Mitsubachi 군은 중학생으로서 마지막으로 받는 생활기록부이므로 평균 평가를 $X$ 이상으로 만들려고 합니다.
+중학생으로서 받는 마지막 성적표라서, Mitsubachi 군은 평균 평가를 $X$ 이상으로 만들려고 합니다.
 
 Mitsubachi 군은 최대 $N-1$개 과목까지, 과목마다 정해진 비용을 지불하고 해당 과목의 평가를 평균 평가 계산에서 제외할 수 있습니다. 평균 평가를 $X$ 이상으로 만들기 위해 필요한 최소 비용을 구하세요.
 
@@ -26,11 +26,13 @@ $A_1\ A_2\ \cdots\ A_N$
 $B_1\ B_2\ \cdots\ B_N$
 ```
 
-$A_i$($1 \leq i \leq N$)는 $i$번째 과목의 평가를, $B_i$($1 \leq i \leq N$)는 $i$번째 과목을 평균 평가 계산에서 제외하는 데 필요한 비용을 나타냅니다.
+각 $i$ ($1 \leq i \leq N$)에 대해 $A_i$는 $i$번째 과목의 평가이고, $B_i$는 이 과목을 평균 평가 계산에서 제외하는 데 필요한 비용입니다.
+
+## 제한
 
 - $1 \leq N \leq 500$
-- $1 \leq X,A_i \leq 100$
-- $1 \leq B_i \leq 100\,000$
+- $1 \leq X,A_i \leq 100$ ($1 \leq i \leq N$)
+- $1 \leq B_i \leq 10^5$ ($1 \leq i \leq N$)
 - 입력은 모두 정수입니다.
 
 ## 출력
@@ -53,7 +55,7 @@ $A_i$($1 \leq i \leq N$)는 $i$번째 과목의 평가를, $B_i$($1 \leq i \leq 
 1
 ```
 
-세 번째 과목을 비용 $1$로 제외하면 평균 평가는 $5.5$가 되어 조건을 만족합니다. 아무 과목도 제외하지 않으면 평균 평가는 $4.66\ldots$이므로 조건을 만족하지 않습니다.
+세 번째 과목을 비용 $1$로 제외하면 평균 평가는 $5.5$가 되어 조건을 만족합니다. 비용이 $0$이면 모든 과목이 계산에 포함되어 평균 평가가 $4.66\ldots$이므로 조건을 만족하지 않습니다. 따라서 최소 비용은 $1$입니다.
 
 ### 예제 2 {file=""}
 #### 입력
@@ -85,10 +87,12 @@ $A_i$($1 \leq i \leq N$)는 $i$번째 과목의 평가를, $B_i$($1 \leq i \leq 
 
 ## 출처
 
-[I want to be a high achiever](https://www.hackerrank.com/contests/75th/challenges/i-want-to-be-a-high-achiever)
+[나다 학교 75회생 중학교 졸업 기념 대회 — I want to be a high achiever](https://www.hackerrank.com/contests/75th/challenges/i-want-to-be-a-high-achiever)
 
 inventor: Mitsubachi
 
 writer: Mitarushi
 
 tester: Sashiming
+
+HackerRank 이용 약관에 따라 이 문제를 옮겼으며, 일부 내용을 수정했습니다.

@@ -6,27 +6,45 @@ problemId: 4965
 sourceTitle: "Graduation Trip"
 sourceHtmlSha256: "d89fc6ac8ce9566dc6de425f366d671d12da6148b4675f4cedd5658f99c36572"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Graduation Trip"
 ---
-## 문제
 
-$N$일 동안 여행합니다. 매일 정수 $A_i$를 사용할지 결정하고, 사용하면 현재 위치 $j$를 $j\mathbin{\mathrm{XOR}}A_i$로 옮기며 사용하지 않으면 그대로 있습니다.
+## 문제 설명
 
-$Q$개의 질의가 주어집니다. 각 질의의 오름차순 날짜 $B_{i1},\ldots,B_{iM_i}$와 여행 마지막 날이 끝났을 때 모두 위치 $0$에 있도록 하는 행동 방법의 수를 $10^9+7$로 나눈 나머지를 구하세요.
+Mitsubachi 군은 $N$일 동안 졸업여행을 하려고 합니다. 첫날이 시작되기 전에는 지점 $0$에 있습니다. 여행 중에는 길이가 $N$인 정수열 $A_1,A_2,\ldots,A_N$에 따라 이동합니다.
+
+$i$일째에는 $A_i$를 사용할지 결정합니다. 현재 지점이 $j$일 때, 사용하면 $j\mathbin{\mathrm{XOR}}A_i$로 이동하고 사용하지 않으면 그 자리에 머뭅니다. 이동한 결과 지점이 바뀌지 않아도 이동한 것으로 셉니다. 여기서 $\mathrm{XOR}$는 비트별 배타적 논리합입니다.
+
+$Q$개의 질의에 답하세요. $i$번째 질의에는 길이가 $M_i$인 정수열 $B_{i1},B_{i2},\ldots,B_{iM_i}$가 주어집니다. 이 날짜들과 마지막 날인 $N$일째에 **각각 하루를 마쳤을 때** 모두 지점 $0$에 있도록 행동하는 방법은 몇 가지인가요? 각 질의에 대해 $N$일 동안의 행동 방법의 수를 $10^9+7$로 나눈 나머지를 구하세요.
 
 ## 입력
 
-$N,Q,A_1,\ldots,A_N$과 각 질의의 $M_i,B_{i1},\ldots,B_{iM_i}$가 주어집니다.
+```text
+$N\ Q$
+$A_1\ A_2\ \cdots\ A_N$
+$M_1$
+$B_{11}\ B_{12}\ \cdots\ B_{1M_1}$
+$M_2$
+$B_{21}\ B_{22}\ \cdots\ B_{2M_2}$
+$\vdots$
+$M_Q$
+$B_{Q1}\ B_{Q2}\ \cdots\ B_{QM_Q}$
+```
 
-- $2\leq N,Q\leq10^4$
-- $0\leq A_i<2^{32}$
-- $1\leq M_i\leq\min(N-1,10)$
-- $1\leq B_{ij}<B_{i,j+1}\leq N-1$
+## 제한
+
+- 입력은 모두 정수입니다.
+- $2 \leq N \leq 10^4$
+- $1 \leq Q \leq 10^4$
+- $0 \leq A_i < 2^{32}$ ($1 \leq i \leq N$)
+- $1 \leq M_i \leq \min(N-1,10)$ ($1 \leq i \leq Q$)
+- $1 \leq B_{ij} \leq N-1$ ($1 \leq i \leq Q$, $1 \leq j \leq M_i$)
+- $B_{ij} < B_{i,j+1}$ ($1 \leq i \leq Q$, $1 \leq j < M_i$)
 
 ## 출력
 
-각 질의의 답을 한 줄에 출력하세요.
+각 질의의 답을 한 줄에 하나씩 총 $Q$줄에 출력하고, 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -46,6 +64,8 @@ $N,Q,A_1,\ldots,A_N$과 각 질의의 $M_i,B_{i1},\ldots,B_{iM_i}$가 주어집�
 ```text
 2
 ```
+
+첫날과 둘째 날에 이동하고 셋째 날에 머무르면 $0\mathbin{\mathrm{XOR}}1=1$, $1\mathbin{\mathrm{XOR}}1=0$이므로 둘째 날과 마지막 날을 모두 지점 $0$에서 마칩니다. 사흘 내내 머무르는 경우도 조건을 만족하므로 답은 $2$입니다.
 
 ### 예제 2 {file=""}
 
@@ -70,6 +90,8 @@ $N,Q,A_1,\ldots,A_N$과 각 질의의 $M_i,B_{i1},\ldots,B_{iM_i}$가 주어집�
 64
 ```
 
+어떤 행동을 골라도 계속 지점 $0$에 있습니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -92,3 +114,15 @@ $N,Q,A_1,\ldots,A_N$과 각 질의의 $M_i,B_{i1},\ldots,B_{iM_i}$가 주어집�
 134217728
 294967268
 ```
+
+각 답을 $10^9+7$로 나눈 나머지를 출력하세요.
+
+## 출처
+
+[나다 학교 75회생 중학교 졸업 기념 대회 — Graduation Trip](https://www.hackerrank.com/contests/75th/challenges/graduation-trip)
+
+writer: Mitarushi
+
+tester: Sashiming, karudano
+
+HackerRank 이용 약관에 따라 이 문제를 옮겼으며, 일부 내용을 수정했습니다.

@@ -6,7 +6,7 @@ problemId: 4811
 sourceTitle: "Quadratic Equation"
 sourceHtmlSha256: "b9d9bab93db7f4623b7db3fd7dba3c850f72b383dc5b3b40f5d2c2a7f6fc74b0"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Quadratic Equation"
 ---
 
@@ -17,8 +17,10 @@ title: "Quadratic Equation"
 ## 입력
 
 ```text
-a b c
+$a\ b\ c$
 ```
+
+## 제한
 
 - 입력은 모두 정수입니다.
 - $-100 \leq a,b,c \leq 100$
@@ -26,7 +28,9 @@ a b c
 
 ## 출력
 
-이차방정식의 모든 해를 한 줄에 출력하세요. 실수해가 존재하지 않아 허근이 생기는 경우 `imaginary`를 출력하세요. 예상 답과의 절대 오차 또는 상대 오차가 $10^{-4}$ 이하이면 정답으로 인정합니다. 해가 여러 개라면 작은 순서대로 공백으로 구분해 출력하세요. 마지막에 줄바꿈을 넣으세요.
+이차방정식의 모든 실수해를 한 줄에 출력하세요. 실수해가 없으면 `imaginary`를 출력하세요. 서로 다른 실수해가 두 개이면 **작은 값부터** 반각 공백으로 구분해 출력하세요.
+
+정답과의 절대 오차 또는 상대 오차가 $10^{-4}$ 이하이면 정답으로 인정합니다. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
