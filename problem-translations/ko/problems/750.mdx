@@ -6,34 +6,35 @@ problemId: 2455
 sourceTitle: "Frac #1"
 sourceHtmlSha256: "325fea84bf276bd6850b352417485b6e4e8a1175b4a089cdcb224cb669ad63b5"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Frac #1"
 ---
 
-## 문제
+## 문제 설명
 
-서로 다른 기약분수, 분자가 0인 분수 또는 분모가 1인 분수 $n$개가 주어집니다.
+분자와 분모의 쌍이 서로 다른 분수 $n$개가 주어집니다. 각 분수는 기약분수이거나, 분자가 $0$이거나, 분모가 $1$입니다.
 
-$\frac{A_1}{B_1},\frac{A_2}{B_2},\cdots,\frac{A_n}{B_n}$
+$\Large{ \cfrac{ A_1 }{ B_1 } , \ \cfrac{ A_2 }{ B_2 } , \ \cdots \cfrac{ A_n }{ B_n } }$
 
 주어진 분수를 내림차순으로 정렬하세요.
 
 ## 입력
 
-~~~text
-n
-A_1 B_1
-A_2 B_2
-\vdots
-A_n B_n
-~~~
+```text
+$n$
+$A_1\ B_1$
+$A_2\ B_2$
+$\vdots$
+$A_n\ B_n$
+```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $1\leq n\leq10$
 - $-9\leq A_i\leq9$
 - $1\leq B_i\leq9$
-- $i\neq j$이면 $(A_i,B_i)\neq(A_j,B_j)$
-
-입력은 모두 정수이며, 인덱스는 $1\le i,j\le n$을 만족합니다.
+- $1\le i,j\le n$이고 $i\neq j$이면 $(A_i,B_i)\neq(A_j,B_j)$
 
 ## 출력
 
@@ -41,11 +42,11 @@ A_n B_n
 
 ## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
 #### 입력
 
-~~~text
+```text
 6
 4 5
 3 7
@@ -53,47 +54,47 @@ A_n B_n
 -2 3
 9 1
 3 8
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 9 1
 4 5
 3 4
 3 7
 3 8
 -2 3
-~~~
+```
 
-$\frac91\gt\frac45\gt\frac34\gt\frac37\gt\frac38\gt\frac{-2}3$입니다.
+$\Large{ \cfrac{ 9 }{ 1 } \gt \cfrac{ 4 }{ 5 } \gt \cfrac{ 3 }{ 4 } \gt \cfrac{ 3 }{ 7 } \gt \cfrac{ 3 }{ 8 } \gt \cfrac{ -2 }{ 3 } }$입니다.
 
-### 샘플 2 {file="sample2.in"}
+### 예제 2 {file=""}
 
 #### 입력
 
-~~~text
+```text
 3
 3 7
 1 1
 5 3
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 5 3
 1 1
 3 7
-~~~
+```
 
-$\frac{5}{3}>\frac{1}{1}>\frac{3}{7}$입니다.
+$\Large{ \cfrac{ 5 }{ 3 } \gt \cfrac{ 1 }{ 1 } \gt \cfrac{ 3 }{ 7 } }$입니다.
 
-### 샘플 3 {file="sample3.in"}
+### 예제 3 {file=""}
 
 #### 입력
 
-~~~text
+```text
 6
 1 1
 7 4
@@ -101,18 +102,18 @@ $\frac{5}{3}>\frac{1}{1}>\frac{3}{7}$입니다.
 1 3
 -8 9
 5 1
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 5 1
 7 4
 1 1
 1 3
 0 5
 -8 9
-~~~
+```
 
-$\frac{5}{1}>\frac{7}{4}>\frac{1}{1}>\frac{1}{3}>\frac{0}{5}>\frac{-8}{9}$입니다.
+$\Large{ \cfrac{ 5 }{ 1 } \gt \cfrac{ 7 }{ 4 } \gt \cfrac{ 1 }{ 1 } \gt \cfrac{ 1 }{ 3 } \gt \cfrac{ 0 }{ 5 } \gt \cfrac{ -8 }{ 9 } }$입니다.
 

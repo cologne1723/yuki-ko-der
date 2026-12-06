@@ -6,60 +6,63 @@ problemId: 2175
 sourceTitle: "畳み込みの和"
 sourceHtmlSha256: "b08d45764e626cccdce583b6c83097ac09f126b67b520fe9d4350cbed9433f9b"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "컨볼루션의 합"
 ---
 
-## 문제
+## 문제 설명
 
-함수 $f(x)=\sum_{i=0}^{\infty}a_ix^i$, $g(x)=\sum_{i=0}^{\infty}b_ix^i$가 있습니다. 계수 $a_0,a_1,\ldots,a_n$과 $b_0,b_1,\ldots,b_n$이 주어집니다. $f(x)g(x)=\sum_{i=0}^{\infty}c_ix^i$라 할 때 $\sum_{i=0}^{n}c_i$를 $10^9+7$로 나눈 나머지를 구하세요.
+함수 $f(x)=\sum_{i=0}^{\infty}a_ix^i$, $g(x)=\sum_{i=0}^{\infty}b_ix^i$가 있습니다. 계수 $a_0,a_1,\ldots,a_{n-1},a_n$과 $b_0,b_1,\ldots,b_{n-1},b_n$이 주어집니다. $f(x)g(x)=\sum_{i=0}^{\infty}c_ix^i$라 할 때 $\sum_{i=0}^{n}c_i$를 $10^9+7$로 나눈 나머지를 구하세요.
 
 ## 입력
 
-~~~text
-n
-a_0
-a_1
-\vdots
-a_n
-b_0
-b_1
-\vdots
-b_n
-~~~
+```text
+$n$
+$a_0$
+$a_1$
+$\vdots$
+$a_{n-1}$
+$a_n$
+$b_0$
+$b_1$
+$\vdots$
+$b_{n-1}$
+$b_n$
+```
 
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
 - $0\leq n\leq10^5$
-- $0\leq a_i,b_i<10^9+7$
-
-$n,a_i,b_i$는 모두 정수이며 계수의 인덱스는 $0\le i\le n$입니다.
+- $0\leq a_i,b_i<10^9+7$ $(0\le i\le n)$
 
 ## 출력
 
-$\sum_{i=0}^{n}c_i\bmod 10^9+7$를 출력하세요. 마지막에는 줄바꿈을 추가하세요.
+$\sum_{i=0}^{n}c_i$를 $10^9+7$로 나눈 나머지를 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
 #### 입력
 
-~~~text
+```text
 0
 2
 4
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 8
-~~~
+```
 
-### 샘플 2 {file="sample2.in"}
+### 예제 2 {file=""}
 
 #### 입력
 
-~~~text
+```text
 2
 3
 2
@@ -67,14 +70,13 @@ $\sum_{i=0}^{n}c_i\bmod 10^9+7$를 출력하세요. 마지막에는 줄바꿈을
 7
 0
 4
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 61
-~~~
-
+```
 
 ### 예제 3 {file=""}
 
