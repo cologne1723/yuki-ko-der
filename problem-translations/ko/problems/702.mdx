@@ -6,41 +6,37 @@ problemId: 1934
 sourceTitle: "中央値を求めよ LIMITED"
 sourceHtmlSha256: "b3ba287bac08bad39a9214a556c9840aac706f919342690a7f10cad0c025a77f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "중앙값을 구하라 LIMITED"
 ---
 
-## 문제
+## 문제 설명
 
-수열 $a$의 중앙값을 구하세요.
+수열 $a$의 [중앙값을 구하세요.](https://yukicoder.me/problems/746)
 
-프로 여러분에게는 너무 쉬울 것 같으므로 메모리 제한을 32MB로 설정했습니다.
+프로 여러분에게는 너무 쉬울 것 같아 **메모리 제한을 $32$ MB**로 설정했습니다.
 
 ## 입력
 
-~~~text
+```text
 $seed$
-~~~
+```
 
-- $\lvert a\rvert=10000001$ (1000만 1개)
-- $1\leq seed\leq100000$
+수열 $a$는 다음 C++ 코드에 구현된 의사 난수 생성 알고리즘 XOR Shift로 생성합니다. `uint32_t`는 $32$비트 부호 없는 정수형입니다.
 
-수열 $a$는 다음 C++ 코드로 구현된 XOR Shift라는 의사 난수 생성 알고리즘으로 생성됩니다.
-
-uint32_t는 32비트 부호 없는 정수형입니다.
-
-~~~cpp html="code"
+```cpp html="code"
 uint32_t x = 0, y = 1, z = 2, w = 3;
-uint32_t generate() { 
+uint32_t generate() {
     uint32_t t = (x^(x<<11));
     x = y;
     y = z;
     z = w;
-    w = (w ^ (w >> 19)) ^ (t ^ (t >> 8)); 
+    w = (w ^ (w >> 19)) ^ (t ^ (t >> 8));
     return w;
 }
+
 int main(void) {
-    int64_t seed; cin >> seed; 
+    int64_t seed; cin >> seed;
     x = seed;
     uint32_t a[10000001];
     for (int i = 0; i < 10000001; i++) {
@@ -51,27 +47,32 @@ int main(void) {
     }
     return 0;
 }
-~~~
+```
+
+## 제한
+
+- $\lvert a\rvert=10\,000\,001$ (천만 한 개)
+- $1\le seed\le100\,000$
 
 ## 출력
 
-중앙값을 1줄에 출력하세요. 출력 마지막에는 줄바꿈을 추가하세요.
+중앙값을 한 줄에 출력하고 마지막에 줄을 바꾸세요.
 
-## 샘플
+## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
 #### 입력
 
-~~~text
+```text
 1
-~~~
+```
 
 #### 출력
 
-~~~text
+```text
 2147058707
-~~~
+```
 
-생성되는 수열은 $2058,3,4113,2058,4198488,4196427,12587210,8390784,4332056,4212747,413321,\dots$입니다.
+생성되는 수열은 $2\,058,3,4\,113,2\,058,4\,198\,488,4\,196\,427,12\,587\,210,8\,390\,784,4\,332\,056,4\,212\,747,413\,321,\dots$입니다.
 
