@@ -6,7 +6,7 @@ problemId: 4046
 sourceTitle: "OGAWA's New Keyboard"
 sourceHtmlSha256: "d065ae519117f1bc32323de792ea437b358dd53aa33187788932ea18535b8221"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "OGAWA's New Keyboard"
 ---
 
@@ -27,15 +27,15 @@ $i$번째($1 \leq i \leq N$) 타이핑에서는 문자 $S_i$를 입력합니다.
 $N$
 $T_1\ S_1$
 $T_2\ S_2$
-\vdots
+$\vdots$
 $T_N\ S_N$
 ```
 
 ## 제한
 
 - $1 \leq N \leq 2 \times 10^5$
-- $T_i = 0$ 또는 $1$
-- $S_i$는 반각 영문 알파벳 소문자 $26$종류 중 하나입니다.
+- $T_i$는 $0$ 또는 $1$입니다.
+- $S_i$는 반각 영문 소문자 `a`부터 `z`까지 중 한 글자입니다.
 
 ## 출력
 
@@ -63,14 +63,7 @@ $T_N\ S_N$
 shelfy
 ```
 
-다음과 같이 문자열이 입력됩니다.
-
-type1 : e  
-type2 : el  
-type3 : elf  
-type4 : helf  
-type5 : shelf  
-type6 : shelfy
+문자를 하나씩 입력할 때마다 문자열은 `e`, `el`, `elf`, `helf`, `shelf`, `shelfy` 순으로 바뀝니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

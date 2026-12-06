@@ -6,11 +6,11 @@ problemId: 3339
 sourceTitle: "ぬりえ"
 sourceHtmlSha256: "549c3d2afc1756c260f279e5757deb0a566ac72b2a09c197ae552e321986b332"
 humanReview: []
-machineReview: unreviewed
-title: "검은 칸을 배치하는 정사각형 격자"
+machineReview: approved
+title: "색칠하기"
 ---
 
-## 문제
+## 문제 설명
 
 행의 수와 열의 수가 같은 격자 하나를 만들어 정확히 $N$개의 칸을 검게 칠하려고 합니다. 각 행과 각 열에 있는 검은 칸의 수는 최대 $K$개여야 합니다.
 
@@ -18,23 +18,27 @@ title: "검은 칸을 배치하는 정사각형 격자"
 
 ## 입력
 
-~~~text
-N K
-~~~
+```text
+$N\ K$
+```
 
-정수 $N,K$가 주어집니다. $(1\le K\le N\le1\,000)$
+## 제한
+
+- $N,K$는 정수입니다.
+- $1\le K\le N\le 1\,000$
 
 ## 출력
 
 다음 형식으로 출력하세요.
 
-~~~text
-M
-A_{1,1}A_{1,2}...A_{1,M}
-A_{2,1}A_{2,2}...A_{2,M}
-...
-A_{M,1}A_{M,2}...A_{M,M}
-~~~
+```text
+$M$
+$A_{1,1}A_{1,2}A_{1,3}\dots A_{1,M}$
+$A_{2,1}A_{2,2}A_{2,3}\dots A_{2,M}$
+$A_{3,1}A_{3,2}A_{3,3}\dots A_{3,M}$
+$\hspace{7pt} \vdots \hspace{17pt} \vdots \hspace{16pt} \vdots \hspace{9pt} \ddots \hspace{8pt} \vdots$
+$A_{M,1}A_{M,2}A_{M,3}\dots A_{M,M}$
+```
 
 $M$은 행의 수이자 열의 수이며, 조건을 만족하는 격자의 행의 수 중 최솟값이어야 합니다.
 
@@ -44,37 +48,41 @@ $A_{i,j}$는 `#` 또는 `.`입니다. `#`는 $i$행 $j$열의 칸이 검다는 �
 
 ## 예제
 
-### 입력 1 {file="stdin"}
+### 예제 1 {file=""}
 
-~~~text
+#### 입력
+
+```text
 8 2
-~~~
+```
 
-### 출력 1 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 4
 ##..
 ##..
 ..##
 ..##
-~~~
+```
 
 이 밖에도 정답이 있습니다.
 
-### 입력 2 {file="stdin"}
+### 예제 2 {file=""}
 
-~~~text
+#### 입력
+
+```text
 5 1
-~~~
+```
 
-### 출력 2 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 5
 #....
 ....#
 ...#.
 .#...
 ..#..
-~~~
+```

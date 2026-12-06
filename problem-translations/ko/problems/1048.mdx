@@ -6,7 +6,7 @@ problemId: 4117
 sourceTitle: "Zero (Advanced)"
 sourceHtmlSha256: 80467a73d3d84f915d1cdad58d37545e9695b35b39fe13549594e13522df307a
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Zero (Advanced)"
 ---
 
@@ -16,31 +16,26 @@ T군은 정수 $N$을 가지고 있습니다. 처음에 $N=0$입니다.
 
 T군은 다음 연산을 $K$번 수행합니다.
 
-정수 $i$($L \leq i \leq R$)를 하나 고릅니다. 그 후 $N$을 $N+i$를 $M$으로 나눈 나머지로 바꿉니다.
+$L \leq i \leq R$인 정수 $i$를 하나 고릅니다. 그런 다음 $N+i$를 $M$으로 나눈 나머지를 $N$의 새 값으로 정합니다.
 
-$K$번의 연산을 수행한 후 다시 $N=0$이 되도록 하는 연산 순서가 존재할까요? 존재한다면 `Yes`를, 존재하지 않는다면 `No`를 출력하세요.
+매번 $i$를 적절히 골라 정확히 $K$번의 연산 후 다시 $N=0$이 되게 할 수 있는지 판정하세요.
 
 ## 입력
 
 ```text
-L R M K
+$L\ R\ M\ K$
 ```
-
-첫째 줄에 정수 $L$, $R$, $M$, $K$가 주어집니다.
 
 ## 제한
 
-$L$, $R$, $M$, $K$는 정수입니다.
-
-$0 \leq L \leq R \leq 10^9$
-
-$1 \leq M \leq 10^9$
-
-$0 \leq K \leq 10^9$
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $0 \leq L \leq R \leq 10^9$
+- $1 \leq M \leq 10^9$
+- $0 \leq K \leq 10^9$
 
 ## 출력
 
-조건을 만족하는 연산 순서가 존재한다면 `Yes`를, 존재하지 않는다면 `No`를 출력하세요.
+$K$번의 연산 후 $N=0$이 되게 할 수 있으면 `Yes`를, 없으면 `No`를 출력하세요.
 
 마지막에 개행을 출력하세요.
 

@@ -6,7 +6,7 @@ problemId: 3417
 sourceTitle: "牛歩"
 sourceHtmlSha256: "fdf664b56ce65bfcf7f0d955a12f4768bc039dedeff1cdaf14d3a93203ed9304"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "느린 걸음"
 ---
 
@@ -29,25 +29,20 @@ $i$번째 명령($1 \le i \le Q$)은 “$B_i$번째 말을 왼쪽 또는 오른�
 ## 입력
 
 ```text
-N M
-A_1 A_2 A_3 \dots A_M
-Q
-B_1 B_2 B_3 \dots B_Q
+$N\ M$
+$A_1\ A_2\ A_3\ \dots\ A_M$
+$Q$
+$B_1\ B_2\ B_3\ \dots\ B_Q$
 ```
 
 ## 제한
 
-$1 \le N \le 1\,000\,000$
-
-$1 \le M \le \min(N, 200\,000)$
-
-$1 \le Q \le 200\,000$
-
-$1 \le A_1 < A_2 < A_3 < \dots < A_M \le N$
-
-$1 \le B_i \le M$($1 \le i \le Q$)
-
-입력은 모두 정수입니다.
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le N \le 10^6$
+- $1 \le M \le \min(N, 2 \times 10^5)$
+- $1 \le Q \le 2 \times 10^5$
+- $1 \le A_1 < A_2 < A_3 < \dots < A_M \le N$
+- $1 \le B_i \le M$ ($1 \le i \le Q$)
 
 ## 출력
 
@@ -74,7 +69,7 @@ $1 \le B_i \le M$($1 \le i \le Q$)
 YES
 ```
 
-예를 들어 $3$번의 쿼리에서 순서대로 오른쪽, 오른쪽, 왼쪽으로 옮기면 가능합니다.
+예를 들어 세 명령에서 지정된 말을 차례로 오른쪽, 오른쪽, 왼쪽으로 한 칸씩 옮기면 됩니다.
 
 ### 예제 2 {file=""}
 
@@ -93,7 +88,7 @@ YES
 NO
 ```
 
-세 번째 쿼리에서 막히게 됩니다.
+세 번째 명령에서 $2$번 말의 양옆이 모두 막혀 있습니다.
 
 ### 예제 3 {file=""}
 

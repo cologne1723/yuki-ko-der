@@ -6,30 +6,34 @@ problemId: 3355
 sourceTitle: "sin(x)/xの和"
 sourceHtmlSha256: "1af61a8d9e20738c6b8d9aa22cd975dfa9ade1c3ab84bd5f50c531b477f96ae5"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "sin(x)/x의 합"
 ---
 
-## 문제
+## 문제 설명
 
-$\displaystyle\sum_{i=0}^{n-1}\sum_{j=-\infty}^{\infty}a_i\operatorname{sinc}(x_i+j)$를 구하세요.
+$\sum_{i=0}^{n-1}\sum_{j=-\infty}^{\infty}a_i\mathrm{sinc}(x_i+j)$를 구하세요.
 
-여기서 $\operatorname{sinc}(x)=\begin{cases}\dfrac{\sin x}{x}&(x\ne0)\\1&(x=0)\end{cases}$입니다.
+여기서 $\mathrm{sinc}(x)=\begin{cases}\frac{\sin(x)}{x}&(x\ne0)\\1&(x=0)\end{cases}$입니다.
 
 ## 입력
 
-~~~text
-n
-x_0 a_0
-x_1 a_1
-...
-x_{n-2} a_{n-2}
-x_{n-1} a_{n-1}
-~~~
+```text
+$n$
+$x_0\ a_0$
+$x_1\ a_1$
+$\vdots$
+$x_{n-2}\ a_{n-2}$
+$x_{n-1}\ a_{n-1}$
+```
 
-$n$은 정수입니다. $(0\le n\le1\,000)$
+## 제한
 
-$x_i,a_i$는 배정밀도 부동소수점 실수입니다. $(0\le i\le n-1;\ 0\le x_i\le2\pi;\ -1\le a_i\le1)$
+- $n$은 정수입니다.
+- $0\le n\le 1\,000$
+- $0\le i\le n-1$인 각 $i$에 대해 $x_i$와 $a_i$는 배정밀도 부동소수점 실수입니다.
+- $0\le x_i\le 2\pi$
+- $-1\le a_i\le 1$
 
 ## 출력
 
@@ -37,9 +41,11 @@ $x_i,a_i$는 배정밀도 부동소수점 실수입니다. $(0\le i\le n-1;\ 0\l
 
 ## 예제
 
-### 입력 1 {file="stdin"}
+### 예제 1 {file=""}
 
-~~~text
+#### 입력
+
+```text
 10
 4.340259014192165 0.5804850289201513
 4.5962018217781955 0.9826444030410206
@@ -51,10 +57,10 @@ $x_i,a_i$는 배정밀도 부동소수점 실수입니다. $(0\le i\le n-1;\ 0\l
 1.0843384034923094 -0.5253594732722164
 4.17299640448884 -0.6112627957798529
 1.4949201982233347 -0.3614160097013439
-~~~
+```
 
-### 출력 1 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 3.960973967504944
-~~~
+```

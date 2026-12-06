@@ -6,7 +6,7 @@ problemId: 3979
 sourceTitle: "Point Add and Array Add"
 sourceHtmlSha256: "2e1c487a7817210ff58712391145df61df500079907a0a051eaeecffd9c65b7f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Point Add and Array Add"
 ---
 
@@ -16,24 +16,23 @@ title: "Point Add and Array Add"
 
 다음 두 종류의 쿼리가 총 $Q$개 주어집니다. 쿼리를 모두 순서대로 처리한 뒤의 수열 $B$를 구하세요.
 
-- `A x y`: $A_x$에 $y$를 더합니다.
-- `B x y`: $x \leq i \leq y$를 만족하는 정수 $i$에 대해 $B_i$에 $A_i$를 더합니다.
+- $\mathtt{A}\ x\ y$: $A_x$에 $y$를 더합니다.
+- $\mathtt{B}\ x\ y$: $x \leq i \leq y$를 만족하는 정수 $i$에 대해 $B_i$에 $A_i$를 더합니다.
 
 ## 입력
 
 ```text
-N Q
-A_1 A_2 \cdots A_N
-c_1 x_1 y_1
-c_2 x_2 y_2
-\vdots
-c_Q x_Q y_Q
+$N\ Q$
+$A_1\ A_2\ \cdots\ A_N$
+$c_1\ x_1\ y_1$
+$c_2\ x_2\ y_2$
+$\vdots$
+$c_Q\ x_Q\ y_Q$
 ```
-
-입력으로 주어지는 값은 모두 정수입니다.
 
 ## 제한
 
+- $N$, $Q$, $A_i$, $x_i$, $y_i$는 정수입니다.
 - $1 \leq N, Q \leq 200\,000$
 - $1 \leq A_i \leq 10^9$
 - $c_i$는 `A` 또는 `B` 중 하나입니다.
@@ -66,9 +65,9 @@ B 4 7
 0 8 1 18 12 10 17
 ```
 
-- 첫 번째 쿼리로 $B$가 ${0, 8, 1, 9, 6, 0, 0}$이 됩니다.
-- 두 번째 쿼리로 $A$가 ${9, 8, 1, 9, 6, 10, 17}$이 됩니다.
-- 세 번째 쿼리로 $B$가 ${0, 8, 1, 18, 12, 10, 17}$이 됩니다.
+- 첫 번째 쿼리로 $B$가 $(0, 8, 1, 9, 6, 0, 0)$이 됩니다.
+- 두 번째 쿼리로 $A$가 $(9, 8, 1, 9, 6, 10, 17)$이 됩니다.
+- 세 번째 쿼리로 $B$가 $(0, 8, 1, 18, 12, 10, 17)$이 됩니다.
 
 ### 예제 2 {file=""}
 

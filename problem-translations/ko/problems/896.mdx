@@ -6,25 +6,25 @@ problemId: 2101
 sourceTitle: "友達以上恋人未満"
 sourceHtmlSha256: "03ada8c96db862986ae442c97b986429fb506f728ff409bec5211f45e90a9c7b"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "친구 이상 연인 미만"
 ---
 
-## 문제
+## 문제 설명
 
-토끼가 $N$마리, 장어가 $N$종류 있습니다. $j$번째 토끼는 Yukic◯der 레이팅이 $a_j$의 배수인 장어를 친구로, $a_jb_j$의 배수인 장어를 연인으로 여깁니다. 레이팅이 $x_i$인 장어는 $z_{x_i}$마리 있습니다.
+토끼가 $N$마리, 장어가 $N$종류 있습니다. $j$번째 토끼는 Yukic◯der 레이팅이 $a_j$의 배수인 장어를 친구로, $a_j\times b_j$의 배수인 장어를 연인으로 여깁니다. 레이팅이 $x_i$인 장어는 $z_{x_i}$마리 있습니다.
 
-각 토끼에 대해 친구 이상 연인 미만인 장어, 즉 레이팅이 $a_j$의 배수이면서 $a_jb_j$의 배수가 아닌 장어의 수를 구하세요.
+각 토끼에 대해 친구 이상 연인 미만인 장어, 즉 레이팅이 $a_j$의 배수이면서 $a_j\times b_j$의 배수가 아닌 장어의 수를 구하세요.
 
 $z_x=\sum_{k:x_k=x}y_k$입니다. 처음에는 발견한 장어가 $0$마리이며, 입력 $x_i,y_i$가 주어질 때마다 레이팅이 $x_i$인 장어 $y_i$마리를 새로 발견한다고 생각하세요.
 
 Yukic◯der에는 사용자가 매우 많으므로 다음 방법으로 입력을 생성합니다. 코드의 `X[i], Y[i], x[i], y[i], z[i], A[i], B[i], a[i], b[i]`는 각각 $X_i,Y_i,x_i,y_i,z_i,A_i,B_i,a_i,b_i$를 뜻합니다. `for i in [L, R]`는 `for(int i = L; i <= R; i++)`와 같습니다.
 
-$\mathrm{MOD}$는 $2^n$ 꼴의 2의 거듭제곱이므로 `x % MOD`는 `x & (MOD-1)`로 계산할 수 있습니다. `a % b`는 $a$를 $b$로 나눈 나머지이고, `a & b`는 비트별 논리곱입니다.
+$\mathrm{MOD}$는 $2^n$ 꼴의 $2$의 거듭제곱이므로 `x % MOD`는 `x & (MOD-1)`로 계산할 수 있습니다. `a % b`는 $a$를 $b$로 나눈 나머지이고, `a & b`는 비트별 논리곱입니다.
 
-다음은 입력 생성 알고리즘의 의사 코드입니다. **그대로 구현하면 시간 초과 또는 메모리 초과가 발생할 수 있습니다.** 64비트 변수 $2^{24}$개를 저장하면 128 MB를 사용합니다.
+다음은 입력 생성 알고리즘의 의사 코드입니다. **그대로 구현하면 시간 초과 또는 메모리 초과가 발생할 수 있습니다.** $64$비트 변수 $2^{24}$개를 저장하면 $128$ MB를 사용합니다.
 
-~~~text
+```text
 z[0] = z[1] = ... = z[MOD-1] = 0
 for i in [1, M]:
     x[i] = X[i]
@@ -40,23 +40,31 @@ for i in [M+1, N]:
 
 for i in [1, N]:
     z[x[i]] += y[i]
-~~~
+```
 
 출력도 길어지므로 처음 $M$마리의 토끼에 대해서만 답을 그대로 출력하고, 마지막 줄에는 모든 토끼의 답을 배타적 논리합한 값을 출력하세요.
 
 ## 입력
 
-~~~text
-M N mulX addX mulY addY MOD
-X_1 ... X_M
-Y_1 ... Y_M
-A_1 ... A_M
-B_1 ... B_M
-~~~
+```text
+$M\ N\ \mathrm{mulX}\ \mathrm{addX}\ \mathrm{mulY}\ \mathrm{addY}\ \mathrm{MOD}$
+$X_1\ \cdots\ X_M$
+$Y_1\ \cdots\ Y_M$
+$A_1\ \cdots\ A_M$
+$B_1\ \cdots\ B_M$
+```
 
-첫째 줄에 $M,N,\mathrm{mulX},\mathrm{addX},\mathrm{mulY},\mathrm{addY},\mathrm{MOD}$가 주어집니다. $(1\le M\le10^3;\ M\le N\le10^7;\ 1\le\mathrm{MOD}\le2^{24})$ $\mathrm{MOD}$는 2의 거듭제곱이며, $0\le\mathrm{mulX},\mathrm{addX},\mathrm{mulY},\mathrm{addY}<\mathrm{MOD}$입니다.
+둘째 줄부터 다섯째 줄까지 각각 $X_i$, $Y_i$, $A_i$, $B_i$가 $M$개씩 주어집니다.
 
-둘째 줄에는 $M$개의 $X_i$, 셋째 줄에는 $M$개의 $Y_i$, 넷째 줄에는 $M$개의 $A_i$, 다섯째 줄에는 $M$개의 $B_i$가 주어집니다. $(0\le X_i,Y_i<\mathrm{MOD};\ 1\le A_i,B_i\le\mathrm{MOD})$ 입력은 모두 정수입니다.
+## 제한
+
+- 입력은 모두 정수입니다.
+- $1\le M\le 10^3$
+- $M\le N\le 10^7$
+- $1\le\mathrm{MOD}\le 2^{24}$이며 $\mathrm{MOD}$는 $2$의 거듭제곱입니다.
+- $0\le\mathrm{mulX},\mathrm{addX},\mathrm{mulY},\mathrm{addY}<\mathrm{MOD}$
+- $0\le X_i,Y_i<\mathrm{MOD}$
+- $1\le A_j,B_j\le\mathrm{MOD}$
 
 ## 출력
 
@@ -64,79 +72,85 @@ B_1 ... B_M
 
 ## 예제
 
-### 입력 1 {file="stdin"}
+### 예제 1 {file=""}
 
-~~~text
+#### 입력
+
+```text
 3 3 0 0 0 0 8
 4 4 4
 1 2 3
 1 2 3
 2 3 1
-~~~
+```
 
-### 출력 1 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 0
 6
 0
 6
-~~~
+```
 
 레이팅이 $4$인 장어가 $6$마리 있습니다. 첫 번째 토끼에게는 모든 장어가 친구이면서 연인입니다. 두 번째 토끼에게는 모든 장어가 친구 이상 연인 미만입니다. 세 번째 토끼에게는 모든 장어가 친구도 연인도 아닙니다.
 
-### 입력 2 {file="stdin"}
+### 예제 2 {file=""}
 
-~~~text
+#### 입력
+
+```text
 2 2 1 2 3 4 8
 0 1
 1 0
 1 2
 2 1
-~~~
+```
 
-### 출력 2 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 0
 0
 0
-~~~
+```
 
 $0$은 모든 정수의 배수입니다.
 
-### 입력 3 {file="stdin"}
+### 예제 3 {file=""}
 
-~~~text
+#### 입력
+
+```text
 1 10 1 1 1 1 32
 1
 2
 3
 4
-~~~
+```
 
-### 출력 3 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 21
 13
-~~~
+```
 
+### 예제 4 {file=""}
 
+#### 입력
 
-### 입력 4 {file="stdin"}
-
-~~~text
+```text
 1 8 5 3 0 2 16
 1
 5
 2
 6
-~~~
+```
 
-### 출력 4 {file="stdout"}
+#### 출력
 
-~~~text
+```text
 6
 15
-~~~
+```
