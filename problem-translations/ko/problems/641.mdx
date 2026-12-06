@@ -6,63 +6,76 @@ problemId: 1995
 sourceTitle: "Team Contest Estimation"
 sourceHtmlSha256: "053422b668d8ddb3af62cc6e1a26429042a9c761789d5adcdb050c744050a3f4"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Team Contest Estimation"
 ---
 
-## 문제
+## 문제 설명
 
-$N$명의 선수로 이루어진 팀이 문제를 풉니다. 선수 $i$의 레이팅은 $A_i$입니다. 난이도 $x$인 문제는
+선수 $N$명으로 이루어진 팀이 문제를 하나 풉니다. 선수에게는 $1$번부터 $N$번까지 번호가 붙어 있고, $i$번 선수의 레이팅은 $A_i$입니다.
 
-$$\sum_{i=1}^{N}(A_i\mathbin{\mathrm{XOR}}x)$$
+난이도가 $x$인 문제를 푸는 데 걸리는 시간은 $(A_1\mathbin{\mathrm{XOR}}x)+(A_2\mathbin{\mathrm{XOR}}x)+(A_3\mathbin{\mathrm{XOR}}x)+\cdots+(A_N\mathbin{\mathrm{XOR}}x)$입니다. 여기서 $\mathrm{XOR}$는 비트별 배타적 논리합입니다.
 
-시간에 풀 수 있습니다. 난이도는 $0$ 이상 $2^K-1$ 이하의 정수이며 균등한 난수로 선택된다고 할 때, 풀이 시간의 평균 $\mu$와 표준편차 $\sigma$를 구하세요. $\mu,\sigma$는 정수가 아닐 수 있으므로 $\mu2^K$와 $\sigma^2 4^K$를 각각 $1{,}000{,}000{,}009$로 나눈 나머지를 출력하세요.
+난이도는 $0$ 이상 $2^K-1$ 이하의 정수 중에서 균등한 확률로 선택됩니다. 팀이 문제를 푸는 데 걸리는 시간의 평균 $\mu$와 표준편차 $\sigma$를 구하세요. 이 값들이 정수가 아닐 수 있으므로 $\mu 2^K$와 $\sigma^2 4^K$를 각각 $1\,000\,000\,009$로 나눈 나머지를 출력하세요.
 
 ## 입력
 
 ```text
-N K
-A1 A2 ... AN
+$N\ K$
+$A_1\ A_2\ A_3\ \cdots\ A_N$
 ```
 
-- $1\le N\le100000$
+첫째 줄에는 정수 $N$과 $K$가 공백으로 구분되어 주어집니다. 둘째 줄에는 선수들의 레이팅을 나타내는 정수 $A_1,A_2,\ldots,A_N$이 공백으로 구분되어 주어집니다.
+
+## 제한
+
+- $1\le N\le100\,000$
 - $0\le K\le60$
-- $0\le A_i\le2^K-1$
+- $0\le A_i\le2^K-1$ ($1\le i\le N$)
 
 ## 출력
 
-첫째 줄에 $\mu2^K$, 둘째 줄에 $\sigma^2 4^K$를 $1{,}000{,}000{,}009$로 나눈 나머지를 출력하세요.
+첫째 줄에는 $\mu 2^K$를 $1\,000\,000\,009$로 나눈 나머지를 출력하세요. 둘째 줄에는 $\sigma^2 4^K$를 같은 수로 나눈 나머지를 출력하세요.
 
-## 샘플
+## 예제
 
-### 샘플 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
-입력:
+#### 입력
 
 ```text
 3 2
 1 2 3
 ```
 
-출력:
+#### 출력
 
 ```text
 18
 20
 ```
 
-$x=0,1,2,3$일 때 풀이 시간은 각각 6,5,4,3입니다. 따라서 $\mu=4.5$이고 $\mu2^K=18$입니다. 분산은 1.25이므로 $\sigma^2 4^K=20$입니다.
+각 난이도에서 팀의 풀이 시간은 다음과 같습니다.
 
-### 샘플 2 {file="sample2.in"}
+- $x=0$이면 $(1\mathbin{\mathrm{XOR}}0)+(2\mathbin{\mathrm{XOR}}0)+(3\mathbin{\mathrm{XOR}}0)=1+2+3=6$입니다.
+- $x=1$이면 $(1\mathbin{\mathrm{XOR}}1)+(2\mathbin{\mathrm{XOR}}1)+(3\mathbin{\mathrm{XOR}}1)=0+3+2=5$입니다.
+- $x=2$이면 $(1\mathbin{\mathrm{XOR}}2)+(2\mathbin{\mathrm{XOR}}2)+(3\mathbin{\mathrm{XOR}}2)=3+0+1=4$입니다.
+- $x=3$이면 $(1\mathbin{\mathrm{XOR}}3)+(2\mathbin{\mathrm{XOR}}3)+(3\mathbin{\mathrm{XOR}}3)=2+1+0=3$입니다.
 
-입력:
+평균은 $\mu=(6+5+4+3)\div4=4.5$이므로 $\mu 2^K=4.5\times4=18$입니다.
+
+표준편차는 $\sigma=\sqrt{((6-\mu)^2+(5-\mu)^2+(4-\mu)^2+(3-\mu)^2)\div4}=\sqrt{1.25}$입니다. 따라서 $\sigma^2 4^K=(\sqrt{1.25})^2\times16=20$입니다.
+
+### 예제 2 {file=""}
+
+#### 입력
 
 ```text
 10 3
 1 4 1 4 2 1 3 5 6 2
 ```
 
-출력:
+#### 출력
 
 ```text
 280
