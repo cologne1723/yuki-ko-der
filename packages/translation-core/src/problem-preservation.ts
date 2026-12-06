@@ -53,6 +53,7 @@ function expandedPowerErrors(source: Document, translated: Document): string[] {
       .forEach((node) => node.remove());
     return (
       (root.textContent ?? "")
+        .replace(/(?<=\d)\{,\}(?=\d{3}(?!\d))/gu, "")
         .replace(/\\,/gu, "")
         // TeX control words terminate before digits even without a space.
         .replace(/\\[A-Za-z]+/gu, " ")
