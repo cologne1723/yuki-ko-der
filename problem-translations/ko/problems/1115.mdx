@@ -6,13 +6,13 @@ problemId: 3927
 sourceTitle: "二つの数列 / Two Sequences"
 sourceHtmlSha256: "c2e479f07d2c3fa62b05def1b79a68664702a96fcb655b9d13da4e8538c101df"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "두 수열 / Two Sequences"
 ---
 
 ## 문제 설명
 
-null 군은 길이 $n$인 순열 $P = \{1, 2, \dots, n\}$을 재배열한 수열 $A = \{a_1, a_2, \dots, a_n\}$과 $B = \{b_1, b_2, \dots, b_n\}$을 가지고 있습니다.
+null 군은 길이 $n$인 순열 $P = \{1, 2, \dots, n\}$을 재배열한 두 수열 $A = \{a_1, a_2, \dots, a_n\}, B= \{b_1, b_2, \dots, b_n\}$을 가지고 있습니다.
 
 null 군은 다음 연산을 반복하여 $A = B$로 만들려고 합니다.
 
@@ -30,13 +30,11 @@ $a_1\ a_2\ \dots a_n$
 $b_1\ b_2\ \dots b_n$
 ```
 
-$A$와 $B$는 순열 $P$를 재배열한 수열입니다.
-
-입력은 모두 정수입니다.
-
 ## 제한
 
-$1 \le n \le 10^5$
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le n \le 10^5$
+- $A$와 $B$는 각각 순열 $P$를 재배열한 수열입니다.
 
 ## 출력
 
@@ -46,7 +44,7 @@ $A = B$로 만드는 데 필요한 연산 횟수의 최솟값을 한 줄에 출�
 
 ## 예제
 
-### 예제 1 {file="sample1.in"}
+### 예제 1 {file=""}
 
 #### 입력
 
@@ -66,7 +64,7 @@ $A = B$로 만드는 데 필요한 연산 횟수의 최솟값을 한 줄에 출�
 
 $1, 5, 4, 2, 3 \rightarrow 1, 5, 2, 4, 3 \rightarrow 1, 2, 5, 4, 3 \rightarrow 2, 1, 5, 4, 3 \rightarrow 2, 1, 4, 5, 3 \rightarrow 2, 1, 4, 3 ,5$
 
-### 예제 2 {file="sample2.in"}
+### 예제 2 {file=""}
 
 #### 입력
 
@@ -84,7 +82,7 @@ $1, 5, 4, 2, 3 \rightarrow 1, 5, 2, 4, 3 \rightarrow 1, 2, 5, 4, 3 \rightarrow 2
 
 처음부터 $A = B$인 경우도 있습니다.
 
-### 예제 3 {file="sample3.in"}
+### 예제 3 {file=""}
 
 #### 입력
 
@@ -100,7 +98,7 @@ $1, 5, 4, 2, 3 \rightarrow 1, 5, 2, 4, 3 \rightarrow 1, 2, 5, 4, 3 \rightarrow 2
 52
 ```
 
-### 예제 4 {file="sample4.in"}
+### 예제 4 {file=""}
 
 #### 입력
 
@@ -116,7 +114,7 @@ $1, 5, 4, 2, 3 \rightarrow 1, 5, 2, 4, 3 \rightarrow 1, 2, 5, 4, 3 \rightarrow 2
 6
 ```
 
-### 예제 5 {file="sample5.in"}
+### 예제 5 {file=""}
 
 #### 입력
 

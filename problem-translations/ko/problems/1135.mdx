@@ -6,7 +6,7 @@ problemId: 4777
 sourceTitle: "RPN"
 sourceHtmlSha256: "1ee2422f5ac178f87b0213dd4b33717dc7f6b81d0c90e3f3e0f9b80493f61ff9"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "RPN"
 ---
 
@@ -14,19 +14,21 @@ title: "RPN"
 
 $N$개의 원소로 이루어진 어떤 표기법의 수식이 주어집니다. 이 수식을 계산한 결과를 출력하세요.
 
-이 표기법에서는 연산자를 피연산자 뒤에 씁니다. 그 외의 부분은 일반적인 [중위 표기법](https://ja.wikipedia.org/wiki/中置記法)과 같습니다. 예를 들어 `a b -`는 $a-b$를, `a b + c d + -`는 $a+b-(c+d)$를 뜻합니다.
+이 표기법에서는 연산자를 피연산자 뒤에 씁니다. 그 외의 부분은 일반적인 [중위 표기법](https://ja.wikipedia.org/wiki/%E4%B8%AD%E7%BD%AE%E8%A8%98%E6%B3%95)과 같습니다. 예를 들어 `a b -`는 $a-b$를, `a b + c d + -`는 $a+b-(c+d)$를 뜻합니다.
 
 ## 입력
 
 ```text
 $N$
-$A_1\ A_2\ \cdots\ A_N$
+$A_1\ A_2\ A_3\ \cdots\ A_N$
 ```
 
+## 제한
+
 - $3 \leq N < 1\,000$
-- $N$은 홀수입니다.
+- $N$은 홀수인 정수입니다.
 - $A_i$는 `+`, `-`, 또는 $1$ 이상 $100$ 이하의 정수 중 하나입니다.
-- $A$는 문제의 표기법으로 올바른 수식입니다. 구체적으로 $i$번째 원소까지 정수인 원소의 개수는 `+`, `-` 중 하나인 원소의 개수보다 항상 많고, 전체 정수 원소의 개수는 정확히 $(N+1)/2$개입니다.
+- $A$는 주어진 표기법에 맞는 수식입니다. 첫 번째 원소부터 어느 위치까지 읽더라도 정수의 개수는 연산자의 개수보다 많습니다. 수식 전체에서 정수의 개수는 정확히 $\dfrac{(N+1)}{2}$개입니다.
 
 ## 출력
 
@@ -69,4 +71,4 @@ $A_1\ A_2\ \cdots\ A_N$
 
 ## 출처
 
-[HackerRank 문제](https://www.hackerrank.com/contests/epsf001/challenges/epsf-o/problem)를 일부 수정했습니다.
+[HackerRank 문제](https://www.hackerrank.com/contests/epsf001/challenges/epsf-o/problem)의 문제 설명을 일부 수정했습니다.

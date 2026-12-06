@@ -6,7 +6,7 @@ problemId: 4560
 sourceTitle: "Grid Numbers"
 sourceHtmlSha256: "e90e4ce36170843a24b03d1a71f951978bd9e1d2cd860823380b6412af697f24"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Grid Numbers"
 ---
 
@@ -16,7 +16,9 @@ Iot 군은 $H \times W$ 격자의 각 칸에 $0$부터 $9$까지의 숫자 중 �
 
 격자의 $i$행 $j$열에 쓰인 숫자를 $A_{i,j}$라고 할 때, 다음 조건을 만족하도록 정렬합니다.
 
-$A_{i,j} \leq A_{i,j+1}\ (j < W),\quad A_{i,j} \leq A_{i+1,1}\ (j = W)$
+$\begin{cases} A_{i,j}\le A_{i,j+1} & (j < W) \\ A_{i,j}\le A_{i+1,1} & (j = W) \end{cases}$
+
+행의 마지막 칸은 다음 행이 있을 때 그 첫 칸과 비교합니다.
 
 예를 들어 다음 격자는
 
@@ -44,15 +46,16 @@ $A_{i,j} \leq A_{i,j+1}\ (j < W),\quad A_{i,j} \leq A_{i+1,1}\ (j = W)$
 $H\ W$
 $A_{1,1}\ A_{1,2}\ \cdots\ A_{1,W}$
 $A_{2,1}\ A_{2,2}\ \cdots\ A_{2,W}$
-$\vdots$
+$\vdots\ \vdots\ \vdots$
+$\vdots\ \vdots\ \vdots$
 $A_{H,1}\ A_{H,2}\ \cdots\ A_{H,W}$
 ```
 
-$0 < H,W \leq 100$
+## 제한
 
-$0 \leq A_{i,j} \leq 9$
-
-입력은 모두 정수입니다.
+- $0 < H,W \leq 100$
+- $0 \leq A_{i,j} \leq 9$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
@@ -61,7 +64,8 @@ $0 \leq A_{i,j} \leq 9$
 ```text
 $A'_{1,1}\ A'_{1,2}\ \cdots\ A'_{1,W}$
 $A'_{2,1}\ A'_{2,2}\ \cdots\ A'_{2,W}$
-$\vdots$
+$\vdots\ \vdots\ \vdots$
+$\vdots\ \vdots\ \vdots$
 $A'_{H,1}\ A'_{H,2}\ \cdots\ A'_{H,W}$
 ```
 
@@ -113,4 +117,4 @@ $A'_{H,1}\ A'_{H,2}\ \cdots\ A'_{H,W}$
 
 ## 출처
 
-[HackerRank 문제](https://www.hackerrank.com/contests/epsf001/challenges/epsf001-i)를 일부 수정했습니다.
+[HackerRank 문제](https://www.hackerrank.com/contests/epsf001/challenges/epsf001-i)의 문제 설명을 일부 수정했습니다.

@@ -6,29 +6,39 @@ problemId: 4687
 sourceTitle: "Triangles"
 sourceHtmlSha256: "f4ef758be18f0a56a8baa85ff085abfdd5d8c3d0f5aaca2c6bfb7e8ee12ae8dd"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Triangles"
 ---
-## 문제
 
-$n$개의 점 $P_i(x_i,y_i)$가 주어집니다. 모든 세 점에 대해 삼각형의 넓이의 2배를 더한 값을 $(10^9+7)$로 나눈 나머지를 구하세요. 세 점이 삼각형을 이루지 못하면 넓이는 $0$으로 합니다.
+C++로 시간 안에 여유 있게 통과하는 풀이를 확인했지만, 제한이 빠듯할 수 있습니다. 시간 제한은 **$3$초**입니다.
+
+## 문제 설명
+
+점 $n$개가 주어집니다. $i$번째 점은 $P_i(x_i,y_i)$입니다.
+
+$\displaystyle \sum_{i=1}^{n} \sum_{j=i+1}^{n} \sum_{k=j+1}^{n} 2 \times \triangle P_i P_j P_k$을 $(10^9+7)$로 나눈 나머지를 구하세요.
+
+$\triangle ABC$는 세 점 $A,B,C$를 꼭짓점으로 하는 삼각형의 넓이입니다. 세 점이 삼각형을 이루지 못하면 넓이는 $0$입니다. 주어진 제한에서는 어느 세 점을 고르더라도 삼각형 넓이의 두 배가 정수입니다.
 
 ## 입력
 
 ```text
 $n$
-$x_1$ $y_1$
-$x_2$ $y_2$
+$x_1\ y_1$
+$x_2\ y_2$
 $\vdots$
-$x_n$ $y_n$
+$x_n\ y_n$
 ```
 
-- $3\leq n\leq 2000$
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $3\leq n\leq 2\times 10^3$
 - $-10^4\leq x_i,y_i\leq 10^4$
 
 ## 출력
 
-모든 세 점에서 삼각형 넓이의 2배를 더한 값을 $(10^9+7)$로 나눈 나머지를 출력하세요.
+$\displaystyle \sum_{i=1}^{n} \sum_{j=i+1}^{n} \sum_{k=j+1}^{n} 2 \times \triangle P_i P_j P_k$을 $(10^9+7)$로 나눈 나머지를 출력하고 마지막에 줄바꿈을 넣으세요.
 
 ## 예제
 
@@ -50,6 +60,14 @@ $x_n$ $y_n$
 ```text
 25
 ```
+
+![좌표평면에 표시된 다섯 점 P₁(0, 0), P₂(1, 1), P₃(3, 4), P₄(2, 3), P₅(0, 2)](../images/1144/1.png)
+
+세 점을 고르는 방법마다 삼각형 넓이의 두 배를 더하면 다음과 같습니다.
+
+$2 \times \triangle P_1 P_2 P_3 + 2 \times \triangle P_1 P_2 P_4 + 2 \times \triangle P_1 P_2 P_5 + 2 \times \triangle P_1 P_3 P_4 + 2 \times \triangle P_1 P_3 P_5 + 2 \times \triangle P_1 P_4 P_5 + 2 \times \triangle P_2 P_3 P_4 + 2 \times \triangle P_2 P_3 P_5 + 2 \times \triangle P_2 P_4 P_5 + 2 \times \triangle P_3 P_4 P_5$
+
+각 항의 값을 더하면 $1+1+2+1+6+4+1+5+3+1=25$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -86,6 +104,8 @@ $x_n$ $y_n$
 0
 ```
 
+세 점이 한 직선 위에 놓일 수 있습니다. 이 예제에는 없지만, 둘 이상의 점이 같은 위치에 있을 수도 있습니다.
+
 ### 예제 4 {file="01_sample_04.txt"}
 
 #### 입력
@@ -109,3 +129,5 @@ $x_n$ $y_n$
 ```text
 233469265
 ```
+
+$(10^9+7)$로 나눈 나머지를 출력해야 합니다.

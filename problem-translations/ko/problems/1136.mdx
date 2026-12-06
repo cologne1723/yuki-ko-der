@@ -6,18 +6,15 @@ problemId: 4746
 sourceTitle: "Four Points Tour"
 sourceHtmlSha256: "38c74ac7f3b47ac5ed4cba2baaf51dff92614620da16393d266e00d102b6873e"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Four Points Tour"
 ---
 
 ## 문제 설명
 
-네 점 $
-m A,B,C,D$가 있고, null 군은 현재 점 $
-m A$에 있습니다. 편의상 현재를 $0$초라고 합니다.
+네 점 $\rm{A,B,C,D}$가 있습니다. 현재를 $0$초라고 하면, null 군은 $0$초에 점 $\rm{A}$에 있습니다.
 
-null 군이 매초 현재 있지 않은 세 점 중 하나로 이동하는 것을 반복할 때, $N$초 후 점 $
-m A$에 있는 이동 방법의 수를 구하세요.
+null 군은 매초 현재 위치를 제외한 세 점 중 하나로 이동합니다. $N$초 후 점 $\rm{A}$에 있는 이동 방법의 수를 구하세요.
 
 답은 매우 커질 수 있으므로 $10^9+7$로 나눈 나머지를 출력하세요.
 
@@ -27,9 +24,11 @@ m A$에 있는 이동 방법의 수를 구하세요.
 $N$
 ```
 
+## 제한
+
 - $1 \leq N \leq 10^{18}$
 - $N$은 정수입니다.
-- $10^6 < N$인 테스트 케이스는 정오 판정에 영향을 주지 않습니다(`evil` 케이스로 존재합니다.)
+- $10^6 < N$인 테스트 케이스는 정오 판정에 영향을 주지 않습니다. 이러한 테스트 케이스는 `evil` 케이스로 제공됩니다.
 
 ## 출력
 
@@ -47,7 +46,14 @@ $N$
 6
 ```
 
-가능한 이동 방법은 $\rm A\to B\to C\to A$, $\rm A\to B\to D\to A$, $\rm A\to C\to B\to A$, $\rm A\to C\to D\to A$, $\rm A\to D\to B\to A$, $\rm A\to D\to C\to A$의 $6$가지입니다.
+가능한 이동 방법은 다음 $6$가지입니다.
+
+- $\rm{A\rightarrow B\rightarrow C\rightarrow A}$
+- $\rm{A\rightarrow B\rightarrow D\rightarrow A}$
+- $\rm{A\rightarrow C\rightarrow B\rightarrow A}$
+- $\rm{A\rightarrow C\rightarrow D\rightarrow A}$
+- $\rm{A\rightarrow D\rightarrow B\rightarrow A}$
+- $\rm{A\rightarrow D\rightarrow C\rightarrow A}$
 
 ### 예제 2 {file=""}
 #### 입력
@@ -58,6 +64,8 @@ $N$
 ```text
 724282422
 ```
+
+$10^9+7$로 나눈 나머지를 출력하세요.
 
 ### 예제 3 {file=""}
 #### 입력
@@ -73,4 +81,4 @@ $10^6 < N \leq 10^{18}$인 테스트 케이스의 정오 여부는 이 문제의
 
 ## 출처
 
-[HackerRank 문제](https://www.hackerrank.com/contests/epsf001/challenges/epsf001-m/problem)를 일부 수정했습니다.
+[HackerRank 문제](https://www.hackerrank.com/contests/epsf001/challenges/epsf001-m/problem)의 문제 설명을 일부 수정했습니다.
