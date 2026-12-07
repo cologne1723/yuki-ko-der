@@ -6,7 +6,7 @@ problemId: 6478
 sourceTitle: "Power Equality"
 sourceHtmlSha256: "16cd70531df915f677a1abf6cae9065a2dba8c0b9205f4eeb10e616035971570"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Power Equality"
 ---
 ## 문제
@@ -15,11 +15,18 @@ $A^B=B^A$인지 판정하세요.
 
 ## 입력
 
-$1\leq A,B\leq10^9$인 정수 $A,B$가 주어집니다.
+```text
+$A\ B$
+```
+
+## 제한
+
+- 모든 입력은 정수입니다.
+- $1\le A,B\le 10^9$
 
 ## 출력
 
-같으면 `Yes`, 다르면 `No`를 출력하세요.
+$A^B=B^A$이면 `Yes`, 그렇지 않으면 `No`를 출력하세요. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -37,6 +44,8 @@ $1\leq A,B\leq10^9$인 정수 $A,B$가 주어집니다.
 Yes
 ```
 
+$50^{50}=50^{50}$이므로 `Yes`를 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -50,3 +59,5 @@ Yes
 ```text
 No
 ```
+
+$1^{1\,000\,000\,000}\ne 1\,000\,000\,000^1$이므로 `No`를 출력합니다.
