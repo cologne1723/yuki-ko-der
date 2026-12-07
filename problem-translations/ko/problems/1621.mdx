@@ -6,30 +6,31 @@ problemId: 6712
 sourceTitle: "Sequence Inversions"
 sourceHtmlSha256: "043231a63c8ebeaa8d31edfa9045a10710d685b63762c019b4506a7bd34f90ae"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sequence Inversions"
 ---
 
-수열 `A_1, A_2, ..., A_N`을 재배열하여 수열 `B`를 만들 때, 다음 조건을 만족하는 재배열의 개수를 구하세요.
+## 문제 설명
 
-`i < j`이고 `B_i > B_j`인 순서쌍 `(i, j)`의 개수가 정확히 `K`개여야 합니다. 이러한 순서쌍을 역전이라고 합니다.
+$A_1,A_2,\cdots,A_N$을 재배열하여 만들 수 있는 서로 다른 수열 $B_1,B_2,\cdots,B_N$ 중에서, $1\le i<j\le N$이고 $B_i>B_j$인 쌍 $(i,j)$가 정확히 $K$개인 수열의 개수를 구하세요.
 
 ## 입력
 
-입력은 표준 입력으로 주어집니다.
+```text
+$N\ K$
+$A_1\ A_2\ \ldots\ A_N$
+```
 
-- 첫째 줄에 `N`, `K`가 주어집니다.
-- 둘째 줄에 `A_1, A_2, ..., A_N`이 주어집니다.
+## 제한
 
-## 제약
-
-- `2 <= N <= 100`
-- `0 <= K <= N(N-1)/2`
-- `1 <= A_i <= 10^9`
+- 입력은 모두 정수입니다.
+- $2\le N\le 100$
+- $0\le K\le \frac{N(N-1)}{2}$
+- $1\le A_i\le 10^9$
 
 ## 출력
 
-조건을 만족하는 재배열의 개수를 출력하세요.
+답이 매우 클 수 있으므로 조건을 만족하는 수열의 개수를 $998\,244\,353$으로 나눈 나머지를 한 줄에 출력하세요.
 
 ## 예제
 
@@ -47,6 +48,8 @@ title: "Sequence Inversions"
 ```text
 3
 ```
+
+조건을 만족하는 수열은 $(1,3,2,2),\ (2,1,3,2),\ (2,2,1,3)$의 세 가지입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -77,3 +80,5 @@ title: "Sequence Inversions"
 ```text
 295100981
 ```
+
+$998\,244\,353$으로 나눈 나머지를 출력하세요.
