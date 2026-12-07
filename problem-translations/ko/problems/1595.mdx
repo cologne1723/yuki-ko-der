@@ -6,20 +6,35 @@ problemId: 6417
 sourceTitle: "The Final Digit"
 sourceHtmlSha256: "8be20bb14a5cdde21adfefafeabf9cf9fbc3cd16db89ba2417adbd8c9cfcd2a8"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "The Final Digit"
 ---
-## 문제
+## 문제 설명
 
-수열을 $A_1=p,A_2=q,A_3=r$, $A_n=A_{n-1}+A_{n-2}+A_{n-3}$ ($n\geq4$)로 정의합니다. $A_K$의 십진법 일의 자리를 구하세요.
+수열 $A=(A_1,A_2,A_3,\dots,A_K)$를 다음과 같이 정의합니다.
+
+- $A_1=p$, $A_2=q$, $A_3=r$입니다.
+- $N\ge 4$이면 $A_N=A_{N-1}+A_{N-2}+A_{N-3}$입니다.
+
+정수 $p,q,r,K$가 주어질 때, $A_K$를 십진법으로 나타낸 수의 일의 자리를 구하세요.
 
 ## 입력
 
-정수 $p,q,r,K$가 주어집니다.
+```text
+$p\ q\ r\ K$
+```
+
+## 제한
+
+- $1\le p\le 10^9$
+- $1\le q\le 10^9$
+- $1\le r\le 10^9$
+- $4\le K\le 10^{18}$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-답을 출력하세요.
+$A_K$의 십진법 일의 자리를 출력하세요.
 
 ## 예제
 
@@ -36,6 +51,8 @@ title: "The Final Digit"
 ```text
 7
 ```
+
+$A_7=187$이므로 $7$을 출력합니다.
 
 ### 예제 2 {file=""}
 
