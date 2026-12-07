@@ -6,21 +6,35 @@ problemId: 6236
 sourceTitle: "Colourful Pastel"
 sourceHtmlSha256: "016553761265ea82b410ad87fd3db74821d5e316c1c2f420ef6b8ecb66ff1f36"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Colourful Pastel"
 ---
 
-## 문제
+## 문제 설명
 
-처음 산 파스텔 세트 `A`와 어떤 색 하나가 사라진 세트 `B`가 주어집니다. 사라진 색 `S`를 출력하세요.
+<font color="red">※ 사용하는 언어에 따라 시간 초과가 발생할 수 있습니다.</font>
+
+RenoirRyou씨는 어느 화방에서 파스텔 $N$자루가 든 세트를 샀습니다. 쓰다 보니 파스텔 한 자루가 없어졌습니다.
+
+처음 산 파스텔 세트를 $A$, 한 자루가 없어진 뒤의 세트를 $B$라고 합니다. 없어진 파스텔 한 자루의 색 $S$를 구하세요.
 
 ## 입력
 
-두 파스텔 세트가 주어집니다.
+```text
+$N$
+$A_1\ A_2\ \dots\ A_N$
+$B_1\ B_2\ \dots\ B_{N-1}$
+```
+
+## 제한
+
+- $2 \le N \le 10^5$
+- $A$와 $B$의 색 이름은 각각 공백으로 구분해 주어집니다.
+- 각 색 이름은 `Red`, `Orange`, `Yellow`, `Green`, `Cyan`, `Blue`, `Violet` 중 하나이며, 같은 색이 여러 번 나올 수 있습니다.
 
 ## 출력
 
-사라진 색을 출력하세요.
+없어진 파스텔의 색 $S$를 출력하세요. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -39,6 +53,8 @@ Red Blue Red
 ```text
 Violet
 ```
+
+두 세트를 비교하면 `Violet`이 한 자루 빠졌으므로 `Violet`을 출력합니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -71,3 +87,5 @@ Red Red Red Red Red
 ```text
 Red
 ```
+
+RenoirRyou군은 빨간색을 무척 좋아하는 모양입니다.
