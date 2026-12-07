@@ -6,26 +6,36 @@ problemId: 6474
 sourceTitle: "五七五"
 sourceHtmlSha256: "5da7b429ce842fb21a25c02e20763ba2c0af615c890d0754ce0c923b6d9ad880"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "오칠오"
 ---
 ## 문제
 
-$N$개의 문자열 $S_i$가 주어집니다. 구간 $[L,R]$ 안에서 문자열들의 길이를 세 구간으로 나누어 합이 각각 $a,b,c$가 되도록 하는 정수 $i,j$가 존재하면 이를 $a$-$b$-$c$라고 합니다.
+ゅゅ쨩은 $a$-$b$-$c$를 찾아내서 알려 주는 것을 아주 좋아합니다. 지금 문자열이 $N$개 있고, $i$번째 문자열은 $S_i$입니다. ゅゅ쨩은 이 중에서 $a$-$b$-$c$를 몇 개 찾을 수 있을까요?
 
-가능한 $(L,R)$의 개수를 구하세요.
+$a$-$b$-$c$란 $1\le L<R\le N$인 쌍 $(L,R)$ 중 다음 조건을 만족하는 것을 말합니다. 여기서 $\mathrm{len}(S_i)$는 문자열 $S_i$의 길이입니다.
+
+- $L<i<j\le R$인 정수 $i,j$가 존재하여 $\displaystyle\sum_{k=L}^{i-1}\mathrm{len}(S_k)=a$, $\displaystyle\sum_{k=i}^{j-1}\mathrm{len}(S_k)=b$, $\displaystyle\sum_{k=j}^{R}\mathrm{len}(S_k)=c$를 모두 만족합니다.
 
 ## 입력
 
-$N$, $a,b,c$와 문자열 $S_1,\ldots,S_N$이 주어집니다.
+```text
+$N$
+$a\ b\ c$
+$S_1\ S_2\ \ldots\ S_N$
+```
 
-- $3\leq N\leq5\times10^5$
-- $1\leq a,b,c\leq10^6$
-- $1\leq \lvert S_i\rvert\leq10$
+## 제한
+
+- $N,a,b,c$는 정수입니다.
+- $3\le N\le 5\times 10^5$
+- $1\le a,b,c\le 10^6$
+- $S_i$는 영어 소문자로만 이루어져 있습니다 $(1\le i\le N)$.
+- $1\le \mathrm{len}(S_i)\le 10\ (1\le i\le N)$
 
 ## 출력
 
-가능한 구간의 개수를 출력하세요.
+조건을 만족하는 쌍 $(L,R)$의 개수를 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -45,6 +55,14 @@ kaeru pyoko pyoko mi pyoko pyoko awasete pyoko pyoko mu pyoko pyoko
 5
 ```
 
+다음 다섯 구간이 $5$-$7$-$5$입니다.
+
+- `pyoko / pyoko mi / pyoko` $(L=2,R=5)$
+- `pyoko / mi pyoko / pyoko` $(L=3,R=6)$
+- `pyoko / awasete / pyoko` $(L=6,R=8)$
+- `pyoko / pyoko mu / pyoko` $(L=8,R=11)$
+- `pyoko / mu pyoko / pyoko` $(L=9,R=12)$
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -60,6 +78,13 @@ y u k i c o d e r
 ```text
 4
 ```
+
+다음 네 구간이 $1$-$2$-$3$입니다.
+
+- `y / u k / i c o`
+- `u / k i / c o d`
+- `k / i c / o d e`
+- `i / c o / d e r`
 
 ### 예제 3 {file=""}
 
