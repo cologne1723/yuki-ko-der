@@ -6,25 +6,48 @@ problemId: 6368
 sourceTitle: "Permutation and Popcount"
 sourceHtmlSha256: "f184f61f41434347f404b27932e53b048feacf5460a824dd1a12e6b9617cfffe"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Permutation and Popcount"
 ---
 ## 문제
 
-$\operatorname{popcount}(n)$을 이진 표현에서 1의 개수라 합니다. 양의 정수열 $A$에 대해 $f(A)$를 $\operatorname{popcount}(A_iA_j)$가 짝수인 순서쌍 $(i,j)$의 개수로 정의합니다.
+$\mathrm{popcount}(n)$은 $n$을 이진수로 나타냈을 때 $1$의 개수입니다. 예를 들어 $\mathrm{popcount}(11)=3$이고 $\mathrm{popcount}(64)=1$입니다.
 
-$1,\ldots,N$을 두 수열 $X,Y$로 나누어 $f(X)-f(Y)=M$이 되도록 구성하세요. 불가능하면 그 사실을 보고하세요.
+양의 정수 수열 $A=(A_1,A_2,\dots,A_K)$에 대해 $f(A)$는 $1\le i,j\le K$이고 $\mathrm{popcount}(A_i\times A_j)\equiv 0\pmod 2$인 순서쌍 $(i,j)$의 개수입니다.
+
+다음 조건을 모두 만족하는 두 양의 정수 수열 $X=(X_1,X_2,\dots,X_P)$와 $Y=(Y_1,Y_2,\dots,Y_Q)$를 구성하세요. 그런 두 수열이 없으면 그 사실을 보고하세요.
+
+- $X,Y$는 $(1,2,3,\dots,N)$을 둘로 나눈 수열입니다. 즉, 다음 조건을 모두 만족해야 합니다.
+  - $0\le P,Q$
+  - $P+Q=N$
+  - $1\le X_i\le N$
+  - $1\le Y_j\le N$
+  - $i\ne j$이면 $X_i\ne X_j$입니다.
+  - $i\ne j$이면 $Y_i\ne Y_j$입니다.
+  - 모든 $i,j$에 대해 $X_i\ne Y_j$입니다.
+- $f(X)-f(Y)=M$입니다.
 
 ## 입력
 
-$N,M$이 주어집니다.
+```text
+$N\ M$
+```
 
-- $2\leq N\leq300$
-- $0\leq M\leq N^2$
+## 제한
+
+- 모든 입력값은 정수입니다.
+- $2\le N\le 300$
+- $0\le M\le N^2$
 
 ## 출력
 
-조건을 만족하는 두 수열을 출력하세요. 불가능하면 `-1`을 출력하세요.
+조건을 만족하는 두 수열이 없으면 $-1$을 출력하세요. 있으면 다음 형식으로 답을 하나 출력하세요. 답이 여러 개이면 어느 것을 출력해도 됩니다.
+
+```text
+$P\ Q$
+$X_1\ X_2\ \dots\ X_P$
+$Y_1\ Y_2\ \dots\ Y_Q$
+```
 
 ## 예제
 
@@ -44,6 +67,8 @@ $N,M$이 주어집니다.
 3 4
 ```
 
+$f(1,2,5)=4$이고 $f(3,4)=3$이므로 $f(X)-f(Y)=1$입니다. 다른 조건도 모두 만족하므로 이 출력은 정답입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -57,6 +82,8 @@ $N,M$이 주어집니다.
 ```text
 -1
 ```
+
+조건을 만족하는 두 수열이 없으므로 $-1$을 출력합니다.
 
 ### 예제 3 {file=""}
 

@@ -6,24 +6,27 @@ problemId: 6401
 sourceTitle: "Input Constant is Good"
 sourceHtmlSha256: "c18b7497db89e356e866ae1966c7c0af8a63a346acd8d9af0cba145a18405e06"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Input Constant is Good"
 ---
 ## 문제
 
-PCT군은 입력이 $A$개 주어지는 문제를 풀고 있습니다. 입력 개수가 $B$개 이하이면 기뻐하고, 그렇지 않으면 슬퍼합니다.
+PCT군은 입력이 $A$개 주어지는 문제를 풀고 있습니다. PCT군은 입력의 개수가 적을수록 좋다고 생각합니다. 구체적으로, 입력이 $B$개 이하이면 기뻐하고 그보다 많으면 슬퍼합니다.
 
-PCT군이 기뻐하는지 판정하세요.
+PCT군이 기뻐할지 슬퍼할지 판정하세요.
 
 ## 입력
 
-$A,B$가 주어집니다.
+```text
+$A\ B$
+```
 
-- $1\leq A,B\leq1000$
+- 모든 입력값은 정수입니다.
+- $1\le A,B\le 1\,000$
 
 ## 출력
 
-기뻐하면 `Yes`, 슬퍼하면 `No`를 출력하세요.
+PCT군이 기뻐하면 `Yes`, 슬퍼하면 `No`를 출력하세요.
 
 ## 예제
 
@@ -41,6 +44,8 @@ $A,B$가 주어집니다.
 Yes
 ```
 
+PCT군이 푸는 문제에는 입력이 $3$개 주어집니다. 입력이 $5$개 이하이면 기뻐하므로 `Yes`를 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -54,3 +59,5 @@ Yes
 ```text
 No
 ```
+
+이 경우 PCT군은 입력이 $1$개인 문제에서만 기뻐하는 모양입니다.

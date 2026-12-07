@@ -6,30 +6,33 @@ problemId: 6444
 sourceTitle: "く2"
 sourceHtmlSha256: "3f1e8c2ee314dc9e14600c13afececc432bd3c1dfe7044d4f0c37dce295ce04f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "く2"
 ---
 ## 문제
 
-오른쪽 아래로 무한히 펼쳐진 격자에서 $(i,j)$ 칸의 수를 $A_{i,j}$라 합니다. 처음에는 $K\mathbin{\mathrm{and}}i=i$를 만족하는 음이 아닌 $i$에 대해 $A_{0,i}=1$이고 나머지는 0입니다.
+아래쪽과 오른쪽으로 무한히 이어지는 이차원 격자가 있습니다. 행과 열의 번호는 $0$부터 시작하며, 위에서 $i$번째 행과 왼쪽에서 $j$번째 열이 만나는 칸을 $(i,j)$라고 합니다. 각 칸 $(i,j)$에는 음이 아닌 정수 $A_{i,j}$가 하나 쓰여 있습니다.
 
-다음 작업을 $N$번 동시에 수행합니다.
-\[
-A_{i,j}\leftarrow A_{i,j}\mathbin{\mathrm{xor}}A_{i-1,j}\mathbin{\mathrm{xor}}A_{i,j-1}
-\]
-경계 밖의 값은 0입니다.
+처음에는 $K\ \mathrm{and}\ i=i$인 음이 아닌 정수 $i$에 대해 $A_{0,i}=1$이고, 나머지 모든 칸에서는 $A_{p,q}=0$입니다.
 
-$N$번 후 1이 쓰인 칸의 수를 $998244353$으로 나눈 나머지를 구하세요.
+다음 연산을 $N$번 반복합니다. 한 번의 연산에서 모든 칸을 동시에 갱신합니다. 각 칸의 새 값은 갱신 전 그 칸, 바로 위 칸, 바로 왼쪽 칸의 값을 차례로 XOR한 값입니다. 즉, 각 $A_{i,j}$를 $A_{i,j}\ \mathrm{xor}\ A_{i-1,j}\ \mathrm{xor}\ A_{i,j-1}$로 바꿉니다. 이때 $A_{-1,i}=A_{i,-1}=0$으로 둡니다.
+
+$N$번 연산한 뒤 $1$이 쓰인 칸의 수를 $998\,244\,353$으로 나눈 나머지를 구하세요. 여기서 $\mathrm{and}$는 비트 단위 논리곱이고 $\mathrm{xor}$는 비트 단위 배타적 논리합입니다.
 
 ## 입력
 
-$N,K$가 주어집니다.
+```text
+$N\ K$
+```
 
-- $0\leq N,K\leq10^{18}$
+## 제한
+
+- 모든 입력값은 정수입니다.
+- $0\le N,K\le 10^{18}$
 
 ## 출력
 
-답을 출력하세요.
+$N$번 연산한 뒤 $1$이 쓰인 칸의 수를 $998\,244\,353$으로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -47,6 +50,22 @@ $N,K$가 주어집니다.
 3
 ```
 
+$N=1$, $K=0$일 때 홀수가 쓰인 칸은 $(0,0)$, $(0,1)$, $(1,0)$의 세 개입니다. 표에는 $3\times3$칸만 표시했지만 실제 격자는 무한히 이어집니다.
+
+초기 상태
+
+<table><tbody><tr><th>$1$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
+$1$회 연산 후
+
+<table><tbody><tr><th>$1$</th><th>$1$</th><th>$0$</th></tr>
+<tr><th>$1$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -60,6 +79,22 @@ $N,K$가 주어집니다.
 ```text
 4
 ```
+
+$N=1$, $K=1$일 때 홀수가 쓰인 칸은 $(0,0)$, $(0,2)$, $(1,0)$, $(1,1)$의 네 개입니다. 표에는 $3\times3$칸만 표시했지만 실제 격자는 무한히 이어집니다.
+
+초기 상태
+
+<table><tbody><tr><th>$1$</th><th>$1$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
+$1$회 연산 후
+
+<table><tbody><tr><th>$1$</th><th>$0$</th><th>$1$</th></tr>
+<tr><th>$1$</th><th>$1$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
 
 ### 예제 3 {file=""}
 
@@ -75,6 +110,40 @@ $N,K$가 주어집니다.
 9
 ```
 
+$N=3$, $K=0$일 때 격자는 다음과 같이 변합니다.
+
+초기 상태
+
+<table><tbody><tr><th>$1$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
+$1$회 연산 후
+
+<table><tbody><tr><th>$1$</th><th>$1$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$1$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
+$2$회 연산 후
+
+<table><tbody><tr><th>$1$</th><th>$0$</th><th>$1$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$1$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
+$3$회 연산 후
+
+<table><tbody><tr><th>$1$</th><th>$1$</th><th>$1$</th><th>$1$</th></tr>
+<tr><th>$1$</th><th>$0$</th><th>$1$</th><th>$0$</th></tr>
+<tr><th>$1$</th><th>$1$</th><th>$0$</th><th>$0$</th></tr>
+<tr><th>$1$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr>
+</tbody></table>
+
 ### 예제 4 {file=""}
 
 #### 입력
@@ -88,3 +157,5 @@ $N,K$가 주어집니다.
 ```text
 180846079
 ```
+
+$998\,244\,353$으로 나눈 나머지를 출력하세요.

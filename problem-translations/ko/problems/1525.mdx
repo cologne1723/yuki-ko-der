@@ -6,26 +6,31 @@ problemId: 6102
 sourceTitle: "Meximum Sum"
 sourceHtmlSha256: "5700c96ce181458f3e2da70ff8d98b06eb68cffa4762cd3fa4c272f2a1eb0d0f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Meximum Sum"
 ---
 ## 문제
 
-$\{0,1,\ldots,N-1\}$의 순열 $A$가 주어집니다. 모든 연속 부분 배열에 대한 mex의 합
-\[
-\sum_{l=1}^{N}\sum_{r=l}^{N}\operatorname{mex}(A_l,\ldots,A_r)
-\]
-을 구하세요. mex는 집합에 포함되지 않은 가장 작은 음이 아닌 정수입니다.
+집합 $\{0,1,\dots,N-1\}$의 원소를 재배열한 순열 $A=(A_1,A_2,\dots,A_N)$이 주어집니다. $\operatorname{mex}(S)$를 $S$에 포함되지 않은 가장 작은 음이 아닌 정수라고 할 때, 다음 합을 구하세요.
+
+$\displaystyle\sum_{l=1}^{N}\sum_{r=l}^{N}\operatorname{mex}(A_l,A_{l+1},\dots,A_r)$
 
 ## 입력
 
-$N$과 순열 $A$가 주어집니다.
+```text
+$N$
+$A_1\quad A_2\quad \dots\quad A_N$
+```
 
-- $1\leq N\leq2\times10^5$
+## 제한
+
+- $1\le N\le 2\times 10^5$
+- $A$는 집합 $\{0,1,\dots,N-1\}$의 원소를 재배열한 수열입니다.
+- 모든 입력값은 정수입니다.
 
 ## 출력
 
-위 합을 출력하세요.
+$\displaystyle\sum_{l=1}^{N}\sum_{r=l}^{N}\operatorname{mex}(A_l,A_{l+1},\dots,A_r)$을 한 줄에 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -43,6 +48,12 @@ $N$과 순열 $A$가 주어집니다.
 ```text
 5
 ```
+
+- $l=1$이면 $\operatorname{mex}(0)+\operatorname{mex}(0,2)+\operatorname{mex}(0,2,1)=5$입니다.
+- $l=2$이면 $\operatorname{mex}(2)+\operatorname{mex}(2,1)=0$입니다.
+- $l=3$이면 $\operatorname{mex}(1)=0$입니다.
+
+따라서 답은 $5+0+0=5$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
