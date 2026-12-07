@@ -6,21 +6,41 @@ problemId: 6100
 sourceTitle: "Segment Function"
 sourceHtmlSha256: "521b6ed4df0930081e991c64cfddf26262e085ccfc776e56e9a21217946be3b6"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Segment Function"
 ---
 
-## 문제
+## 문제 설명
 
-정수 `x`를 앞에 불필요한 0 없이 7세그먼트로 표시할 때 켜지는 세그먼트 수를 `f(x)`라 합니다. 정수 `P`를 `f(P)`로 바꾸는 연산을 `N`번 수행한 뒤 최종 `P`를 구하세요.
+> 정수 $x$를 앞에 불필요한 $0$ 없이 $7$세그먼트 표시기에 나타낼 때 켜지는 세그먼트 수를 $f(x)$라고 합시다. 정수 $P$와 음이 아닌 정수 $N$이 주어집니다. $P$를 $f(P)$로 바꾸는 연산을 $N$번 수행하면 마지막에 $P$는 얼마가 될까요?
+
+좀 더 엄밀하게 설명하겠습니다. 정수 $x$에 대해 함수 $f(x)$를 다음과 같이 정의합니다.
+
+$\begin{equation} f(x)= \left \{ \begin{array}{l} 6\ (x=0)\\ 2\ (x=1)\\ 5\ (x=2)\\ 5\ (x=3)\\ 4\ (x=4)\\ 5\ (x=5)\\ 6\ (x=6)\\ 4\ (x=7)\\ 7\ (x=8)\\ 6\ (x=9)\\ f(floor(\frac{x}{10}))+f(x\ mod\ 10)\ (10\leq x)\\ 1+f(-x)\ (x< 0) \end{array} \right. \end{equation}$
+
+여기서 $\operatorname{floor}(n)$은 $n$ 이하의 가장 큰 정수이고, $m\bmod n$은 $m$을 $n$으로 나눈 나머지입니다.
+
+수열 $A$를 다음과 같이 정의합니다.
+
+$\begin{equation} \left\{ \begin{array}{l} A_0=P\\ A_i=f(A_{i-1})\ (0< i)\\ \end{array} \right. \end{equation}$
+
+정수 $P$와 음이 아닌 정수 $N$이 주어질 때 $A_N$을 구하세요.
 
 ## 입력
 
-`P N`이 주어집니다.
+```text
+$P\ N$
+```
+
+## 제한
+
+- $-10^{200\,000} \le P \le 10^{200\,000}$
+- $0 \le N \le 10^{200\,000}$
+- 모든 입력값은 정수입니다.
 
 ## 출력
 
-최종 값을 출력하세요.
+$A_N$을 한 줄에 출력하세요. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -38,7 +58,7 @@ title: "Segment Function"
 7
 ```
 
-$A_0=12,\ A_1=f(A_0)=f(12)=f(floor(12/10))+f(12\ mod\ 10)=f(1)+f(2)=2+5=7$입니다.
+$A_0=12,\ A_1=f(A_0)=f(12)=f(\operatorname{floor}(12/10))+f(12\bmod 10)=f(1)+f(2)=2+5=7$입니다.
 
 ### 예제 2 {file=""}
 

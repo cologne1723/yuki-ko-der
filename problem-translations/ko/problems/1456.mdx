@@ -6,23 +6,32 @@ problemId: 6083
 sourceTitle: "Range Xor"
 sourceHtmlSha256: "df7f3963f9be5f9636134d560f777a3b14c15fbba169fa24fdd8949f72ec551d"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Range Xor"
 ---
 
-## 문제
+## 문제 설명
 
-수열의 어떤 연속 구간 `[i,j]`에 대해 `A_i XOR ... XOR A_j=K`가 되는 구간이 존재하는지 판정하세요.
+정수 $K$와 길이가 $N$인 정수 수열 $A$가 주어집니다. $1 \le i \le j \le N$인 쌍 $(i,j)$ 중 $A_i\oplus A_{i+1}\oplus\cdots\oplus A_j=K$를 만족하는 쌍이 있는지 판정하세요.
+
+여기서 $X\oplus Y$는 $X$와 $Y$의 비트 단위 배타적 논리합을 나타냅니다.
 
 ## 입력
 
-`N K`와 수열 `A`가 주어집니다.
+```text
+$N\ K$
+$A_1\ A_2\ \ldots\ A_N$
+```
 
-`1\le N\le10^5`, `0\le A_i,K\le10^9`입니다.
+## 제한
+
+- 모든 입력값은 정수입니다.
+- $1 \le N \le 10^5$
+- $0 \le A_i,K \le 10^9$
 
 ## 출력
 
-존재하면 `Yes`, 아니면 `No`를 출력하세요.
+조건을 만족하는 쌍이 있으면 `Yes`, 없으면 `No`를 출력하세요. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -40,6 +49,8 @@ title: "Range Xor"
 ```text
 Yes
 ```
+
+$i=2,j=4$일 때 $2\oplus 8\oplus 1=K=11$이므로 답은 `Yes`입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

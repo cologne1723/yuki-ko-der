@@ -6,23 +6,36 @@ problemId: 6081
 sourceTitle: "Greedy MtSaka"
 sourceHtmlSha256: "bdbe226caa4a60fda2434d7ed1b5c2658c7d97efe9c02824969bbd162e6482a7"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Greedy MtSaka"
 ---
 
-## 문제
+## 문제 설명
 
-반시계 방향으로 주어진 볼록 다각형의 내부 넓이의 2배를 구하세요.
+MtSaka군은 지금 영토 다툼을 벌이고 있습니다. 그 과정에서 점 $N$개를 점령했습니다. 그는 이 점들을 이어 만든 $N$각형의 내부를 지배합니다.
+
+점 $N$개의 좌표가 모두 주어집니다. MtSaka군이 지배하는 땅의 넓이의 두 배를 구하세요. 답은 항상 정수입니다. 점들은 반시계 방향으로 주어지며 입력 순서대로 이으면 볼록 다각형이 됩니다.
 
 ## 입력
 
-정점 수 `N`과 각 정점 좌표가 주어집니다.
+```text
+$N$
+$X_1\ Y_1$
+$X_2\ Y_2$
+$\vdots$
+$X_N\ Y_N$
+```
 
-`3\le N\le30`, 좌표는 `-10000` 이상 `10000` 이하입니다.
+## 제한
+
+- $3 \le N \le 30$
+- $-10\,000 \le X_i,Y_i \le 10\,000 \ (1 \le i \le N)$
+- 모든 입력값은 정수입니다.
+- 입력은 문제 설명의 조건을 만족합니다.
 
 ## 출력
 
-다각형 넓이의 2배를 출력하세요.
+MtSaka군이 지배하는 $N$각형의 넓이의 두 배를 양의 정수 하나로 한 줄에 출력하세요. 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -42,6 +55,8 @@ title: "Greedy MtSaka"
 ```text
 1
 ```
+
+너무 좁지 않나요?
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -83,3 +98,5 @@ title: "Greedy MtSaka"
 ```text
 72
 ```
+
+복잡한 모양이네요...
