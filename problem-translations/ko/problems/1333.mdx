@@ -6,29 +6,38 @@ problemId: 5436
 sourceTitle: "Squared Sum"
 sourceHtmlSha256: "c593b15512a3e96cce9d2616f0bb0e80709367c1eb3e07d6c987831a35e1e9a2"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Squared Sum"
 ---
 
-## 문제
+## 문제 설명
 
-`N`개 정점의 가중치 트리가 주어집니다. 간선 `i`는 `u_i`,`v_i`를 잇고 길이는 `w_i`입니다. `d(x,y)`를 두 정점의 최단 거리라 할 때 다음 값을 구하세요.
+정점이 $N$개인 트리가 주어집니다. $i$번째 간선은 정점 $u_i$와 $v_i$를 양방향으로 연결하며 길이는 $w_i$입니다.
 
-\[
-\sum_{i=1}^{N-1}\sum_{j=i+1}^{N}d(i,j)^2
-\]
-
-답을 `10^9+7`로 나눈 나머지를 출력하세요.
+$d(x,y)$를 정점 $x$와 $y$ 사이의 최단 거리라고 할 때, $\displaystyle\sum_{i=1}^{N-1}\sum_{j=i+1}^{N}d(i,j)^2$을 구하세요. 이 값은 매우 클 수 있으므로 $10^9+7$로 나눈 나머지를 출력하세요.
 
 ## 입력
 
-`N`과 `N-1`개 간선 `u_i v_i w_i`가 주어집니다.
+```text
+$N$
+$u_1\ v_1\ w_1$
+$u_2\ v_2\ w_2$
+$\vdots$
+$u_{N-1}\ v_{N-1}\ w_{N-1}$
+```
 
-`1\le N\le2\times10^5`, `1\le w_i\le10^9`이고 입력 그래프는 트리입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le 2\times 10^5$
+- $1\le u_i,v_i\le N$
+- $u_i\ne v_i$
+- $1\le w_i\le 10^9$
+- 주어지는 그래프는 트리입니다.
 
 ## 출력
 
-위 값을 `10^9+7`로 나눈 나머지를 출력하세요.
+$\displaystyle\sum_{i=1}^{N-1}\sum_{j=i+1}^{N}d(i,j)^2$을 $10^9+7$로 나눈 나머지를 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -47,6 +56,8 @@ title: "Squared Sum"
 ```text
 14
 ```
+
+$1^2+2^2+3^2=14$입니다.
 
 ### 예제 2 {file="example2.txt"}
 
@@ -84,3 +95,5 @@ title: "Squared Sum"
 ```text
 219459352
 ```
+
+$10^9+7$로 나눈 나머지를 출력하세요.
