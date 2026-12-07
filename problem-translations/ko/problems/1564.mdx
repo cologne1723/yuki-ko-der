@@ -6,23 +6,31 @@ problemId: 6336
 sourceTitle: "Sum of Products of Pairs"
 sourceHtmlSha256: "e0a9c86974cadea567a7453824a5a3903baf830ed69dc250b76ad60fad79850f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sum of Products of Pairs"
 ---
 ## 문제
 
-$2N$개의 양의 정수 수열 $A$를 원하는 순서로 한 번 재배열해 $B$를 만들 때, $\sum_{k=1}^{N}B_{2k-1}B_{2k}$의 최댓값을 구하세요.
+양의 정수 $2N$개로 이루어진 수열 $A$가 주어집니다. 이 수열을 $A=\{A_1,A_2,\cdots,A_{2N}\}$로 나타냅니다.
+
+$A$를 원하는 순서로 한 번 재배열해 수열 $B$를 만듭니다. 이때 $\displaystyle\sum_{k=1}^{N}B_{2k-1}B_{2k}$의 최댓값을 구하세요.
 
 ## 입력
 
-$N$과 $A_1,\ldots,A_{2N}$이 주어집니다.
+```text
+$N$
+$A_1\ A_2\ A_3\ \cdots\ A_{2N}$
+```
 
-- $1\leq N\leq10^5$
-- $1\leq A_i\leq10^5$
+## 제한
+
+- 모든 입력은 정수입니다.
+- $1\le N\le 10^5$
+- $1\le A_i\le 10^5$
 
 ## 출력
 
-위 합의 최댓값을 출력하세요.
+$\displaystyle\sum_{k=1}^{N}B_{2k-1}B_{2k}$의 최댓값을 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -41,6 +49,8 @@ $N$과 $A_1,\ldots,A_{2N}$이 주어집니다.
 38
 ```
 
+예를 들어 $B = \{A_1,\ A_3,\ A_2,\ A_4,\ A_5,\ A_6\}$으로 두면 $\displaystyle\sum_{k=1}^{N}B_{2k-1}B_{2k}=5\times4+3\times2+4\times3=38$입니다. 이보다 큰 값을 얻을 수 있는 배열 순서가 없으므로 $38$을 출력합니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -55,6 +65,8 @@ $N$과 $A_1,\ldots,A_{2N}$이 주어집니다.
 ```text
 4
 ```
+
+최댓값은 $2\times2=4$입니다.
 
 ### 예제 3 {file="01_sample_03.txt"}
 
