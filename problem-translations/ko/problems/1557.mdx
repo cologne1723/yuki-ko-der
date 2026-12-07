@@ -6,27 +6,35 @@ problemId: 6279
 sourceTitle: "Binary Variable"
 sourceHtmlSha256: "9fe09ac30ed0024db07684f0fd0a87a2dc03909f92b56f0b511b722c00b1542b"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Binary Variable"
 ---
 ## 문제
 
-각각 0 또는 1인 이진 변수 $B_1,\ldots,B_N$이 있습니다. 다음 조건을 만족할 때 $S=\sum B_k$의 최댓값을 구하세요.
-\[
-\sum_{i=1}^{M}\prod_{j=L_i}^{R_i}B_j=0
-\]
+정수 $0$과 $1$ 중 하나를 값으로 갖는 변수를 이진 변수라고 합니다. 양의 정수 $N,M$과 양의 정수로 이루어진 순서쌍 $M$개가 주어집니다. $i$번째 쌍은 $(L_i,R_i)$입니다.
+
+이진 변수 $N$개 $B_1,B_2,\dots,B_N$이 $\displaystyle\sum_{i=1}^{M}\prod_{j=L_i}^{R_i}B_j=0$을 만족할 때, $\displaystyle S=\sum_{k=1}^{N}B_k$가 가질 수 있는 최댓값을 구하세요.
 
 ## 입력
 
-$N,M$과 구간 $[L_i,R_i]$가 주어집니다.
+```text
+$N\ M$
+$L_1\ R_1$
+$\ \vdots\quad\vdots$
+$L_M\ R_M$
+```
 
-- $1\leq N\leq10^9$
-- $1\leq M\leq2\times10^5$
-- $1\leq L_i\leq R_i\leq N$
+## 제한
+
+- 모든 입력은 정수입니다.
+- $1\le N\le 10^9$
+- $1\le M\le 2\times 10^5$
+- $1\le L_i\le R_i\le N\quad(1\le i\le M)$
+- $i\ne j$이면 $(L_i,R_i)\ne(L_j,R_j)$입니다.
 
 ## 출력
 
-$S$의 최댓값을 출력하세요.
+$S$가 가질 수 있는 최댓값을 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -46,6 +54,8 @@ $S$의 최댓값을 출력하세요.
 4
 ```
 
+$(B_1,B_2,B_3,B_4,B_5)=(1,1,0,1,1)$로 두면 조건을 만족합니다. 이때 $S=4$이고 이보다 더 크게 만들 수 없으므로 $4$를 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -63,6 +73,8 @@ $S$의 최댓값을 출력하세요.
 ```text
 1
 ```
+
+$L_i=R_i$일 수도 있습니다.
 
 ### 예제 3 {file=""}
 
