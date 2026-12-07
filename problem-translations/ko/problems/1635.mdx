@@ -6,26 +6,35 @@ problemId: 6623
 sourceTitle: "Let’s Sort Integers!!"
 sourceHtmlSha256: "36e89a4b2895dc0d029f2e1e2d0baa6d754d3493f751ecba56592cae3dc90d56"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Let’s Sort Integers!!"
 ---
 
-`1,2,...,N`을 재배열한 순열 `P` 중 다음 조건을 만족하는 것이 존재하는지 판정하고, 존재하면 하나 구성하세요.
+## 문제 설명
 
-$\lvert P_1-P_2\rvert + \lvert P_2-P_3\rvert + \cdots + \lvert P_{N-1}-P_N\rvert = K$
+양의 정수 $N$과 $K$가 주어집니다. $1,2,\ldots,N$을 재배열한 순열 $P$ 중 다음 조건을 만족하는 것이 있는지 판정하고, 있다면 하나를 구하세요.
+
+- $|P_1-P_2|+|P_2-P_3|+\cdots+|P_{N-1}-P_N|=K$
 
 ## 입력
 
-`N K`가 주어집니다.
+```text
+$N\ K$
+```
 
-## 제약
+## 제한
 
-- `2 <= N <= 10^6`
-- `1 <= K <= 10^18`
+- $2\le N\le 10^6$
+- $1\le K\le 10^{18}$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-조건을 만족하는 순열이 없으면 `-1`을 출력하세요. 존재하면 순열 `P_1 P_2 ... P_N`을 출력하세요.
+조건을 만족하는 순열이 없으면 $-1$을 출력하세요. 있으면 그중 하나를 다음 형식으로 출력하세요.
+
+```text
+$P_1\ P_2\ \ldots\ P_N$
+```
 
 ## 예제
 
@@ -43,6 +52,8 @@ $\lvert P_1-P_2\rvert + \lvert P_2-P_3\rvert + \cdots + \lvert P_{N-1}-P_N\rvert
 2 1 4 3
 ```
 
+$|2-1|+|1-4|+|4-3|=5$이므로 조건을 만족합니다. `1 4 3 2`와 `4 2 3 1`도 조건을 만족합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -57,6 +68,8 @@ $\lvert P_1-P_2\rvert + \lvert P_2-P_3\rvert + \cdots + \lvert P_{N-1}-P_N\rvert
 1 2
 ```
 
+$|1-2|=1$이므로 조건을 만족합니다. `2 1`도 조건을 만족합니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -70,3 +83,5 @@ $\lvert P_1-P_2\rvert + \lvert P_2-P_3\rvert + \cdots + \lvert P_{N-1}-P_N\rvert
 ```text
 -1
 ```
+
+조건을 만족하는 순열 $P$가 없습니다.
