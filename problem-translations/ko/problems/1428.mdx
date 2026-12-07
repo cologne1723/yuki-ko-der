@@ -6,21 +6,35 @@ problemId: 5098
 sourceTitle: "PeRmutation Question"
 sourceHtmlSha256: "342c4728b638ceb2ed2d028366323ef517e147592e959acf269ced3e819cbaad"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "PeRmutation Question"
 ---
 
-## 문제
+## 문제 설명
 
-순열 `P`가 주어집니다. 어떤 순열 `R`이 존재하여 `P_{R_i}=R_{Q_i}`이고 `R`의 inversion 수가 짝수가 되도록 하는 순열 `Q`의 개수를 `10^9+7`로 나눈 나머지를 구하세요.
+$1, 2, \ldots, N$의 순열 $P$가 주어집니다. 다음 두 조건을 모두 만족하는 $1, 2, \ldots, N$의 순열 $R$이 존재하도록 하는 $1, 2, \ldots, N$의 순열 $Q$는 몇 개일까요?
+
+- 모든 $i=1,2,\ldots,N$에 대해 $P_{R_i}=R_{Q_i}$입니다.
+- $R$의 역전 수는 짝수입니다. 역전 수는 $i<j$이면서 $R_i>R_j$인 쌍 $(i,j)$의 개수입니다.
+
+답이 매우 클 수 있으므로 $10^9+7$로 나눈 나머지를 구하세요.
 
 ## 입력
 
-순열 `P`가 주어집니다.
+```text
+$N$
+$P_1\ P_2\ \ldots\ P_N$
+```
+
+## 제한
+
+- 모든 입력값은 정수입니다.
+- $1 \le N \le 10^5$
+- $P_1,P_2,\ldots,P_N$은 $1,2,\ldots,N$의 순열입니다.
 
 ## 출력
 
-조건을 만족하는 `Q`의 개수를 출력하세요.
+조건을 만족하는 순열 $Q$의 개수를 $10^9+7$로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -38,6 +52,8 @@ title: "PeRmutation Question"
 ```text
 3
 ```
+
+예를 들어 $Q=(4,3,2,1)$일 때 $R=(3,1,2,4)$로 두면 두 조건을 모두 만족합니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
