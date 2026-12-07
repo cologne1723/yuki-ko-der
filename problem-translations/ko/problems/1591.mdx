@@ -6,20 +6,27 @@ problemId: 6413
 sourceTitle: "Two Digits"
 sourceHtmlSha256: "cd4cf78ac971b8abe69d17980232454d3b425f809bc66d7d87ae903a689f581f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Two Digits"
 ---
-## 문제
+## 문제 설명
 
-정수 $N$이 십진법으로 두 자리 수인지 판정하세요.
+정수 $N$을 십진법으로 나타냈을 때 두 자리인지 판정하세요.
 
 ## 입력
 
-$1\leq N\leq999$인 정수 $N$이 주어집니다.
+```text
+$N$
+```
+
+## 제한
+
+- $1\le N\le 999$
+- $N$은 정수입니다.
 
 ## 출력
 
-두 자리 수이면 `Yes`, 아니면 `No`를 출력하세요.
+$N$이 두 자리 수이면 `Yes`, 아니면 `No`를 출력하세요.
 
 ## 예제
 
@@ -37,6 +44,8 @@ $1\leq N\leq999$인 정수 $N$이 주어집니다.
 Yes
 ```
 
+$17$은 두 자리 수이므로 `Yes`를 출력합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -51,6 +60,8 @@ Yes
 No
 ```
 
+$368$은 세 자리 수이므로 `No`를 출력합니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -64,3 +75,5 @@ No
 ```text
 No
 ```
+
+$9$는 한 자리 수이므로 `No`를 출력합니다.
