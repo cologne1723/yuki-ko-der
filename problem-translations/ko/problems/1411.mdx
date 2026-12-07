@@ -6,21 +6,35 @@ problemId: 5606
 sourceTitle: "Hundreds of Conditions Sequences"
 sourceHtmlSha256: "1c52369975529e091aab47280b7d36b281ea6f7b187a5527d4db228f0d39c9ea"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Hundreds of Conditions Sequences"
 ---
 
-## 문제
+## 문제 설명
 
-양의 정수 수열 `A`가 주어집니다. 각 `k`에 대해 `A_k`를 제거한 수열 `B`를 만듭니다. `0\le C_i<B_i`인 수열 `C` 중 어떤 `i,j`에 대해 $\lvert C_i-C_j\rvert$가 `gcd(B_i,B_j)`의 배수가 아닌 수의 개수를 `10^9+7`로 나눈 나머지를 구하세요.
+양의 정수 $N$과 길이가 $N$인 양의 정수열 $A_1,A_2,\ldots,A_N$이 주어집니다. 각 $k$ $(1\le k\le N)$에 대해 다음 문제를 푸세요.
+
+수열 $A$에서 $k$번째 원소 $A_k$를 제거한 수열을 $B_1,B_2,\ldots,B_{N-1}$이라고 합니다. 다음 두 조건을 모두 만족하는 길이 $N-1$의 음이 아닌 정수열 $C_1,C_2,\ldots,C_{N-1}$의 개수를 $1\,000\,000\,007$로 나눈 나머지를 구하세요.
+
+- 모든 $i$ $(1\le i\le N-1)$에 대해 $0\le C_i<B_i$입니다.
+- $\lvert C_i-C_j\rvert$가 $\gcd(B_i,B_j)$의 배수가 아닌 인덱스 쌍 $(i,j)$가 적어도 하나 존재합니다.
 
 ## 입력
 
-`N`과 `A_1,...,A_N`이 주어집니다.
+```text
+$N$
+$A_1\ A_2\ \ldots\ A_N$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $3\le N\le 10^5$
+- $1\le A_i\le 10^6$
 
 ## 출력
 
-각 `k=1,...,N`에 대한 답을 출력하세요.
+$N$개의 줄을 출력하세요. $i$번째 줄에는 $k=i$일 때의 답을 출력하고 줄을 바꾸세요.
 
 ## 예제
 
@@ -42,6 +56,8 @@ title: "Hundreds of Conditions Sequences"
 191100
 249600
 ```
+
+예를 들어 $k=1$일 때 $C_1=5$, $C_2=15$, $C_3=12$, $C_4=8$인 수열은 두 조건을 모두 만족합니다.
 
 ### 예제 2 {file=""}
 

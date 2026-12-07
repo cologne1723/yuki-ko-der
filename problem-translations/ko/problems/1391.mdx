@@ -6,27 +6,41 @@ problemId: 5481
 sourceTitle: "±1 Abs Sum"
 sourceHtmlSha256: "404cfbc69760ac9cd728337152f6f2eb1e8e11d5ad007193dd09093633d85bd8"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "±1 Abs Sum"
 ---
 
-## 문제
+## 문제 설명
 
-오름차순 정수 수열 `A`와 정수 `N,K`가 주어집니다. $\lvert B_i\rvert=1$이고 `B_i=1`인 항이 정확히 `K`개인 모든 수열 `B`에 대해
+정수 $N,K$와 길이가 $N$인 단조 비감소 정수열 $A=(A_1,A_2,\dots,A_N)$이 주어집니다. 길이가 $N$인 정수열 $B=(B_1,B_2,\dots,B_N)$에 대해 함수 $f_B(x)$를 다음과 같이 정의합니다.
 
-\[
-f_B(x)=\sum_{i=1}^N B_i\lvert x-A_i\rvert
-\]
+$f_B(x)=\displaystyle\sum_{i=1}^{N} B_i\lvert x-A_i\rvert$
 
-를 정의합니다. `A_1\le x\le A_N`에서의 최솟값들 중 최솟값을 구하세요.
+다음 두 **조건**을 모두 만족하는 각 수열 $B$에 대해 구간 $A_1\le x\le A_N$에서 $f_B(x)$의 최솟값을 구했을 때, 그중 가장 작은 값을 구하세요.
+
+- 모든 $i$ $(1\le i\le N)$에 대해 $\lvert B_i\rvert=1$입니다.
+- $B_i=1$인 항은 정확히 $K$개입니다.
+
+($21:30$에 ‘단조 증가 정수열’을 ‘단조 비감소 정수열’로 정정했습니다.)
 
 ## 입력
 
-`N K`와 수열 `A`가 주어집니다.
+```text
+$N\ K$
+$A_1\ A_2\ \dots\ A_N$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le 2\times 10^5$
+- $0\le K\le N$
+- $-10^9\le A_i\le 10^9$ $(1\le i\le N)$
+- $A_i\le A_{i+1}$ $(1\le i\le N-1)$
 
 ## 출력
 
-답을 출력하세요.
+구한 최솟값을 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -44,6 +58,8 @@ f_B(x)=\sum_{i=1}^N B_i\lvert x-A_i\rvert
 ```text
 -27
 ```
+
+예를 들어 $B=(1,1,-1,-1)$이면 $f_B(x)$는 $x=-10$에서 최솟값 $-27$을 갖습니다. 이보다 작은 최솟값을 얻을 수 있는 $B$는 없으므로 답은 $-27$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
