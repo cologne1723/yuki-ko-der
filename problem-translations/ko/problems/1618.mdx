@@ -6,23 +6,34 @@ problemId: 6744
 sourceTitle: "Convolution?"
 sourceHtmlSha256: "b4733a4c2b3201d11960d1dbe942a23b10444c68c7098dc4842248fb6f2a8689"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Convolution?"
 ---
-## 문제
+## 문제 설명
 
-수열 $A,B$가 주어집니다. $C_k=\sum_{i+j=k}(iA_j+jB_i)$로 정의되는 길이 $2N$의 수열 $C$를 구하세요.
+길이가 각각 $N$인 두 수열 $A=(A_1,\dots,A_N),\ B=(B_1,\dots,B_N)$이 주어집니다. $\displaystyle C_k=\sum_{i+j=k}\left(i\times A_j+j\times B_i\right)$로 정의되는 길이 $2N$의 수열 $C=(C_1,\dots,C_{2N})$을 구하세요.
 
 ## 입력
 
-$N$, 수열 $A,B$가 주어집니다.
+```text
+$N$
+$A_1\ A_2\ \dots\ A_N$
+$B_1\ B_2\ \dots\ B_N$
+```
 
-- $1\leq N\leq2\times10^5$
-- $0\leq A_i,B_i\leq2\times10^5$
+## 제한
+
+- 입력은 모두 정수입니다.
+- $1\le N\le 2\times 10^5$
+- $0\le A_i,B_i\le 2\times 10^5$
 
 ## 출력
 
-$C_1,\ldots,C_{2N}$을 출력하세요.
+다음 형식으로 수열 $C$를 출력하세요.
+
+```text
+$C_1\ C_2\ \dots\ C_{2N}$
+```
 
 ## 예제
 
