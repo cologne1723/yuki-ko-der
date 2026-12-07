@@ -6,23 +6,32 @@ problemId: 5644
 sourceTitle: "Numbers of Product"
 sourceHtmlSha256: "2dd707da98b203531799b87c1fe218a4a01f9de7d816a5b8c999931ab1e93592"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Numbers of Product"
 ---
 
-## 문제
+## 문제 설명
 
-`f(X)`를 양의 정수 `A,B`에 대해 `A(A+K)(A+2K)\cdots(A+BK)=X`를 만족하는 순서쌍의 개수로 정의합니다.
+정수 $N,K,M$이 주어집니다. 양의 정수 $X$에 대해 $f(X)$를 $A(A+K)(A+2K)\cdots(A+BK)=X$를 만족하는 양의 정수의 순서쌍 $(A,B)$의 개수로 정의합니다.
 
-`1\le X\le N` 중 `f(X)=M`인 `X`의 개수를 구하세요.
+예를 들어 $K=1$일 때는 $f(12)=1$입니다. $(A,B)=(3,1)$이면 곱이 $3(3+1)=12$가 되어 조건을 만족합니다.
+
+$1\le X\le N$인 정수 중 $f(X)=M$인 것의 개수를 구하세요.
 
 ## 입력
 
-`N K M`이 주어집니다.
+```text
+$N\ K\ M$
+```
+
+## 제한
+
+- $1\le N,K,M\le 10^{18}$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-조건을 만족하는 `X`의 개수를 출력하세요.
+$1\le X\le N$이고 $f(X)=M$인 정수 $X$의 개수를 출력하세요. 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -40,6 +49,13 @@ title: "Numbers of Product"
 1
 ```
 
+범위 안에서 $f(X)\ge 1$인 정수는 $2$와 $6$입니다.
+
+- $X=2$일 때는 $(A,B)=(1,1)$만 가능하므로 $f(2)=1$입니다.
+- $X=6$일 때는 $(A,B)=(2,1),(1,2)$가 가능하므로 $f(6)=2$입니다.
+
+따라서 $f(X)=1$인 정수는 $2$ 하나뿐입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -53,3 +69,5 @@ title: "Numbers of Product"
 ```text
 0
 ```
+
+답이 $0$인 경우도 있습니다.

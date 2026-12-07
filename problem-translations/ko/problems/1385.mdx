@@ -6,27 +6,34 @@ problemId: 5870
 sourceTitle: "Simple Geometry 2"
 sourceHtmlSha256: "d2949017872dc4c53de3e0a0772b0993daffffbafb90a57f0abd7d01d168359f"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Simple Geometry 2"
 ---
 
-## 문제
+## 문제 설명
 
-단위원 위의 `N`개 점이 주어집니다. 점 `i`의 좌표는
+$xy$ 평면에서 원점 $(0,0)$을 중심으로 하는 단위원의 둘레에 $N$개의 점이 있습니다. $i$번째 점의 좌표는 $\left(\cos\frac{2\pi T_i}{L},\sin\frac{2\pi T_i}{L}\right)$입니다 ($1\le i\le N$).
 
-\[
-(\cos(2\pi T_i/L),\sin(2\pi T_i/L))
-\]
-
-입니다. 이 중 서로 다른 세 점을 균일하게 고를 때, 세 점으로 만든 삼각형 넓이의 기댓값을 구하세요.
+이 중 서로 다른 세 점을 고르되, 세 점의 각 조합이 선택될 확률은 모두 같습니다. 선택한 세 점을 이은 삼각형 넓이의 기댓값을 구하세요.
 
 ## 입력
 
-`N L`과 `T_1,...,T_N`이 주어집니다.
+```text
+$N\ L$
+$T_1\ T_2\ \ldots\ T_N$
+```
+
+## 제한
+
+- $3\le N\le 5\times 10^5$
+- $N\le L\le 10^{12}$
+- $0\le T_i\le L-1$ ($1\le i\le N$)
+- $T_i<T_{i+1}$ ($1\le i\le N-1$)
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-삼각형 넓이의 기댓값을 출력하세요.
+삼각형 넓이의 기댓값을 출력하세요. 마지막에 줄바꿈을 출력하세요. 정답과의 절대 오차 또는 상대 오차가 $10^{-9}$ 이하이면 정답으로 인정합니다.
 
 ## 예제
 
@@ -44,6 +51,8 @@ title: "Simple Geometry 2"
 ```text
 1.000000000000000
 ```
+
+세 점의 좌표는 $(1,0),(0,1),(0,-1)$입니다. 이 세 점을 이은 삼각형의 넓이는 $1$입니다.
 
 ### 예제 2 {file=""}
 
