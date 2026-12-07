@@ -6,26 +6,35 @@ problemId: 6737
 sourceTitle: "Sorting Integers (Multiple of 2^K)"
 sourceHtmlSha256: "72ba74ade586a0affea8d7e8b5130be1d17b86c97cb7bbfb65ed378ee974d8f5"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sorting Integers (Multiple of 2^K)"
 ---
 
-한 자리 양의 정수가 `N`개 있고, 정수 `i`는 `c_i`개 있습니다 (`1 <= i <= 9`). 이들을 재배열해 `N`자리 십진수 `M`으로 만들 때, `f(M)`의 최댓값을 구하세요.
+## 문제 설명
 
-여기서 `f(n)`은 양의 정수 `n`을 2로 나눌 수 있는 횟수입니다.
+양의 정수 $n$을 $2$로 나누어떨어지는 동안 계속 나눌 때, 나눌 수 있는 횟수를 $f(n)$이라고 합니다. 즉, $f(n)$을 다음과 같이 정의합니다.
+
+$\displaystyle f(n)=\begin{cases} f(n/2)+1 & (n\equiv 0\pmod 2) \\ 0 & (n\equiv 1\pmod 2) \end{cases}$
+
+한 자리 양의 정수가 $N$개 있고, 그중 숫자 $i$는 $c_i$개입니다 ($1\le i\le 9$). 이 정수들을 재배열해 이어 붙인 $N$자리 십진 정수를 $M$이라고 할 때, $f(M)$의 최댓값을 구하세요.
 
 ## 입력
 
-첫째 줄에 `N`, 둘째 줄에 `c_1, c_2, ..., c_9`가 주어집니다.
+```text
+$N$
+$c_1\ c_2\ c_3\ c_4\ c_5\ c_6\ c_7\ c_8\ c_9$
+```
 
-## 제약
+## 제한
 
-- `1 <= N <= 14`
-- `c_i >= 0`, `sum(c_i) = N`
+- $1\le N\le 14$
+- $c_i\ge 0$
+- $\displaystyle\sum_{i=1}^{9}c_i=N$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-`f(M)`의 최댓값을 출력하세요.
+$f(M)$의 최댓값을 출력하세요.
 
 ## 예제
 
@@ -44,6 +53,17 @@ title: "Sorting Integers (Multiple of 2^K)"
 3
 ```
 
+$1,2,3$이 하나씩 있으므로 가능한 $M$은 $123,\ 132,\ 213,\ 231,\ 312,\ 321$입니다.
+
+- $123=2^0\times 123$이므로 $f(123)=0$입니다.
+- $132=2^2\times 33$이므로 $f(132)=2$입니다.
+- $213=2^0\times 213$이므로 $f(213)=0$입니다.
+- $231=2^0\times 231$이므로 $f(231)=0$입니다.
+- $312=2^3\times 39$이므로 $f(312)=3$입니다.
+- $321=2^0\times 321$이므로 $f(321)=0$입니다.
+
+따라서 $M=312$일 때 $f(M)$은 최댓값 $3$을 갖습니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -59,6 +79,8 @@ title: "Sorting Integers (Multiple of 2^K)"
 16
 ```
 
+$M=65\,536=2^{16}$일 때 $f(M)$은 최댓값 $16$을 갖습니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -73,3 +95,5 @@ title: "Sorting Integers (Multiple of 2^K)"
 ```text
 0
 ```
+
+가능한 모든 $M$이 홀수입니다.
