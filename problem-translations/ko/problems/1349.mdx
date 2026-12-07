@@ -6,23 +6,44 @@ problemId: 5760
 sourceTitle: "Subset Product Queries"
 sourceHtmlSha256: "73c447a3771a4e669bc0d98d6308121e29c60500e2de293ae81cf4f18e676222"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Subset Product Queries"
 ---
 
-## 문제
+## 주의
 
-정수 수열 `A`, 양의 정수 `P`, `Q`개의 질의가 주어집니다. 각 질의 `(L_i,R_i,K_i)`에 대해 구간 `A_{L_i},...,A_{R_i}`에서 하나 이상의 원소를 골라 곱한 값의 `P`로 나눈 나머지가 `K_i`가 되도록 할 수 있는지 판정하세요.
+PyPy3에서 정답 판정을 받은 코드를 그대로 Python 3으로 제출했을 때 시간 초과가 발생했습니다. Python 사용자에게는 PyPy3으로 제출할 것을 권장합니다.
+
+## 문제 설명
+
+길이가 $N$인 정수 수열 $A_1,A_2,\ldots,A_N$과 양의 정수 $P$, 그리고 $Q$개의 질의가 주어집니다. $P$는 소수가 아닐 수도 있습니다.
+
+$i$번째 질의에서는 $A_{L_i},A_{L_i+1},\ldots,A_{R_i}$ 중 하나 이상의 원소를 골라 그 곱을 $P$로 나눈 나머지가 $K_i$가 되도록 할 수 있는지 판정하세요.
 
 ## 입력
 
-`N Q P`, 수열 `A`, 그리고 `Q`개의 질의가 주어집니다.
+```text
+$N\ Q\ P$
+$A_1\ A_2\ \ldots\ A_N$
+$L_1\ R_1\ K_1$
+$L_2\ R_2\ K_2$
+$\vdots$
+$L_Q\ R_Q\ K_Q$
+```
 
-`1\le N\le5000`, `1\le Q\le2\times10^5`, `1\le P\le5000`입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le 5\,000$
+- $1\le Q\le 2\times 10^5$
+- $1\le P\le 5\,000$
+- $0\le A_i<P$ ($1\le i\le N$)
+- $1\le L_i\le R_i\le N$ ($1\le i\le Q$)
+- $0\le K_i<P$ ($1\le i\le Q$)
 
 ## 출력
 
-각 질의에 대해 가능하면 `Yes`, 불가능하면 `No`를 출력하세요.
+$Q$개의 줄에 걸쳐 $i$번째 줄에 $i$번째 질의의 답을 출력하세요. 조건을 만족하도록 원소를 고를 수 있으면 `Yes`, 없으면 `No`를 출력하세요.
 
 ## 예제
 
@@ -43,3 +64,7 @@ title: "Subset Product Queries"
 Yes
 No
 ```
+
+첫 번째 질의에서는 $A_1\times A_2\times A_3\equiv 5\pmod{7}$이므로 `Yes`를 출력합니다.
+
+두 번째 질의에서는 $A_2,A_3,A_4$만으로 곱을 $7$로 나눈 나머지가 $3$이 되게 할 수 없으므로 `No`를 출력합니다. $A_1\times A_4\equiv 3\pmod{7}$이지만, 이 질의에서는 $A_1$을 고를 수 없습니다.

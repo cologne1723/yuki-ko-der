@@ -6,31 +6,38 @@ problemId: 5753
 sourceTitle: "Nada junior high school entrance examination 3rd day"
 sourceHtmlSha256: "3ae786ac3a32aa58e5f42519c900d79fa3c09589235ffa989fa105b9ae3f883a"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Nada junior high school entrance examination 3rd day"
 ---
 
-## 문제
+## 문제 설명
 
-정의된 함수 `f(N,M)`에 대해 다음 값을 계산합니다. 매 게임에서 앞면이 나올 확률이 현재 `Z`인 동전을 던집니다. 처음에는 `Y=Z=1`입니다.
+Nada 중학교 입학시험은 원래 이틀 동안 치르지만, 2021년에는 숨겨진 셋째 날이 있었던 모양입니다. 그날의 문제를 풀어 보세요.
 
-`i`번째 게임에서 앞면이면 `Y×(-1)^{i+1}`점을 얻고, `Z`를 `i^{M-1}/(i+1)^M×Z`로, `Y`를 `(N-i)×Y`로 바꿉니다. `N`회 후 점수 합의 기댓값을 `f(N,M)`이라 합니다.
+양의 정수 $N,M$에 대해 함수 $f(N,M)$을 다음과 같이 정의합니다. 앞면이 나올 확률이 $Z$인 동전으로 게임을 $N$번 진행합니다. 처음에는 $Y=1$, $Z=1$입니다. $i$번째 게임 $(1\le i\le N)$에서는 다음 단계를 차례로 수행합니다.
 
-`K`가 주어질 때
+1. 동전을 한 번 던집니다. 앞면이 나오면 $Y\times(-1)^{i+1}$점을 얻습니다.
+2. $Z$를 $\frac{i^{M-1}}{(i+1)^M}\times Z$로 바꿉니다.
+3. $Y$를 $(N-i)\times Y$로 바꿉니다.
 
-\[
-\sum_{a=1}^{K}\sum_{b=1}^{\infty}\frac{f(b,2a-1)}b
-\]
+얻은 점수의 총합의 기댓값을 $f(N,M)$이라고 합니다. 양의 정수 $K$가 주어질 때 $\displaystyle\sum_{a=1}^K\sum_{b=1}^{\infty}\frac{f(b,2a-1)}{b}$를 구하세요. 이 값은 유리수 $c_0,c_1,\ldots,c_{2K}$를 계수로 하는 $\displaystyle\sum_{i=0}^{2K}c_i\pi^i$로 유일하게 나타낼 수 있습니다.
 
-을 `c_0+c_1\pi+\cdots+c_{2K}\pi^{2K}`로 나타낸 계수 `c_i`를 `998244353`로 나눈 값을 출력하세요.
+각 계수는 서로소인 정수 $P$와 양의 정수 $Q$를 사용해 기약분수 $c_i=\frac{P}{Q}$로 나타낼 수 있으며, $Q$는 $998\,244\,353$으로 나누어떨어지지 않습니다. 각 $c_i$에 대해 $P\equiv Q\times R\pmod{998\,244\,353}$이고 $0\le R<998\,244\,353$인 유일한 정수 $R$을 출력하세요.
 
 ## 입력
 
-`K`가 주어집니다.
+```text
+$K$
+```
+
+## 제한
+
+- $K$는 양의 정수입니다.
+- $1\le K\le 5\times 10^4$
 
 ## 출력
 
-계수 `c_0,...,c_{2K}`를 공백으로 구분해 출력하세요.
+$c_0,c_1,\ldots,c_{2K}$를 위에서 정의한 방식으로 $998\,244\,353$에 대한 나머지로 나타내어, 차례대로 공백으로 구분해 출력하세요.
 
 ## 예제
 
@@ -47,3 +54,5 @@ title: "Nada junior high school entrance examination 3rd day"
 ```text
 0 0 166374059
 ```
+
+$K=1$일 때 $\displaystyle\sum_{a=1}^{1}\sum_{b=1}^{\infty}\frac{f(b,2a-1)}{b}=\frac{\pi^2}{6}$입니다.

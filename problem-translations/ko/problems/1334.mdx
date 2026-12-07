@@ -6,23 +6,30 @@ problemId: 5459
 sourceTitle: "Multiply or Add"
 sourceHtmlSha256: "e6963e8e360df3ffb5cee587edd9011e057c565edee42eda2402d38f797a2ff2"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Multiply or Add"
 ---
 
-## 문제
+## 문제 설명
 
-양의 정수 `A_1,...,A_N` 사이의 각 연산자를 `+` 또는 `×`로 정해 식의 값을 최대로 만드세요. 곱셈이 덧셈보다 먼저 계산됩니다.
+양의 정수 $A_1,\ldots,A_N$이 주어집니다. 식 $A_1\mathbin{op_1}A_2\mathbin{op_2}\cdots\mathbin{op_{N-1}}A_N$에서 각 연산자 $op_i$를 $+$ 또는 $\times$로 정해 식의 값을 최대로 만드세요. 곱셈을 덧셈보다 먼저 계산합니다.
 
 ## 입력
 
-`N`과 `A_1,...,A_N`이 주어집니다.
+```text
+$N$
+$A_1\ A_2\ \cdots\ A_N$
+```
 
-`2\le N\le2\times10^5`, `1\le A_i\le10^9`입니다.
+## 제한
+
+- $2\le N\le 2\times 10^5$
+- $1\le A_i\le 10^9$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-최댓값을 `10^9+7`로 나눈 나머지를 출력하세요.
+식의 최댓값은 매우 클 수 있으므로 $10^9+7$로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -41,6 +48,8 @@ title: "Multiply or Add"
 7
 ```
 
+$2\times 1\times 3+1$과 $2+1+3+1$은 모두 최댓값 $7$을 만듭니다.
+
 ### 예제 2 {file="example2.txt"}
 
 #### 입력
@@ -56,6 +65,8 @@ title: "Multiply or Add"
 120
 ```
 
+$5\times 1\times 4\times 2\times 3$이 최댓값을 만듭니다.
+
 ### 예제 3 {file="example3.txt"}
 
 #### 입력
@@ -70,3 +81,5 @@ title: "Multiply or Add"
 ```text
 518962052
 ```
+
+최댓값을 $10^9+7$로 나눈 나머지를 구하세요.

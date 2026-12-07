@@ -6,25 +6,41 @@ problemId: 5764
 sourceTitle: "Typical Shortest Path Sum"
 sourceHtmlSha256: "f45f8492dfe7d7a57f9ed126d24b8ab696414aa6fd739768a37e7f49f4c5b415"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Typical Shortest Path Sum"
 ---
 
-## 문제
+## 문제 설명
 
-음의 사이클과 자기 루프가 없는 가중치 유향 그래프가 주어집니다. 정점 `i`에서 정점 `j`로 갈 수 있을 때 최단 경로 길이를 `D_{i,j}`라 하고, `i=j`이거나 도달할 수 없으면 `D_{i,j}=0`으로 정의합니다.
+정점 $N$개와 간선 $M$개로 이루어진 가중치 유향 그래프 $G$가 주어집니다. $G$에는 자기 루프와 음의 사이클이 없습니다. $i$번째 간선 $(1\le i\le M)$은 정점 $s_i$에서 정점 $t_i$로 향하며, 가중치는 $d_i$입니다.
 
-각 `i`에 대해 `\sum_{j=1}^N D_{i,j}`를 구하세요.
+정점 $i$에서 정점 $j$까지 가는 경로에서 간선 가중치 합의 최솟값을 $D_{i,j}$라고 합니다. 단, $i=j$이거나 $i$에서 $j$로 갈 수 없으면 $D_{i,j}=0$으로 정합니다.
+
+각 $i$ $(1\le i\le N)$에 대해 $\displaystyle\sum_{j=1}^N D_{i,j}$를 구하세요.
 
 ## 입력
 
-`N M`과 `M`개의 간선 `s_i t_i d_i`가 주어집니다.
+```text
+$N\ M$
+$s_1\ t_1\ d_1$
+$s_2\ t_2\ d_2$
+$\vdots$
+$s_M\ t_M\ d_M$
+```
 
-`2\le N\le100`, `1\le M\le9900`, `-10^{12}\le d_i\le10^{12}`입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le N\le 100$
+- $1\le M\le 9\,900$
+- $1\le s_i,t_i\le N$
+- $s_i\ne t_i$
+- $-10^{12}\le d_i\le 10^{12}$
+- $G$에는 음의 사이클이 없습니다.
 
 ## 출력
 
-각 정점에 대한 합을 한 줄에 출력하세요.
+$N$개의 줄에 걸쳐 $i$번째 줄에 $\displaystyle\sum_{j=1}^N D_{i,j}$를 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -49,6 +65,10 @@ title: "Typical Shortest Path Sum"
 13
 23
 ```
+
+주어진 그래프는 다음과 같습니다.
+
+![예제 1의 가중치 유향 그래프](../images/1344/1.jpg)
 
 ### 예제 2 {file="01_sample_02.txt"}
 
@@ -97,3 +117,5 @@ title: "Typical Shortest Path Sum"
 1
 7
 ```
+
+예제에는 없지만 $G$에는 다중 간선이 있을 수 있습니다.
