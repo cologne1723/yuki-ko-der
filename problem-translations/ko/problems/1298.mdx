@@ -6,29 +6,46 @@ problemId: 5382
 sourceTitle: "OR XOR"
 sourceHtmlSha256: "9c0f4144dab8aae7579e574321989d6434144f3f993187d07c06cb531f2b4eee"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "OR XOR"
 ---
 
 ## 문제 설명
 
-양의 정수 $N$이 주어집니다. 다음 조건을 모두 만족하는 양의 정수쌍 $(A,B,C)$가 존재하면 하나 출력하세요.
+양의 정수 $N$이 주어집니다. 다음 두 조건을 모두 만족하는 **양의** 정수 세 개 $(A,B,C)$가 존재하면 그중 한 가지를 구하세요.
 
-$A\mathbin{or}B=B\mathbin{or}C=C\mathbin{or}A=N$
+- $A\mathbin{\mathrm{or}}B=B\mathbin{\mathrm{or}}C=C\mathbin{\mathrm{or}}A=N$
+- $A\mathbin{\mathrm{xor}}B\mathbin{\mathrm{xor}}C=0$
 
-$A\mathbin{xor}B\mathbin{xor}C=0$
+여기서 $\mathrm{or}$는 비트별 논리합, $\mathrm{xor}$는 비트별 배타적 논리합입니다.
+
+[위키백과의 논리합 설명](https://ja.wikipedia.org/wiki/%E8%AB%96%E7%90%86%E5%92%8C) · [위키백과의 배타적 논리합 설명](https://ja.wikipedia.org/wiki/%E6%8E%92%E4%BB%96%E7%9A%84%E8%AB%96%E7%90%86%E5%92%8C)
 
 ## 입력
 
+표준 입력으로 다음 값이 주어집니다.
+
 ```text
-N
+$N$
 ```
+
+## 제한
 
 - $1\leq N\leq2^{30}$
 
 ## 출력
 
-가능하면 $A,B,C$를 공백으로 출력하고, 불가능하면 `-1`을 출력하세요.
+조건을 만족하는 세 정수가 존재하면 다음 형식으로 출력하세요.
+
+```text
+$A\ B\ C$
+```
+
+존재하지 않으면 다음과 같이 출력하세요.
+
+```text
+$-1\ -1\ -1$
+```
 
 ## 예제
 
@@ -45,3 +62,7 @@ N
 ```text
 1 2 3
 ```
+
+$A=1,B=2,C=3$이면 $A\mathbin{\mathrm{or}}B=B\mathbin{\mathrm{or}}C=C\mathbin{\mathrm{or}}A=3$이고 $A\mathbin{\mathrm{xor}}B\mathbin{\mathrm{xor}}C=0$이므로 두 조건을 모두 만족합니다.
+
+`2 1 3`이나 `3 1 2`도 정답입니다. `3 3 0`은 세 수가 모두 **양의** 정수여야 한다는 조건을 어기므로 오답입니다.

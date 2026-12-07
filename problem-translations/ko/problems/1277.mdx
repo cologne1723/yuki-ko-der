@@ -6,28 +6,40 @@ problemId: 5402
 sourceTitle: "級数入り級数"
 sourceHtmlSha256: "d11ae5e219e3f763ad4753b1ebec14f277590b05d8dff624d0a8a2072bf95fa1"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "급수가 들어간 급수"
 ---
-## 문제
 
-다음 급수를 $S_n$이라 정의합니다.
+## 주의
 
-\[
-S_n=\sum_{a_1,\ldots,a_n>0}\frac{1}{\prod_{k=1}^n a_k\left(\left(\sum_{k=1}^n a_k\right)-1\right)}
-\]
+이 문제는 $\zeta(2),\zeta(3),\ldots$가 $\mathbb{Z}$ 위에서 선형 독립이라고 가정하지만, 이는 미해결 문제입니다. 따라서 이 문제를 ‘미증명·결함 있는 문제’로 옮깁니다. 대단히 죄송합니다.
 
-$S_n=\sum_{i=1}^m b_i\zeta(c_i)$를 만족하는 양의 정수 $m$과 정수열 $b,c$ 중 $m$이 최소인 것을 구하세요.
+## 문제 설명
+
+神鳥 씨는 PCT군에게 다음 문제를 받았습니다.
+
+$\displaystyle S_n=\sum_{a_1,\ldots,a_n>0}\frac{1}{\left(\prod_{k=1}^n a_k\right)\left(\left(\sum_{k=1}^n a_k\right)-1\right)}$
+
+이때 $\displaystyle S_n=\sum_{i=1}^m b_i\zeta(c_i)$를 만족하는 양의 정수 $m$과 길이가 $m$인 두 정수열 $b,c$가 존재합니다. 이 중 $m$이 최소가 되는 $b,c,m$을 구하세요.
+
+神鳥 씨는 이 문제를 풀지 못했습니다. 神鳥 씨를 대신해 풀어 주세요. 주어진 $n$의 범위에서 이 급수는 수렴합니다.
 
 ## 입력
 
-정수 $n$이 주어집니다. 이 문제는 미해결 가정을 포함합니다.
+```text
+$n$
+```
 
+## 제한
+
+- $n$은 정수입니다.
 - $1<n\leq10^7$
 
 ## 출력
 
-세 줄에 걸쳐 $m$, $\prod b_i$의 $10^9+7$ 나머지, $\prod c_i$의 $10^9+7$ 나머지를 출력하세요.
+첫째 줄에 $m$을 출력하세요. 둘째 줄에는 $b$의 모든 원소의 곱을, 셋째 줄에는 $c$의 모든 원소의 곱을 각각 $10^9+7$로 나눈 나머지를 출력하세요. 마지막에 줄을 바꾸세요.
+
+이 세 출력값은 유일하게 정해집니다. 여기서 정수 $x$를 $10^9+7$로 나눈 나머지는 $x\equiv p\pmod{10^9+7}$를 만족하는 가장 작은 음이 아닌 정수 $p$입니다.
 
 ## 예제
 
@@ -46,3 +58,5 @@ $S_n=\sum_{i=1}^m b_i\zeta(c_i)$를 만족하는 양의 정수 $m$과 정수열 
 2
 2
 ```
+
+$\displaystyle\sum_{a_1,a_2>0}\frac{1}{a_1a_2(a_1+a_2-1)}=2\zeta(2)$입니다. 따라서 $m=1$이고 $b$와 $c$의 원소의 곱은 각각 $2$입니다.
