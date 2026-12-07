@@ -6,26 +6,41 @@ problemId: 6735
 sourceTitle: "Sorting Integers (Multiple of K) Easy"
 sourceHtmlSha256: "593d62faebaf68f9d990ac1e2e700b0e7b6685b0fec9b8d84016aa41339af445"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sorting Integers (Multiple of K) Easy"
 ---
 
-한 자리 양의 정수가 `N`개 있습니다. 정수 `i`는 `c_i`개 있습니다 (`1 <= i <= 9`). 이들을 재배열해 `N`자리 십진수 `M`으로 만들 때, `M`이 `K`의 배수가 되는 경우의 수를 구하세요.
+## 주의
+
+Sorting Integer (multiple of K)는 난이도에 따라 Easy와 Hard로 나뉩니다. 문제 설명은 같지만 제한이 다릅니다.
+
+- (Easy) $1\le N\le 14,\ 1\le K\le 10^3$
+- (Hard) $1\le N\le 14,\ 1\le K\le 10^9$
+
+이 문제의 시간 제한은 **$3$초**입니다.
+
+## 문제 설명
+
+한 자리 양의 정수가 $N$개 있고, 그중 숫자 $i$는 $c_i$개입니다 ($1\le i\le 9$). 이 정수들을 재배열해 이어 붙인 $N$자리 십진 정수를 $M$이라고 합니다. 가능한 $M$ 중 $K$의 배수인 것은 몇 개입니까?
 
 ## 입력
 
-첫째 줄에 `N`, `K`, 둘째 줄에 `c_1, c_2, ..., c_9`가 주어집니다.
+```text
+$N\ K$
+$c_1\ c_2\ c_3\ c_4\ c_5\ c_6\ c_7\ c_8\ c_9$
+```
 
-## 제약
+## 제한
 
-- `1 <= N <= 14`
-- `1 <= K <= 1000`
-- `c_i >= 0`, `sum(c_i) = N`
-- 입력은 정수입니다.
+- $1\le N\le 14$
+- $1\le K\le 10^3$
+- $c_i\ge 0$
+- $\displaystyle\sum_{i=1}^{9}c_i=N$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-`K`의 배수가 되는 `M`의 개수를 출력하세요.
+$K$의 배수인 서로 다른 $M$의 개수를 출력하세요.
 
 ## 예제
 
@@ -44,6 +59,8 @@ title: "Sorting Integers (Multiple of K) Easy"
 2
 ```
 
+$1,2,3$이 하나씩 있으므로 가능한 $M$은 $123,\ 132,\ 213,\ 231,\ 312,\ 321$입니다. 이 중 $6$의 배수는 $132$와 $312$ 두 개입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -59,6 +76,8 @@ title: "Sorting Integers (Multiple of K) Easy"
 2
 ```
 
+$1$이 하나, $2$가 두 개 있으므로 가능한 $M$은 $122,\ 212,\ 221$입니다. 이 중 $2$의 배수는 $122$와 $212$ 두 개입니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -73,6 +92,8 @@ title: "Sorting Integers (Multiple of K) Easy"
 ```text
 0
 ```
+
+$1,2,3,4$가 하나씩 있으므로 가능한 $M$은 $24$가지입니다. 이 중 $3$의 배수는 없습니다.
 
 ### 예제 4 {file=""}
 
