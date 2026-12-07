@@ -6,22 +6,25 @@ problemId: 6465
 sourceTitle: "A ? B Problem"
 sourceHtmlSha256: "03646194c16f3a9bd396f307501abc566161bb5c803c64abf7138089e80f6371"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "A ? B Problem"
 ---
 ## 문제
 
-양의 정수 $A,B$가 주어집니다. $(A\mid B)-(A\mathbin{\&}B)$를 구하세요. $\mid$는 bitwise OR, $\&$는 bitwise AND입니다.
+양의 정수 $A,B$가 주어집니다. $(A\mathbin{|}B)-(A\mathbin{\&}B)$를 구하세요. 여기서 $|$는 비트 단위 OR, $\&$는 비트 단위 AND를 뜻합니다.
 
 ## 입력
 
-$A,B$가 주어집니다.
+```text
+$A\ B$
+```
 
-- $1\leq A,B\leq1000$
+- $1\le A,B\le 1\,000$
+- 모든 입력값은 정수입니다.
 
 ## 출력
 
-답을 출력하세요.
+답을 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -38,6 +41,8 @@ $A,B$가 주어집니다.
 ```text
 0
 ```
+
+$1\mathbin{|}1=1$이고 $1\mathbin{\&}1=1$이므로 답은 $0$입니다.
 
 ### 예제 2 {file=""}
 

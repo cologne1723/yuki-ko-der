@@ -6,22 +6,31 @@ problemId: 6365
 sourceTitle: "Squared Matching"
 sourceHtmlSha256: "d575fee6772badf453d5ba6ef32876a2ea54542ffcbf05b486465555b273b6de"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Squared Matching"
 ---
 ## 문제
 
-$1$ 이상 $N$ 이하의 정수 순서쌍 $(a,b)$ 중 $ab$가 제곱수인 것의 개수를 구하세요.
+$1\le a,b\le N$인 정수 순서쌍 $(a,b)$ 중에서 곱 $ab$가 제곱수인 쌍의 개수를 구하세요.
+
+## 주의
+
+실행 시간 제한에 유의하세요. C++에서는 제한 시간의 $1/4$만으로도 풀 수 있음을 확인했습니다.
 
 ## 입력
 
-정수 $N$이 주어집니다.
+```text
+$N$
+```
 
-- $1\leq N\leq5\times10^7$
+## 제한
+
+- $1\le N\le 5\times 10^7$
+- $N$은 정수입니다.
 
 ## 출력
 
-답을 출력하세요.
+답을 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -38,6 +47,8 @@ $1$ 이상 $N$ 이하의 정수 순서쌍 $(a,b)$ 중 $ab$가 제곱수인 것�
 ```text
 6
 ```
+
+조건을 만족하는 순서쌍 $(a,b)$는 $(1,1)$, $(1,4)$, $(2,2)$, $(3,3)$, $(4,1)$, $(4,4)$의 여섯 개입니다.
 
 ### 예제 2 {file=""}
 
