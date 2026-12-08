@@ -6,25 +6,32 @@ problemId: 6773
 sourceTitle: "Maximum Remainder"
 sourceHtmlSha256: "fc98a0eba9def3905b10c173f0c07a97fa141cb27e1d30e0a721084be54208ab"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Maximum Remainder"
 ---
 
-`a <= x <= b`, `c <= y <= d`를 만족하는 정수 `x,y`에 대해 `(x+y) mod m`의 최댓값을 구하세요.
+## 문제 설명
 
-## 제약
+정수 $x,y$가 $a\le x\le b$와 $c\le y\le d$를 만족할 때, $(x+y)\bmod m$의 최댓값을 구하세요.
 
-- `1 <= a <= b <= 1000`
-- `1 <= c <= d <= 1000`
-- `1 <= m <= 1000`
+여기서 $A\bmod B$는 $A$를 $B$로 나눈 나머지를 뜻합니다.
 
 ## 입력
 
-`a b c d m`이 주어집니다.
+```text
+$a\ b\ c\ d\ m$
+```
+
+## 제한
+
+- 입력은 모두 정수입니다.
+- $1\le a\le b\le 1\,000$
+- $1\le c\le d\le 1\,000$
+- $1\le m\le 1\,000$
 
 ## 출력
 
-최댓값을 출력하세요.
+최댓값을 한 줄에 출력하세요.
 
 ## 예제
 
@@ -41,6 +48,8 @@ title: "Maximum Remainder"
 ```text
 6
 ```
+
+예를 들어 $x=y=3$이면 $(x+y)\bmod m=6$이고, 이 값이 최댓값입니다.
 
 ### 예제 2 {file=""}
 
