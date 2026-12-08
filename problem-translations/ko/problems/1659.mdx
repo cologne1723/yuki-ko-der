@@ -6,23 +6,29 @@ problemId: 6749
 sourceTitle: "Product of Divisors"
 sourceHtmlSha256: "5d467a1cf01ee91f472461f0de5e7c5c340b4f5b91844cc34da1f67a6bf3e9a8"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Product of Divisors"
 ---
 
-`N`의 양의 약수 `K`개로 이루어진 순서 있는 튜플 `(d_1,...,d_K)` 중, 곱 `d_1*...*d_K`도 `N`의 약수가 되는 튜플의 개수를 `10^9+7`로 나눈 나머지를 구하세요.
+## 문제 설명
 
-## 제약
-
-- `1 <= N,K <= 10^12`
+$N$의 양의 약수 $K$개로 이루어진 순서 있는 튜플 $(d_1,\ldots,d_K)$ 중에서 곱 $d_1\cdots d_K$도 $N$의 약수가 되는 튜플의 개수를 구하세요. 답은 $10^9+7$로 나눈 나머지로 구하세요.
 
 ## 입력
 
-`N K`가 주어집니다.
+```text
+$N\ K$
+```
+
+## 제한
+
+- $1\le N\le 10^{12}$
+- $1\le K\le 10^{12}$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-조건을 만족하는 튜플의 개수를 `10^9+7`로 나눈 나머지를 출력하세요.
+조건을 만족하는 튜플 $(d_1,\ldots,d_K)$의 개수를 $10^9+7$로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -40,6 +46,8 @@ title: "Product of Divisors"
 6
 ```
 
+조건을 만족하는 튜플은 $(1,1),(1,3),(1,9),(3,1),(3,3),(9,1)$로 모두 $6$개입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -53,3 +61,5 @@ title: "Product of Divisors"
 ```text
 429901151
 ```
+
+$10^9+7$로 나눈 나머지를 출력하세요.

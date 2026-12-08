@@ -6,28 +6,37 @@ problemId: 6778
 sourceTitle: "Matrix Exponentiation"
 sourceHtmlSha256: "6597fb21b290d78fc386e58b817eb64b3f60491b6d70d74fe870ad571e237f07"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Matrix Exponentiation"
 ---
 
-`N x N` 행렬 `A`가 있습니다. `K`개의 위치 `(r_i,c_i)`의 원소는 1이고 나머지는 0입니다.
+## 문제 설명
 
-어떤 양의 정수 `m`에 대해 `A^m`이 영행렬이 되는지 판정하고, 가능하면 그러한 `m`의 최솟값을 구하세요.
+$N$행 $N$열의 행렬 $A$가 있습니다. $i=1,2,\ldots,K$에 대해 $A$의 $r_i$행 $c_i$열 성분은 $1$이고, 나머지 성분은 모두 $0$입니다.
 
-## 제약
-
-- `1 <= N <= 10^5`
-- `0 <= K <= min(N^2,10^5)`
-- `1 <= r_i,c_i <= N`
-- 입력된 위치는 서로 다릅니다.
+$A^m$이 영행렬이 되는 양의 정수 $m$이 존재하는지 판정하고, 존재한다면 그러한 $m$의 최솟값을 구하세요.
 
 ## 입력
 
-`N K`와 1인 원소들의 위치가 주어집니다.
+```text
+$N\ K$
+$r_1\ c_1$
+$r_2\ c_2$
+$\vdots$
+$r_K\ c_K$
+```
+
+## 제한
+
+- $1\le N\le 10^5$
+- $0\le K\le \min(N^2,10^5)$
+- $1\le r_i,c_i\le N$
+- $i\ne j$이면 $(r_i,c_i)\ne(r_j,c_j)$입니다.
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-조건을 만족하는 `m`의 최솟값을 출력하고, 존재하지 않으면 문제의 출력 형식에 따라 불가능함을 출력하세요.
+$A^m$이 영행렬이 되는 양의 정수 $m$이 있으면 그 최솟값을 출력하세요. 없으면 $-1$을 출력하세요.
 
 ## 예제
 
@@ -48,6 +57,8 @@ title: "Matrix Exponentiation"
 3
 ```
 
+$A=\begin{pmatrix}0&1&1\\0&0&1\\0&0&0\end{pmatrix},\quad A^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix},\quad A^3=\begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix}$이므로 답은 $3$입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -65,6 +76,8 @@ title: "Matrix Exponentiation"
 -1
 ```
 
+어떤 양의 정수 $m$에 대해서도 $A^m$은 영행렬이 되지 않습니다.
+
 ### 예제 3 {file="01_sample_03.txt"}
 
 #### 입력
@@ -78,3 +91,5 @@ title: "Matrix Exponentiation"
 ```text
 1
 ```
+
+$A$는 영행렬입니다.
