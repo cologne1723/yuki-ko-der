@@ -6,21 +6,34 @@ problemId: 6812
 sourceTitle: "Introduction to XOR"
 sourceHtmlSha256: "023a1a0cba2ef7ba628cf70e0655520edabb90a15d41ac8a7168cb028e33b583"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Introduction to XOR"
 ---
 
-길이 `N`인 수열 `A_i`가 주어집니다. 모든 `i`에 대해 `X + A_i = X XOR A_i`를 만족하는 양의 정수 `X`의 최솟값을 구하세요.
+## 문제 설명
 
-주어진 제약에서 조건을 만족하는 `X`는 항상 존재합니다.
+길이가 $N$인 수열 $\{A_i\}$가 주어집니다. 다음 조건을 만족하는 **양의** 정수 $X$의 최솟값을 구하세요. 이 문제의 제한에서는 조건을 만족하는 $X$가 항상 존재함을 보일 수 있습니다.
+
+- 모든 $1 \le i \le N$에 대해 $X+A_i=X\oplus A_i$입니다.
+
+여기서 $\oplus$는 [비트 단위 배타적 논리합(XOR)](https://ja.wikipedia.org/wiki/%E6%8E%92%E4%BB%96%E7%9A%84%E8%AB%96%E7%90%86%E5%92%8C)을 나타냅니다.
 
 ## 입력
 
-`N`과 `A_1,...,A_N`이 주어집니다.
+```text
+$N$
+$A_1 \dots A_N$
+```
+
+## 제한
+
+- 입력은 모두 정수입니다.
+- $1 \le N \le 100$
+- $1 \le A_i \le 10^{18}$
 
 ## 출력
 
-조건을 만족하는 `X`의 최솟값을 출력하세요.
+조건을 만족하는 양의 정수 $X$의 최솟값을 출력하세요.
 
 ## 예제
 
@@ -38,6 +51,8 @@ title: "Introduction to XOR"
 ```text
 4
 ```
+
+$4+1=4\oplus 1=5,\ 4+2=4\oplus 2=6,\ 4+9=4\oplus 9=13$이므로 $4$는 조건을 만족합니다. 이보다 작은 양의 정수 중에는 조건을 만족하는 수가 없으므로 $4$를 출력합니다.
 
 ### 예제 2 {file=""}
 
@@ -68,3 +83,5 @@ title: "Introduction to XOR"
 ```text
 576460752303423488
 ```
+
+출력값이 32비트 정수 범위를 벗어날 수 있습니다.
