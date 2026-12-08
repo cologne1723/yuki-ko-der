@@ -6,28 +6,31 @@ problemId: 6768
 sourceTitle: "Product / Sum"
 sourceHtmlSha256: "4c5b8eff7d802f8f70c80eefa32c10539b68f9d250f9ada8d0fa1f101e0c4d72"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Product / Sum"
 ---
 
-다음 식을 만족하는 양의 정수 `A_1,...,A_N`을 한 가지 구하세요.
+## 문제 설명
 
-`(A_1*A_2*...*A_N)/(A_1+A_2+...+A_N) = K`
+$\displaystyle\frac{A_1\times A_2\times\cdots\times A_N}{A_1+A_2+\cdots+A_N}=K$를 만족하는 양의 정수 $N$개로 이루어진 수열 $A_1,A_2,\ldots,A_N$을 하나 구하세요.
 
-주어진 제약에서 답은 항상 존재합니다.
-
-## 제약
-
-- `2 <= N <= 10^5`
-- `1 <= K <= 10^5`
+이 문제의 제한에서는 답이 항상 존재함을 증명할 수 있습니다.
 
 ## 입력
 
-`N K`가 주어집니다.
+```text
+$N\ K$
+```
+
+## 제한
+
+- $2\le N\le 10^5$
+- $1\le K\le 10^5$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-조건을 만족하는 `N`개의 정수를 공백으로 구분해 출력하세요.
+조건을 만족하는 양의 정수 $A_1,A_2,\ldots,A_N$을 반각 공백으로 구분하여 출력하세요. 답이 여러 개라면 어느 것을 출력해도 됩니다.
 
 ## 예제
 
@@ -44,6 +47,8 @@ title: "Product / Sum"
 ```text
 6 30
 ```
+
+$\displaystyle\frac{A_1\times A_2}{A_1+A_2}=\frac{6\times 30}{6+30}=5$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 

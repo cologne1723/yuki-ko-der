@@ -6,23 +6,35 @@ problemId: 6753
 sourceTitle: "Sum is Prime (Easy Version)"
 sourceHtmlSha256: "5244533a52f9037ce82921c693cc8eae21124eb140fdecd497d1ea8d58b1cc6e"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sum is Prime (Easy Version)"
 ---
 
-`L <= A <= B <= R`을 만족하면서 `A+(A+1)+...+B`가 소수가 되는 정수쌍 `(A,B)`의 개수를 구하세요.
+## 공지
 
-## 제약
+Hard Version과 다른 점은 입력 제한과 실행 시간 제한뿐입니다.
 
-- `1 <= L <= R <= 10^6`
+## 문제 설명
+
+$L\le R$인 두 양의 정수 $L$과 $R$이 주어집니다. 다음 두 조건을 만족하는 정수 쌍 $(A,B)$의 개수를 구하세요.
+
+- $L\le A\le B\le R$
+- $A+(A+1)+\cdots+B$가 소수입니다.
 
 ## 입력
 
-`L R`이 주어집니다.
+```text
+$L\ R$
+```
+
+## 제한
+
+- $1\le L\le R\le 10^6$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-조건을 만족하는 쌍의 개수를 출력하세요.
+조건을 만족하는 정수 쌍 $(A,B)$의 개수를 출력하세요.
 
 ## 예제
 
@@ -39,6 +51,8 @@ title: "Sum is Prime (Easy Version)"
 ```text
 5
 ```
+
+조건을 만족하는 $(A,B)$는 $(1,2),(2,2),(2,3),(3,3),(3,4)$로 모두 $5$개입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
