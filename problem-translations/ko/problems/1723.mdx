@@ -6,24 +6,31 @@ problemId: 5208
 sourceTitle: "[Cherry 3rd Tune *] Dead on"
 sourceHtmlSha256: "de32ae08af463ba584c1140e02a9f4ab578486935d1f82f5e9d7fae8af176e23"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "[Cherry 3rd Tune *] Dead on"
 ---
 
-`X^A`가 `Y^B`의 배수인지 판정하세요.
+## 문제 설명
 
-## 제약
-
-- `1 <= X,Y <= 10^12`
-- `1 <= A,B <= 10^16`
+$X^A$가 $Y^B$의 배수인지 판정하세요.
 
 ## 입력
 
-`X A Y B`가 주어집니다.
+표준 입력으로 다음 형식의 입력이 주어집니다.
+
+```text
+$X\ A\ Y\ B$
+```
+
+## 제한
+
+- $1\le X,Y\le 10^{12}$
+- $1\le A,B\le 10^{16}$
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-배수이면 `Yes`, 아니면 `No`를 출력하세요.
+$X^A$가 $Y^B$의 배수이면 `Yes`를, 그렇지 않으면 `No`를 출력하세요.
 
 ## 예제
 
@@ -41,6 +48,8 @@ title: "[Cherry 3rd Tune *] Dead on"
 Yes
 ```
 
+$18^1=18$은 $3^2=9$의 배수입니다.
+
 ### 예제 2 {file="1_Sample_2.txt"}
 
 #### 입력
@@ -54,6 +63,8 @@ Yes
 ```text
 No
 ```
+
+$2^4=16$은 $5^2=25$의 배수가 아닙니다.
 
 ### 예제 3 {file="1_Sample_3.txt"}
 
