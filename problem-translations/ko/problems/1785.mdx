@@ -6,26 +6,33 @@ problemId: 7404
 sourceTitle: "Inequality Signs"
 sourceHtmlSha256: "387a012864451ac60dd1cca089481e23a34915ffd99d33dfb5cdeeb6bd6876ad"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Inequality Signs"
 ---
 
-`<` 또는 `<=`로 이루어진 길이 `N-1`의 부등호열 `I`에 대해, `1 <= A_1 ieq_1 A_2 ... ieq_{N-1} A_N <= K`를 만족하는 정수열의 개수를 점수로 정의합니다.
+## 문제 설명
 
-가능한 모든 `I`의 점수 합을 `10^9+7`로 나눈 나머지를 구하세요.
+각 항이 $<$ 또는 $\leq$인 길이 $N-1$의 부등호열 $I=(\mathrm{ieq}_1,\mathrm{ieq}_2,\cdots,\mathrm{ieq}_{N-1})$의 **점수**를 다음과 같이 정의합니다.
 
-## 제약
+- 점수는 $1\leq A_1\ \mathrm{ieq}_1\ A_2\ \mathrm{ieq}_2\ A_3\ \cdots\ A_{N-1}\ \mathrm{ieq}_{N-1}\ A_N\leq K$를 만족하는 정수열 $A=(A_1,A_2,\dots,A_N)$의 개수입니다.
 
-- `2 <= N <= 2 * 10^5`
-- `2 <= K <= 5 * 10^8`
+가능한 부등호열 $I$는 $2^{N-1}$가지입니다. 이들 각각의 점수를 모두 더한 뒤 $10^9+7$로 나눈 나머지를 구하세요.
 
 ## 입력
 
-`N K`가 주어집니다.
+```text
+$N\ K$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le N\le 2\times 10^5$
+- $2\le K\le 5\times 10^8$
 
 ## 출력
 
-점수의 총합을 출력하세요.
+점수의 총합을 $10^9+7$로 나눈 나머지를 한 줄에 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -43,6 +50,13 @@ title: "Inequality Signs"
 6
 ```
 
+- $\mathrm{ieq}_1$과 $\mathrm{ieq}_2$가 모두 $<$이면 조건을 만족하는 $A$는 없습니다.
+- $\mathrm{ieq}_1$이 $\leq$이고 $\mathrm{ieq}_2$가 $<$이면 $A=(1,1,2)$만 조건을 만족합니다.
+- $\mathrm{ieq}_1$이 $<$이고 $\mathrm{ieq}_2$가 $\leq$이면 $A=(1,2,2)$만 조건을 만족합니다.
+- 두 부등호가 모두 $\leq$이면 $A=(1,1,1),\ (1,1,2),\ (1,2,2),\ (2,2,2)$의 네 수열이 조건을 만족합니다.
+
+점수를 모두 더하면 $6$이므로 $6$을 출력합니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -56,3 +70,5 @@ title: "Inequality Signs"
 ```text
 386985440
 ```
+
+점수의 총합을 $10^9+7$로 나눈 나머지를 출력하세요.
