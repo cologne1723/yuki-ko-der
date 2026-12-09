@@ -6,23 +6,36 @@ problemId: 7017
 sourceTitle: "trick or treat!"
 sourceHtmlSha256: "343c5fb6c775701c4b169c362a2788b4431c8e577a1d8318060aea74ed3a1dae"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "trick or treat!"
 ---
 
-`or`를 비트별 OR, `!`를 팩토리얼이라고 할 때 `(trick OR treat)!`를 구하세요.
+## 이야기 (읽지 않아도 문제를 풀 수 있습니다)
 
-## 제약
+올해도 핼러윈이 돌아왔습니다! 핼러윈 하면 “trick or treat!”죠.
 
-- `1 <= trick,treat <= 15`
+그런데 여기서 or는 무슨 뜻일까요? 분명 비트별 논리합일 겁니다!
+
+그렇다면 느낌표도 팩토리얼을 뜻하겠군요!
+
+## 문제 설명
+
+$(\mathrm{trick}\ \mathrm{or}\ \mathrm{treat})!$를 구하세요. 여기서 $\mathrm{or}$는 비트별 논리합을, $!$는 팩토리얼을 뜻합니다.
 
 ## 입력
 
-`trick treat`가 주어집니다.
+```text
+$\mathrm{trick}\ \mathrm{treat}$
+```
+
+## 제한
+
+- 입력은 모두 정수입니다.
+- $1\le\mathrm{trick},\mathrm{treat}\le 15$
 
 ## 출력
 
-계산 결과를 출력하세요.
+$(\mathrm{trick}\ \mathrm{or}\ \mathrm{treat})!$를 출력하세요.
 
 ## 예제
 
@@ -40,6 +53,8 @@ title: "trick or treat!"
 6
 ```
 
+$(1\ \mathrm{or}\ 2)!=3!=6$입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -54,6 +69,8 @@ title: "trick or treat!"
 5040
 ```
 
+$(5\ \mathrm{or}\ 3)!=7!=5\,040$입니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -67,3 +84,7 @@ title: "trick or treat!"
 ```text
 1307674368000
 ```
+
+$(15\ \mathrm{or}\ 15)!=15!=1\,307\,674\,368\,000$입니다.
+
+답이 32비트 정수 범위를 넘을 수 있다는 점에 주의하세요.
