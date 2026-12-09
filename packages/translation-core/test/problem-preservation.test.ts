@@ -738,6 +738,10 @@ test("source powers cannot be evaluated into long decimal prose", () => {
 test("decimal already in source and literal sample data are not power expansion", () => {
   for (const [before, after] of [
     [
+      String.raw`<p>$N \le 10^3$</p><p>$x \le 1\ 000$</p>`,
+      String.raw`<p>$N \le 10^3$</p><p>$x \le 1\,000$</p>`,
+    ],
+    [
       String.raw`<p>$1{,}000{,}000{,}007=10^9+7$</p>`,
       String.raw`<p>$1\,000\,000\,007=10^9+7$</p>`,
     ],
