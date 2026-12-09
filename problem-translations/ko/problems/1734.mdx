@@ -6,23 +6,35 @@ problemId: 6775
 sourceTitle: "Decreasing Elements"
 sourceHtmlSha256: "091191ec290e3beaa8e26fcf72b66672f982838a41b29a769b8c1685afb5e1a8"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Decreasing Elements"
 ---
 
-비음이 아닌 정수 수열 `A`에서 모든 원소가 0이 될 때까지 다음 작업을 반복합니다.
+## 문제 설명
 
-양수인 원소 중 가장 작은 인덱스를 `j`, 그 값을 `K`라 하고, `j` 이상인 각 `i`에 대해 `A_i >= K`이면 `A_i`에서 `K`를 뺍니다.
+음이 아닌 정수 $N$개로 이루어진 수열 $A=(A_1,A_2,\dots,A_N)$이 있습니다. 타카하시군은 모든 $i=1,2,\dots,N$에 대해 $A_i=0$이 될 때까지 다음 연산을 반복합니다.
 
-작업 횟수를 구하세요.
+- $i=1,2,\dots,N$ 중 $A_i>0$을 만족하는 가장 작은 $i$를 $j$라 하고, 이때의 $A_j$를 $K$라 합니다.
+- $i=j,j+1,\dots,N$ 각각에 대해 $A_i\geq K$이면 $A_i$를 $A_i-K$로 바꿉니다. 그렇지 않으면 그대로 둡니다.
+
+이 연산은 유한 번 안에 끝남을 증명할 수 있습니다. 타카하시군이 연산을 수행하는 횟수를 구하세요.
 
 ## 입력
 
-`N`과 수열 `A`가 주어집니다.
+```text
+$N$
+$A_1\ A_2\ \dots\ A_N$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\leq N\leq 2\times 10^5$
+- $0\leq A_i\leq 2\times 10^5$
 
 ## 출력
 
-작업 횟수를 출력하세요.
+연산 횟수를 한 줄에 출력하세요.
 
 ## 예제
 
@@ -41,6 +53,12 @@ title: "Decreasing Elements"
 2
 ```
 
+연산을 수행하면 수열 $A$는 다음과 같이 변합니다.
+
+$(3,1,4)\to(0,1,1)\to(0,0,0)$
+
+따라서 답은 $2$입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -55,6 +73,8 @@ title: "Decreasing Elements"
 ```text
 0
 ```
+
+처음부터 모든 원소가 $0$이면 연산을 한 번도 수행하지 않습니다.
 
 ### 예제 3 {file="01_sample_03.txt"}
 
