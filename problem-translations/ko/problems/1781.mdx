@@ -6,19 +6,31 @@ problemId: 7317
 sourceTitle: "LCM"
 sourceHtmlSha256: "d3d5fc76c87c11adffdabad00f7a072736d16b5765420fd5eba06be1d17a0240"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "LCM"
 ---
 
-각 원소가 양의 정수인 길이 `N`의 모든 수열 `A`에 대해 `floor(M/lcm(A))`의 합을 `998244353`으로 나눈 나머지를 구하세요.
+## 문제 설명
 
-## 제약
+양의 정수 $N,M$이 주어집니다. 모든 원소가 양의 정수인 길이 $N$의 수열 $A$ 각각에 대해 $\displaystyle\left\lfloor\frac{M}{{\rm lcm}(A)}\right\rfloor$을 구하고, 그 합을 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
-- `1 <= N,M <= 10^11`
+여기서 ${\rm lcm}(A)$는 $A$의 모든 원소를 약수로 갖는 가장 작은 양의 정수입니다.
 
 ## 입력
 
-`N M`이 주어집니다.
+```text
+$N\ M$
+```
+
+## 제한
+
+- $N$과 $M$은 정수입니다.
+- $1\le N\le 10^{11}$
+- $1\le M\le 10^{11}$
+
+---
+
+테스트 케이스는 모두 $32$개입니다. 그중 $16$개는 $N,M\le 2\times 10^5$를 만족하며, 이 경우 난이도는 ★$3$ 정도입니다.
 
 ## 출력
 
@@ -40,6 +52,8 @@ title: "LCM"
 9
 ```
 
+$\displaystyle\left\lfloor\frac{M}{{\rm lcm}(A)}\right\rfloor$의 값이 $1$인 수열은 $7$개이고, $2$인 수열은 $1$개입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -54,6 +68,8 @@ title: "LCM"
 44
 ```
 
+$\displaystyle\left\lfloor\frac{M}{{\rm lcm}(A)}\right\rfloor$의 값이 $1$인 수열은 $26$개, $2$인 수열은 $7$개, $4$인 수열은 $1$개입니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -67,6 +83,8 @@ title: "LCM"
 ```text
 68905
 ```
+
+$998\,244\,353$으로 나눈 나머지를 구하세요.
 
 ### 예제 4 {file=""}
 

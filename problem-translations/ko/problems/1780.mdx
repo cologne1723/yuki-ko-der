@@ -6,21 +6,54 @@ problemId: 7271
 sourceTitle: "[Cherry Anniversary] 真冬に咲く26の櫻の木"
 sourceHtmlSha256: "1507f139206266da2833bf563542c6b40e362129f6d5d21a95a21f5045b8cc75"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "[Cherry Anniversary] 한겨울에 피는 26그루의 벚나무"
 ---
 
-26그루의 벚나무 `A`부터 `Z`가 있고 각 나무의 꽃 색이 주어집니다. 능력 `i`는 문자열 `S_i`에 해당 나무가 포함될 때 사용할 수 있으며, 색이 `A_i`이면 `B_i`로, `B_i`이면 `A_i`로 바꾸고 에너지 `E_i`를 얻습니다.
+이 문제는 [Advent Calendar Contest 2021](https://adventar.org/calendars/6597)의 $9$일 차 문제(I번)입니다. 2021년 12월 9일 당시의 정보를 바탕으로 작성했으므로 예제 입력이 현재 정보와 맞지 않을 수 있습니다.
 
-각 나무는 능력을 합쳐 최대 `K_alpha`회 사용할 수 있습니다. 모든 꽃을 같은 색으로 만들 수 있는지 판정하고, 가능하면 최대 에너지 합을 구하세요.
+## 문제 설명
+
+벚나무 $26$그루가 있고, 이름은 각각 `A`, `B`, $\cdots$, `Z`입니다. 처음에 벚나무 $\alpha$에는 색 $C_\alpha$의 꽃이 피어 있습니다.
+
+이 벚나무들을 조사해 다음과 같은 능력 $N$개를 발견했습니다.
+
+- $i$번째 능력의 이름은 $S_i$입니다. 벚나무 $\alpha$는 그 이름 $\alpha$가 문자열 $S_i$에 포함될 때만 이 능력을 쓸 수 있습니다.
+  - 현재 꽃의 색이 $A_i$이면 에너지 $E_i$를 얻고 꽃의 색을 $B_i$로 바꿉니다.
+  - 현재 꽃의 색이 $B_i$이면 에너지 $E_i$를 얻고 꽃의 색을 $A_i$로 바꿉니다.
+
+얻는 에너지는 음수일 수도 있습니다. 벚나무 $\alpha$는 사용할 수 있는 능력을 모두 합해 최대 $K_\alpha$번 쓸 수 있습니다. 같은 능력을 여러 번 써도 되고, 한 번도 쓰지 않는 능력이 있어도 됩니다.
+
+모든 벚나무의 꽃을 같은 색으로 만들 수 있는지 판정하세요. 가능하다면 꽃을 모두 같은 색으로 만들면서 얻을 수 있는 에너지 총합의 최댓값을 구하세요.
 
 ## 입력
 
-초기 색, 능력 정보와 각 나무의 사용 횟수 제한이 주어집니다.
+```text
+$C_{\mathrm{A}}\ C_{\mathrm{B}}\ C_{\mathrm{C}}\ C_{\mathrm{D}}\ C_{\mathrm{E}}\ C_{\mathrm{F}}\ C_{\mathrm{G}}\ C_{\mathrm{H}}\ C_{\mathrm{I}}\ C_{\mathrm{J}}\ C_{\mathrm{K}}\ C_{\mathrm{L}}\ C_{\mathrm{M}}\ C_{\mathrm{N}}\ C_{\mathrm{O}}\ C_{\mathrm{P}}\ C_{\mathrm{Q}}\ C_{\mathrm{R}}\ C_{\mathrm{S}}\ C_{\mathrm{T}}\ C_{\mathrm{U}}\ C_{\mathrm{V}}\ C_{\mathrm{W}}\ C_{\mathrm{X}}\ C_{\mathrm{Y}}\ C_{\mathrm{Z}}$
+$K_{\mathrm{A}}\ K_{\mathrm{B}}\ K_{\mathrm{C}}\ K_{\mathrm{D}}\ K_{\mathrm{E}}\ K_{\mathrm{F}}\ K_{\mathrm{G}}\ K_{\mathrm{H}}\ K_{\mathrm{I}}\ K_{\mathrm{J}}\ K_{\mathrm{K}}\ K_{\mathrm{L}}\ K_{\mathrm{M}}\ K_{\mathrm{N}}\ K_{\mathrm{O}}\ K_{\mathrm{P}}\ K_{\mathrm{Q}}\ K_{\mathrm{R}}\ K_{\mathrm{S}}\ K_{\mathrm{T}}\ K_{\mathrm{U}}\ K_{\mathrm{V}}\ K_{\mathrm{W}}\ K_{\mathrm{X}}\ K_{\mathrm{Y}}\ K_{\mathrm{Z}}$
+$N$
+$S_1\ A_1\ B_1\ E_1$
+$\vdots$
+$S_N\ A_N\ B_N\ E_N$
+```
+
+$C_{\mathrm{N}},K_{\mathrm{N}}$의 첨자는 벚나무 이름 `N`을 뜻하고, $S_N$의 첨자는 셋째 줄에 주어지는 능력의 개수 $N$을 뜻합니다.
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le C_\alpha\le 16$
+- $0\le K_\alpha\le 10^7$
+- $0\le N\le 2\times10^5$
+- $1\le A_i,B_i\le 16$
+- $A_i\ne B_i$
+- $-10^7\le E_i\le 10^7$
+- $S_i$는 영어 대문자로 이루어진 문자열입니다.
+- $|S_i|\le 30$
 
 ## 출력
 
-가능하면 최대 에너지 합을, 불가능하면 `-1`을 출력하세요.
+모든 벚나무의 꽃을 같은 색으로 만들 수 없으면 `Impossible`을 출력하세요. 가능하면 얻을 수 있는 에너지 총합의 최댓값을 출력하세요.
 
 ## 예제
 
@@ -55,9 +88,9 @@ CD 2 3 100
 
 다음과 같은 능력 사용은 불가능합니다.
 
-- 벚나무 `A`가 처음에 $[{\rm ABC}]$를 사용하기: 처음에는 색 $2$도 색 $3$도 아니므로 사용할 수 없습니다.
-- 벚나무 `D`가 $[{\rm ABE}]$를 사용하기: `ABE`에 `D`가 포함되지 않으므로 사용할 수 없습니다.
-- 벚나무 `A`가 $1\xrightarrow{[{\rm ABE}]}2\xrightarrow{[{\rm ABC}]}3$으로 바꾸기: $K_{{\rm A}}=1$이므로 능력을 $2$번 사용할 수 없습니다.
+- $\times$ 벚나무 `A`가 처음에 $[{\rm ABC}]$를 사용하기: 처음에는 색 $2$도 색 $3$도 아니므로 사용할 수 없습니다.
+- $\times$ 벚나무 `D`가 $[{\rm ABE}]$를 사용하기: `ABE`에 `D`가 포함되지 않으므로 사용할 수 없습니다.
+- $\times$ 벚나무 `A`가 $1\xrightarrow{[{\rm ABE}]}2\xrightarrow{[{\rm ABC}]}3$으로 바꾸기: $K_{{\rm A}}=1$이므로 능력을 $2$번 사용할 수 없습니다.
 
 ### 예제 2 {file="1_Sample_2.txt"}
 
@@ -75,7 +108,7 @@ CD 2 3 100
 Impossible
 ```
 
-$26$그루의 벚나무의 꽃 색이 서로 다른데 능력을 사용할 수 없으므로, 꽃 색을 같게 만들 수 없습니다.
+처음부터 모든 벚나무의 꽃 색이 같지는 않은데 능력을 사용할 수 없으므로, 꽃 색을 같게 만들 수 없습니다.
 
 ### 예제 3 {file="1_Sample_3.txt"}
 
