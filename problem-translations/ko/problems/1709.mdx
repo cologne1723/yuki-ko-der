@@ -6,24 +6,37 @@ problemId: 6545
 sourceTitle: "Indistinguishable by MEX"
 sourceHtmlSha256: "b9ec18bf3cdf5c7191bde983addc58a55b8d4c4a74e5ad344b0b53fb2ec5291e"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Indistinguishable by MEX"
 ---
 
-`0`부터 `N-1`까지의 순열 `P`가 주어집니다. 모든 구간 `[l,r]`에 대해 `P_l,...,P_r`의 MEX가 `Q_l,...,Q_r`의 MEX와 같아지는 순열 `Q`의 개수를 `998244353`으로 나눈 나머지를 구하세요.
+## 문제 설명
 
-## 제약
+$\mathrm{mex}(x_1,x_2,\ldots,x_k)$는 $x_1,x_2,\ldots,x_k$에 포함되지 않은 가장 작은 음이 아닌 정수를 뜻합니다.
 
-- `1 <= N <= 2 * 10^5`
-- `P`는 `0,...,N-1`의 순열입니다.
+$0$부터 $N-1$까지의 정수로 이루어진 길이 $N$의 순열 $P=(P_1,P_2,\ldots,P_N)$이 주어집니다. 같은 정수들로 이루어진 순열 $Q$ 중 다음 조건을 만족하는 순열의 개수를 $998\,244\,353$으로 나눈 나머지를 구하세요.
+
+**조건**
+
+- $1\le l\le r\le N$인 모든 정수 쌍 $(l,r)$에 대해 $\mathrm{mex}(P_l,P_{l+1},\ldots,P_r)=\mathrm{mex}(Q_l,Q_{l+1},\ldots,Q_r)$입니다.
 
 ## 입력
 
-`N`과 순열 `P`가 주어집니다.
+```text
+$N$
+$P_1\ P_2\ \dots\ P_N$
+```
+
+## 제한
+
+- $1\le N\le 2\times 10^5$
+- $0\le P_i\le N-1$
+- $i\ne j$이면 $P_i\ne P_j$입니다.
+- 입력은 모두 정수입니다.
 
 ## 출력
 
-조건을 만족하는 순열 `Q`의 개수를 출력하세요.
+조건을 만족하는 순열의 개수를 $998\,244\,353$으로 나눈 나머지를 출력하고 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -41,6 +54,12 @@ title: "Indistinguishable by MEX"
 ```text
 2
 ```
+
+$Q=(1,2,3,0)$이라고 하면, 예를 들어 $\mathrm{mex}(P_2,P_3,P_4)=\mathrm{mex}(Q_2,Q_3,Q_4)=1$입니다.
+
+다른 모든 $l,r$에 대해서도 $\mathrm{mex}(P_l,P_{l+1},\ldots,P_r)=\mathrm{mex}(Q_l,Q_{l+1},\ldots,Q_r)$이므로 $Q$는 조건을 만족합니다.
+
+조건을 만족하는 순열은 이 $Q$와 $P$ 자신으로 두 가지입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
