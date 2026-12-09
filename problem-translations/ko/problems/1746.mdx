@@ -6,24 +6,30 @@ problemId: 6811
 sourceTitle: "Sqrt Integer Segments"
 sourceHtmlSha256: "6e5bf17f985e9c838ef3f06eb71d60b61cf0ebfaa3f95e0f7685677a771b7387"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sqrt Integer Segments"
 ---
 
-양의 정수 수열 `a`가 주어집니다. 구간 `I=[l,r]`의 곱의 제곱근이 정수가 되는 구간의 개수를 구하세요.
+## 문제 설명
 
-## 제약
-
-- `1 <= n <= 2 * 10^5`
-- `1 <= a_i <= 10^6`
+길이가 $n$인 양의 정수 수열 $\{a_i\}$가 주어집니다. $\sqrt{\prod_{i\in I}a_i}\in\mathbb{Z}$를 만족하는 구간 $I=[l,r]\ (1\le l\le r\le n)$의 개수를 구하세요.
 
 ## 입력
 
-`n`과 수열 `a`가 주어집니다.
+```text
+$n$
+$a_1\ a_2\ \dots\ a_n$
+```
+
+## 제한
+
+- $1\le n\le 2\times 10^5$
+- $1\le a_i\le 10^6$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-조건을 만족하는 구간의 개수를 출력하세요.
+조건을 만족하는 구간의 개수를 출력하고, 마지막에 줄을 바꾸세요.
 
 ## 예제
 
@@ -41,6 +47,8 @@ title: "Sqrt Integer Segments"
 ```text
 4
 ```
+
+조건을 만족하는 구간은 $I=[1,1], [5,6], [2,5], [1,5]$뿐입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
