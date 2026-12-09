@@ -6,23 +6,36 @@ problemId: 6893
 sourceTitle: "GCD on Blackboard in yukicoder"
 sourceHtmlSha256: "82bd81c414a357e245a4225bb81689b1ad6e1e7734a5c5258c81db4d8cdf964a"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "GCD on Blackboard in yukicoder"
 ---
 
-칠판에 정수 `N`개가 있습니다. `K=0,1,...,N-1` 각각에 대해 정확히 `K`개를 골라 `1` 이상 `10^6` 이하의 원하는 정수로 바꿀 때, 바꾼 뒤 전체 최대공약수의 최댓값을 구하세요.
+## 문제 설명
 
-## 제약
+$K=0,1,\ldots,N-1$ 각각에 대해 다음 문제를 푸세요.
 
-- `2 <= N <= 2 * 10^5`
+> 칠판에 정수 $A_1,A_2,\ldots,A_N$이 적혀 있습니다. 이 중 정확히 $K$개를 골라 각각 $1$ 이상 $10^6$ 이하의 원하는 정수로 바꿉니다. 원래 수와 같은 수로 바꿔도 됩니다.
+>
+> 바꾼 뒤 칠판에 적힌 $N$개 정수의 최대공약수가 가질 수 있는 최댓값을 구하세요.
+
+이 문제의 바탕이 된 문제는 [ABC125-C (GCD on Blackboard)](https://atcoder.jp/contests/abc125/tasks/abc125_c)입니다.
 
 ## 입력
 
-`N`과 정수 `A_1,...,A_N`이 주어집니다.
+```text
+$N$
+$A_1\ A_2\ \ldots\ A_N$
+```
+
+## 제한
+
+- $2\leq N\leq 2\times 10^5$
+- $1\leq A_i\leq 10^6$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-각 `K`에 대한 답을 한 줄에 하나씩 출력하세요.
+총 $N$줄을 출력하세요. $i$번째 줄에는 $K=i-1$일 때의 답을 출력하세요.
 
 ## 예제
 
@@ -43,6 +56,10 @@ title: "GCD on Blackboard in yukicoder"
 12
 ```
 
+- $K=0$이면 아무 수도 바꾸지 않으므로 $\gcd(8,6,12)=2$입니다.
+- $K=1$이면 예를 들어 $8$을 $12$로 바꿔 $\gcd(12,6,12)=6$을 얻을 수 있고, 이것이 최댓값입니다.
+- $K=2$이면 예를 들어 $8$을 $36$으로, $6$을 $24$로 바꿔 $\gcd(36,24,12)=12$를 얻을 수 있고, 이것이 최댓값입니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -58,3 +75,5 @@ title: "GCD on Blackboard in yukicoder"
 1000000
 1000000
 ```
+
+원래 수와 같은 수로 바꿔도 됩니다.
