@@ -6,24 +6,34 @@ problemId: 7109
 sourceTitle: "Sequence Distance"
 sourceHtmlSha256: "6f85db1d984871033697dc305b89806c6eaad6020cf3b8ff7b0a525fd3bde8df"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Sequence Distance"
 ---
 
-같은 길이의 양의 정수 수열 `A,B` 중, 모든 원소가 `1` 이상 `N` 이하이고 각각 엄격히 증가하며 $\sum_{i=1}^{\lvert A\rvert}\lvert A_i-B_i\rvert=M$인 쌍의 개수를 구하세요.
+## 문제 설명
 
-## 제약
+다음 조건을 모두 만족하는 양의 정수 수열의 순서쌍 $(A,B)$의 개수를 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
-- `1 <= N <= 5000`
-- `1 <= M <= 1000`
+- $A$와 $B$의 길이는 같습니다.
+- 두 수열의 모든 원소는 $1$ 이상 $N$ 이하입니다.
+- $A$와 $B$는 각각 엄격히 증가합니다.
+- $\displaystyle \sum_{i=1}^{|A|} |A_i-B_i| = M$
 
 ## 입력
 
-`N M`이 주어집니다.
+```text
+$N\ M$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1\le N\le 5\,000$
+- $1\le M\le 1\,000$
 
 ## 출력
 
-답을 `998244353`으로 나눈 나머지를 출력하세요.
+답을 한 줄에 출력하세요.
 
 ## 예제
 
@@ -40,6 +50,8 @@ title: "Sequence Distance"
 ```text
 8
 ```
+
+조건을 만족하는 순서쌍은 $A=(1,2), B=(2,4)$와 $A=(1,2,3), B=(2,3,4)$를 포함해 모두 $8$가지입니다.
 
 ### 예제 2 {file=""}
 
