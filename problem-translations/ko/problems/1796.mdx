@@ -6,23 +6,41 @@ problemId: 5373
 sourceTitle: "木上のクーロン"
 sourceHtmlSha256: "7f82f3b0c6f476105dd8b79dda1e50f8767c08a711eb875e063f4c9904ef4de6"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "트리 위의 쿨롱"
 ---
 
-정점 `N`개의 무향 트리와 각 정점의 값 `Q_i`가 주어집니다. `dist(u,v)`를 두 정점 사이 단순 경로의 간선 수라 할 때, 각 `p`에 대해
+## 문제 설명
 
-`E_p = sum_i ((N!)^2 * Q_i) / (dist(p,i)+1)^2`
+정점이 $N$개인 무향 트리가 있습니다. 정점에는 $1$부터 $N$까지 번호가 붙어 있고, $i$번 간선은 정점 $u_i$와 $v_i$를 연결합니다 $(1\le i\le N-1)$. 정점 $i$의 값은 $Q_i$입니다.
 
-를 계산하고 `998244353`으로 나눈 나머지를 출력하세요.
+두 정점 $u,v$ 사이의 단순 경로에 포함된 간선 수를 $\text{dist}(u,v)$라 합니다. $k_0=(N!)^2$라 할 때, 각 $p=1,2,\ldots,N$에 대해 음이 아닌 정수 $E_p$를 다음과 같이 정의합니다.
+
+> $\begin{aligned} E_p = \sum_{i=1}^{N} \frac{k_0Q_i}{(\text{dist}(p,i)+1)^2} \end{aligned}$
+
+각 $E_p$를 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
 ## 입력
 
-트리와 정점 값이 주어집니다.
+```text
+$N$
+$Q_1\ Q_2\ \ldots\ Q_N$
+$u_1\ v_1$
+$u_2\ v_2$
+$\vdots$
+$u_{N-1}\ v_{N-1}$
+```
+
+## 제한
+
+- 모든 입력은 정수입니다.
+- $2\le N\le 200\,000$
+- $1\le u_i<v_i\le N$
+- $0\le Q_i\le 998\,244\,352$
 
 ## 출력
 
-각 `E_p`의 나머지를 출력하세요.
+$N$줄을 출력하세요. $p$번째 줄에는 $E_p$를 $998\,244\,353$으로 나눈 나머지를 출력하세요. 마지막에 줄바꿈 문자를 출력하세요.
 
 ## 예제
 
@@ -42,6 +60,12 @@ title: "트리 위의 쿨롱"
 6
 9
 ```
+
+$k_0=(2!)^2=4$입니다.
+
+$\begin{aligned} E_1=\frac{4\times 1}{1}+\frac{4\times 2}{4}=6 \end{aligned}$입니다.
+
+$\begin{aligned} E_2=\frac{4\times 1}{4}+\frac{4\times 2}{1}=9 \end{aligned}$입니다.
 
 ### 예제 2 {file=""}
 
