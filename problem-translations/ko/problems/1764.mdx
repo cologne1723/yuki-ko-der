@@ -6,25 +6,39 @@ problemId: 7051
 sourceTitle: "Square"
 sourceHtmlSha256: "32b473338fbf4597b07267e55e5345d4fba6deee874235bd236f9421de983f7b"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Square"
 ---
 
-네 큐를 다음과 같이 초기화합니다: `queue0=(A,E)`, `queue1=(B)`, `queue2=(C)`, `queue3=(D)`.
+## 문제 설명
 
-`i+1`번째 작업에서 `queue(i mod 4)`의 앞 원소를 꺼내 `queue((i+1) mod 4)`의 뒤에 넣습니다. `K`번 작업 후 네 큐의 상태를 출력하세요.
+영어 대문자를 담은 큐 네 개의 초기 상태는 다음과 같습니다.
 
-## 제약
+```text
+$\mathrm{queue}\ 0 = (\text{A,E})$
+$\mathrm{queue}\ 1 = (\text{B})$
+$\mathrm{queue}\ 2 = (\text{C})$
+$\mathrm{queue}\ 3 = (\text{D})$
+```
 
-- `1 <= K <= 100`
+다음 연산을 $K$번 수행한 뒤 각 큐의 상태를 출력하세요.
+
+- $i+1$번째 연산에서는 큐 $i\bmod 4$의 맨 앞 원소를 꺼내 큐 $(i+1)\bmod 4$의 맨 뒤에 넣습니다. 여기서 $0\le i<K$입니다.
 
 ## 입력
 
-`K`가 주어집니다.
+```text
+$K$
+```
+
+## 제한
+
+- $K$는 정수입니다.
+- $1\le K\le 100$
 
 ## 출력
 
-네 큐의 상태를 출력하세요.
+네 줄에 걸쳐 출력하세요. $i+1$번째 줄에는 연산이 끝난 뒤 큐 $i$에 들어 있는 원소를 맨 앞부터 순서대로 공백 없이 출력하세요. 여기서 $0\le i<4$입니다. 마지막에 줄바꿈 문자를 출력하세요. 자세한 형식은 예제를 참고하세요.
 
 ## 예제
 
@@ -44,6 +58,8 @@ BA
 C
 D
 ```
+
+첫 번째 연산에서는 큐 $0$의 맨 앞 원소 `A`를 꺼내 큐 $1$의 맨 뒤에 넣습니다. 따라서 큐 $1$의 원소는 `BA` 순서로 출력됩니다.
 
 ### 예제 2 {file=""}
 
