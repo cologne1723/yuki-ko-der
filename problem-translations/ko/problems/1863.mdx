@@ -6,27 +6,38 @@ problemId: 6234
 sourceTitle: "Xor Sum 2...?"
 sourceHtmlSha256: "c6bf8b90a4a00ca39ec5838db1b1b97aaf7077e581a5053f80f279a32b491e87"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Xor Sum 2...?"
 ---
 
-길이 $N$의 양의 정수열 $A,B$가 주어지며 $B$의 원소는 0 또는 1입니다. 다음을 만족하는 $1\le l\le r\le N$의 개수를 구하세요.
+## 문제 설명
 
-$$\sum_{i=l}^{r}A_i\;\mathbin{-}\;(A_l\oplus\cdots\oplus A_r)=B_l\oplus\cdots\oplus B_r$$
+길이가 각각 $N$인 두 수열 $A, B$가 주어집니다. $A$의 각 항은 양의 정수이고, $B$의 각 항은 $0$ 또는 $1$입니다.
+
+다음 조건을 만족하는 정수 쌍 $(l, r)$ ($1 \leq l \leq r \leq N$)의 개수를 구하세요.
+
+- $(A_l+A_{l+1}+\cdots+A_r)-(A_l\oplus A_{l+1}\oplus\cdots\oplus A_r)=B_l\oplus B_{l+1}\oplus\cdots\oplus B_r$
+
+여기서 $a \oplus b$는 $a$와 $b$의 비트별 배타적 논리합(XOR)을 나타냅니다.
 
 ## 입력
 
 ```text
-N
-A_1 A_2 ... A_N
-B_1 B_2 ... B_N
+$N$
+$A_1\ A_2\ \ldots\ A_N$
+$B_1\ B_2\ \ldots\ B_N$
 ```
 
-$1\le N\le10^5$, $1\le A_i\le10^9$, $B_i\in\{0,1\}$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \leq N \leq 10^5$
+- $1 \leq A_i \leq 10^9$
+- $B_i$는 $0$ 또는 $1$입니다.
 
 ## 출력
 
-조건을 만족하는 구간 수를 출력하세요.
+조건을 만족하는 정수 쌍 $(l,r)$의 개수를 출력하고 줄바꿈하세요.
 
 ## 예제
 
@@ -46,6 +57,8 @@ $1\le N\le10^5$, $1\le A_i\le10^9$, $B_i\in\{0,1\}$입니다.
 4
 ```
 
+$(l,r)=(2,2),(2,3),(3,3),(5,5)$가 조건을 만족합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -61,6 +74,8 @@ $1\le N\le10^5$, $1\le A_i\le10^9$, $B_i\in\{0,1\}$입니다.
 ```text
 0
 ```
+
+조건을 만족하는 쌍이 하나도 없습니다.
 
 ### 예제 3 {file=""}
 
