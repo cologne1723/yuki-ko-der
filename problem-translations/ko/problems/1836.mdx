@@ -6,23 +6,33 @@ problemId: 7180
 sourceTitle: "Max Matrix"
 sourceHtmlSha256: "17311036f764ebf401ae45108f2bd64668cd93e76db0a1d73489c702d8f1b697"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Max Matrix"
 ---
 
-$H$행 $W$열 행렬 $C$ 중 다음 조건을 만족하는 것의 개수를 구하세요. 모든 원소 $C_{i,j}$는 $1$ 이상 $M$ 이하이고, 어떤 정수열 $a,b$가 존재하여 모든 $i,j$에 대해 $C_{i,j}=\max(a_i,b_j)$입니다.
+## 문제 설명
+
+$H$행 $W$열의 행렬 $C$ 중 다음 조건을 모두 만족하는 것은 몇 가지인지 구하세요.
+
+- $C$의 각 성분 $C_{i,j}\ (1 \le i \le H, 1 \le j \le W)$는 $1$ 이상 $M$ 이하의 정수입니다.
+- 두 정수열 $a = (a_1, a_2, \dots, a_H), b = (b_1, b_2, \dots, b_W)$가 존재하여, 모든 정수 $i, j\ (1 \le i \le H, 1 \le j \le W)$에 대해 $C_{i,j} = \max(a_i, b_j)$가 성립합니다.
+
+답이 매우 커질 수 있으므로 $998\,244\,353$으로 나눈 나머지를 출력하세요.
 
 ## 입력
 
 ```text
-H W M
+$H\ W\ M$
 ```
 
-$1\le H,W,M\le2\times10^5$입니다.
+## 제한
+
+- $1 \le H, W, M \le 2 \times 10^5$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-조건을 만족하는 행렬의 개수를 $998244353$으로 나눈 나머지를 출력하세요.
+조건을 만족하는 행렬 $C$의 개수를 $998\,244\,353$으로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -39,6 +49,10 @@ $1\le H,W,M\le2\times10^5$입니다.
 ```text
 10
 ```
+
+$C = \begin{pmatrix} 1 & 1 \\ 1 & 1 \\ \end{pmatrix}, \begin{pmatrix} 2 & 2 \\ 2 & 2 \\ \end{pmatrix}, \begin{pmatrix} 2 & 1 \\ 2 & 1 \\ \end{pmatrix}, \begin{pmatrix} 2 & 2 \\ 2 & 1 \\ \end{pmatrix}$ 등 $10$가지입니다.
+
+예를 들어 $C = \begin{pmatrix} 2 & 2 \\ 2 & 1 \\ \end{pmatrix}$는 $a = (2, 1), b = (2, 1)$일 때 두 번째 조건을 만족합니다.
 
 ### 예제 2 {file=""}
 
