@@ -6,24 +6,32 @@ problemId: 7861
 sourceTitle: "Xor of Sum"
 sourceHtmlSha256: "91a1cb6b5ed75d07671d19786cbdebc810c1067c1872bb97f5d605617b66a0c0"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Xor of Sum"
 ---
 
-양의 정수 $N$과 길이 $N$의 양의 정수열 $A$가 주어집니다. 모든 비연속일 수 있는 공집합이 아닌 부분 수열의 합을 구하고, 그 값들을 모두 XOR한 결과를 출력하세요.
+## 문제 설명
+
+양의 정수 $N$과 길이가 $N$인 양의 정수 수열 $A$가 주어집니다.
+
+$A$의 비어 있지 않은 각 부분 수열에 대해 그 원소의 합을 구하세요. 부분 수열을 이루는 원소의 위치는 연속하지 않아도 됩니다. 이렇게 구한 합들을 모두 비트별 배타적 논리합($\mathrm{xor}$)한 값을 구하세요.
 
 ## 입력
 
 ```text
-N
-A_1 A_2 ... A_N
+$\large N$
+$\large A_1\ A_2\ \ldots\ A_N$
 ```
 
-$1\le N\le2000$, $1\le A_i\le2000$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le N \le 2\,000$
+- $1 \le A_i \le 2\,000$
 
 ## 출력
 
-답을 출력하세요.
+각 부분 수열의 원소 합을 모두 XOR한 값을 출력하세요.
 
 ## 예제
 
@@ -41,6 +49,8 @@ $1\le N\le2000$, $1\le A_i\le2000$입니다.
 ```text
 4
 ```
+
+$1 \oplus 2 \oplus 3 \oplus 3 \oplus 4 \oplus 5 \oplus 6 = 4$입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
