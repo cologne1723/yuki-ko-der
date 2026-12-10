@@ -6,11 +6,19 @@ problemId: 7290
 sourceTitle: "Flat Permutation"
 sourceHtmlSha256: "6498b69a18b22f57e13e5f8cfccc094f8a96c262083711b338a005729c66b164"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Flat Permutation"
 ---
 
-$(1,2,\ldots,N)$의 순열 $P$ 중 $P_1=X$, $P_N=Y$, 모든 $i$에 대해 $\lvert P_{i+1}-P_i\rvert\le2$를 만족하는 것의 개수를 구하세요.
+## 문제 설명
+
+정수 $N, X, Y$가 주어집니다. $(1, 2, \ldots, N)$의 순열 $P = (P_1, P_2, \ldots, P_N)$ 중 다음 조건을 모두 만족하는 것의 개수를 구하세요.
+
+- $P_1 = X$
+- $P_N = Y$
+- $|P_{i+1} - P_i| \leq 2$ ($1 \leq i \leq N - 1$)
+
+답은 매우 커질 수 있으므로 $998\,244\,353$으로 나눈 나머지를 출력하세요.
 
 ## 입력
 
@@ -18,11 +26,16 @@ $(1,2,\ldots,N)$의 순열 $P$ 중 $P_1=X$, $P_N=Y$, 모든 $i$에 대해 $\lver
 $N\ X\ Y$
 ```
 
-$2\le N\le2\times10^5$, $1\le X,Y\le N$, $X\ne Y$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2 \leq N \leq 2 \times 10^5$
+- $1 \leq X, Y \leq N$
+- $X \neq Y$
 
 ## 출력
 
-조건을 만족하는 순열의 개수를 $998244353$으로 나눈 나머지를 출력하세요.
+조건을 만족하는 순열의 개수를 $998\,244\,353$으로 나눈 나머지를 출력하고 줄바꿈하세요.
 
 ## 예제
 
@@ -40,6 +53,8 @@ $2\le N\le2\times10^5$, $1\le X,Y\le N$, $X\ne Y$입니다.
 2
 ```
 
+조건을 만족하는 순열은 두 가지이며, $P = (1, 2, 3, 4), (1, 3, 2, 4)$입니다.
+
 ### 예제 2 {file="01_sample_02.txt"}
 
 #### 입력
@@ -53,6 +68,8 @@ $2\le N\le2\times10^5$, $1\le X,Y\le N$, $X\ne Y$입니다.
 ```text
 1
 ```
+
+$P = (3, 1, 2, 4, 6, 5)$만 조건을 만족합니다.
 
 ### 예제 3 {file="01_sample_03.txt"}
 
@@ -68,6 +85,8 @@ $2\le N\le2\times10^5$, $1\le X,Y\le N$, $X\ne Y$입니다.
 0
 ```
 
+조건을 만족하는 $P$는 존재하지 않습니다.
+
 ### 예제 4 {file="01_sample_04.txt"}
 
 #### 입력
@@ -81,3 +100,5 @@ $2\le N\le2\times10^5$, $1\le X,Y\le N$, $X\ne Y$입니다.
 ```text
 889048175
 ```
+
+$998\,244\,353$으로 나눈 나머지를 출력하세요.
