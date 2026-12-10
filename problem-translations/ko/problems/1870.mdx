@@ -6,31 +6,37 @@ problemId: 7089
 sourceTitle: "Xor Matrix"
 sourceHtmlSha256: "9a5b4bbabd8888f66ee935181543080ccdc456df40031b17cc85027d9c70dfc4"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Xor Matrix"
 ---
 
-다음 조건을 만족하는 $N\times M$ 정수 행렬 $C$의 개수를 $998244353$으로 나눈 나머지를 구하세요.
+## 문제 설명
 
-## 조건
+다음 조건을 만족하는 $N \times M$ 정수 행렬 $C$의 개수를 $998\,244\,353$으로 나눈 나머지를 구하세요.
 
-- $0\le C_{i,j}<2^{20}$
-- 모든 $i$에 대해 $C_{i,1}\oplus\cdots\oplus C_{i,M}=A_i$
-- 모든 $j$에 대해 $C_{1,j}\oplus\cdots\oplus C_{N,j}=B_j$
+- $0 \le C_{i,j} < 2^{20}$
+- 모든 $i$에 대해 $C_{i,1} \oplus C_{i,2} \oplus \ldots \oplus C_{i,M} = A_i$
+- 모든 $j$에 대해 $C_{1,j} \oplus C_{2,j} \oplus \ldots \oplus C_{N,j} = B_j$
+
+단, $a \oplus b$는 $a$와 $b$의 비트별 배타적 논리합(XOR)을 나타냅니다.
 
 ## 입력
 
 ```text
-N M
-A_1 A_2 ... A_N
-B_1 B_2 ... B_M
+$N\ M$
+$A_1\ A_2\ \ldots\ A_N$
+$B_1\ B_2\ \ldots\ B_M$
 ```
 
-$1\le N,M\le2\times10^5$, $0\le A_i,B_j<2^{20}$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le N, M \le 2 \times 10^5$
+- $0 \le A_i, B_j < 2^{20}$
 
 ## 출력
 
-답을 출력하세요.
+조건을 만족하는 행렬의 개수를 $998\,244\,353$으로 나눈 나머지를 출력하세요.
 
 ## 예제
 
@@ -50,6 +56,8 @@ $1\le N,M\le2\times10^5$, $0\le A_i,B_j<2^{20}$입니다.
 1
 ```
 
+$C_{1,1} = 13, C_{2,1} = 6$인 행렬이 조건을 만족합니다.
+
 ### 예제 2 {file=""}
 
 #### 입력
@@ -66,6 +74,8 @@ $1\le N,M\le2\times10^5$, $0\le A_i,B_j<2^{20}$입니다.
 0
 ```
 
+조건을 만족하는 $C$는 존재하지 않습니다.
+
 ### 예제 3 {file=""}
 
 #### 입력
@@ -81,3 +91,5 @@ $1\le N,M\le2\times10^5$, $0\le A_i,B_j<2^{20}$입니다.
 ```text
 789997404
 ```
+
+$998\,244\,353$으로 나눈 나머지를 구해야 함을 잊지 마세요.
