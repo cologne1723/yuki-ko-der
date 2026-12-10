@@ -6,27 +6,36 @@ problemId: 7344
 sourceTitle: "Doubling?"
 sourceHtmlSha256: "2334921ebc196bdeb816ad54e69e14e840d278336445387a6e7b3fdd11c01606"
 humanReview: []
-machineReview: unreviewed
+machineReview: approved
 title: "Doubling?"
 ---
 
-양의 정수 $N,M$이 주어집니다. $A_1=1$이고 $2\le i\le N$에 대해 $A_i\le M$이며 $A_i=2A_{i-1}$ 또는 $2A_{i-1}-1$인 양의 정수열 $A$를 생각합니다.
+## 문제 설명
 
-## 문제
+양의 정수 $N, M$이 주어집니다. 여기서 다음 조건을 모두 만족하는 양의 정수열 $A = (A_1, A_2, \ldots, A_N)$을 생각합니다.
 
-조건을 만족하면서 원소 합이 최대인 수열을 구하고, 그 합을 출력하세요.
+- $A_1 = 1$
+- 모든 $i\ (2 \le i \le N)$에 대해 $A_i \le M$
+- 모든 $i\ (2 \le i \le N)$에 대해 $A_i = 2A_{i-1}$ 또는 $A_i = 2A_{i-1} - 1$
+
+주어진 제한에서는 조건을 만족하는 수열 $A$가 항상 존재합니다. 그러한 수열 중 원소의 합이 가장 큰 수열을 찾아 그 합을 출력하세요.
+
+(원안: [Cyanmond](https://yukicoder.me/users/11820))
 
 ## 입력
 
 ```text
-N M
+$N\ M$
 ```
 
-$1\le N,M\le10^9$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \leq N, M \leq 10^9$
 
 ## 출력
 
-최대 합을 출력하세요.
+조건을 만족하는 수열의 원소 합의 최댓값을 한 줄에 출력하세요.
 
 ## 예제
 
@@ -43,6 +52,8 @@ $1\le N,M\le10^9$입니다.
 ```text
 11
 ```
+
+$A = (1, 2, 3, 5)$로 하는 것이 최적입니다.
 
 ### 예제 2 {file="01_sample_02.txt"}
 
