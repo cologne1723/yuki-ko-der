@@ -10,19 +10,28 @@ machineReview: unreviewed
 title: "Xor Min"
 ---
 
-정수 $A,B$가 주어집니다. $0\le x\le A$, $0\le y\le B$를 만족하는 $x,y$에 대해 $\min(x,y,x\oplus y)$의 최댓값을 구하세요.
+## 문제 설명
+
+정수 $A, B$가 주어집니다.
+
+정수 $x,y$가 $0 \le x \le A$와 $0 \le y \le B$를 만족할 때, $\min (x, y, x \oplus y)$의 최댓값을 구하세요.
+
+여기서 $\oplus$는 비트 단위 배타적 논리합(XOR)을 뜻합니다.
 
 ## 입력
 
 ```text
-A B
+$A \ B$
 ```
 
-$1\le A,B\le10^9$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le A,B \le 10^9$
 
 ## 출력
 
-최댓값을 출력하세요.
+$\min (x, y, x \oplus y)$의 최댓값을 출력하세요. 마지막에 줄바꿈을 출력하세요.
 
 ## 예제
 
@@ -39,6 +48,10 @@ $1\le A,B\le10^9$입니다.
 ```text
 1
 ```
+
+$x = 2, y = 1$로 두면 $x \oplus y = 3$이 되어 $\min (x, y, x \oplus y) = 1$이 됩니다.
+
+한편, $x = 2, y = 2$로 두면 $x \oplus y = 0$이 되어 $\min (x, y, x \oplus y) = 0$이 됩니다.
 
 ### 예제 2 {file=""}
 

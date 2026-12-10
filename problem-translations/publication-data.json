@@ -8038,7 +8038,7 @@
       "problemNo": 422,
       "sourceHtmlSha256": "79216dc25a0c4d16fd7fd9b268a69b7dfe87e17f1c3d02712940bf4472a6348c",
       "sourceSamplesSha256": "232ba5eec6d9671972068c710719465ff1dbc60f226e592b326d938fd6c1aa73",
-      "translationSamplesSha256": "38484d125698e405faa7980e592232757e6ef3d182ad2ad261f1780700e90165",
+      "translationSamplesSha256": "232ba5eec6d9671972068c710719465ff1dbc60f226e592b326d938fd6c1aa73",
       "sourceSampleIndices": [
         0,
         1
@@ -8991,9 +8991,9 @@
       "problemNo": 471,
       "sourceHtmlSha256": "b9e0017e75ea8b62cafb8a732ddcf8b384601008faa29419ffb8eb7c69499245",
       "sourceSamplesSha256": "030df875eb4d14c8913394acf79ae4834b3cde4874fccd04961383ce4c8d2d6e",
-      "translationSamplesSha256": "f6b710c69fabeb0adb308e13b48584b9d3b826f9a7603a8dc8fee055052e9408",
+      "translationSamplesSha256": "030df875eb4d14c8913394acf79ae4834b3cde4874fccd04961383ce4c8d2d6e",
       "sourceSampleIndices": [
-        1
+        0
       ],
       "pageHtmlSha256": "8bfbb0624f091d7022ee03b25081fb2c5534c0cf40e8f877c5106897f7fde1f9",
       "profile": {
@@ -11615,14 +11615,14 @@
       "problemNo": 611,
       "sourceHtmlSha256": "9049a9f4dc073dad9af68a0c84ad75ab7a9b94f97d06bf71d9b50e2660e4cde3",
       "sourceSamplesSha256": "4d9b2b621e4a24f48904a333678b14084df6ffe40dbca55e4e369fa5da456e15",
-      "translationSamplesSha256": "47ddfae1687fc2a020d397dee2c789563c2995b178b79c2e9f0d76a99ea3670c",
+      "translationSamplesSha256": "4d9b2b621e4a24f48904a333678b14084df6ffe40dbca55e4e369fa5da456e15",
       "sourceSampleIndices": [
         0,
         1,
         2,
         3,
-        5,
-        6
+        4,
+        5
       ],
       "pageHtmlSha256": "086c806defb25aec06c92f2f66dc518afd81bd3058b05cffefca9f2c8af35cd0",
       "profile": {
@@ -12159,12 +12159,12 @@
       "problemNo": 640,
       "sourceHtmlSha256": "e8f42e2c79899ce0b6632def0f0d4958f13813d37ad2f4b547f32310e971745b",
       "sourceSamplesSha256": "373d39ca71e01719ae0a4ca1b9da5c42800a1658a59fbae68cd37769b9f10a1a",
-      "translationSamplesSha256": "82f19a87012ac7dedb136130480ffe0013df4150d51b6bb20531b897e5ba3e7f",
+      "translationSamplesSha256": "373d39ca71e01719ae0a4ca1b9da5c42800a1658a59fbae68cd37769b9f10a1a",
       "sourceSampleIndices": [
         0,
         1,
-        3,
-        4
+        2,
+        3
       ],
       "pageHtmlSha256": "c68c75fa1b6612096e5d3589640c5201ba13adc48f318372d68231f57f453699",
       "profile": {
@@ -16765,7 +16765,7 @@
       "problemNo": 886,
       "sourceHtmlSha256": "ce22ab78a8538ad771525c49c7082c78d4dfbd8a3815c2617f01c2e646ae36f1",
       "sourceSamplesSha256": "bd58950e18babf2ee68fc70c543a00575177691d7e7fa019f0437e00d01752b9",
-      "translationSamplesSha256": "527d3fe542606de6ad6e6b69ec9de0871d91d82d1d0619a93cc82710cc5e8125",
+      "translationSamplesSha256": "bd58950e18babf2ee68fc70c543a00575177691d7e7fa019f0437e00d01752b9",
       "sourceSampleIndices": [
         0,
         1,
@@ -16773,8 +16773,8 @@
         3,
         4,
         5,
-        7,
-        8
+        6,
+        7
       ],
       "pageHtmlSha256": "f2207959b7115e6b734650b6f2910db766f0db0f09a0576a015f33a0463f4216",
       "profile": {
@@ -35146,12 +35146,12 @@
       "problemNo": 1888,
       "sourceHtmlSha256": "4b9b94198149b9bc6190bdd5ea6794555fd3a16e84ed5f2990981c767aa3f8d4",
       "sourceSamplesSha256": "135ca6bf89cbbd3610cbd755b1b6730cc3837fc1d385cb1f88eb6cfb84881672",
-      "translationSamplesSha256": "135ca6bf89cbbd3610cbd755b1b6730cc3837fc1d385cb1f88eb6cfb84881672",
+      "translationSamplesSha256": "4fcd73eff6ec2bd79d60e9ad337db86e22d5a3474b07d7361447f8a53815b5c1",
       "sourceSampleIndices": [
         0,
         1,
-        2,
-        3
+        3,
+        4
       ],
       "pageHtmlSha256": "fec4a2e66bd8cf272191e3f909025c77a578ab5e79e53fc2a380967560d9ab6d",
       "profile": {

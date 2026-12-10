@@ -10,15 +10,45 @@ machineReview: unreviewed
 title: "Distanced Characters"
 ---
 
-소문자 문자열 $S$가 주어집니다. 모든 문자쌍 $(\alpha,\beta)$에 대해, $S_i=\alpha$, $S_j=\beta$, $i<j$인 모든 경우에 $i+D_{\alpha,\beta}\le j$가 성립하는지 판정하세요.
+## 문제 설명
+
+영어 소문자로 이루어진 문자열 $S$가 주어집니다.
+영어 소문자 쌍 $(\alpha, \beta)$ 각각에 대해 다음 조건을 만족하는지 판정하세요.
+
+- $S_i = \alpha$, $S_j = \beta$를 만족하는 임의의 $1 \le i < j \le N$에 대해 $i + D_{\alpha, \beta} \le j$
 
 ## 입력
 
-문자열 $S$와 알파벳 순서의 $26\times26$ 정수 행렬 $D$가 주어집니다. $1\le\lvert S\rvert\le2\times10^5$, $0\le D_{\alpha,\beta}\le2\times10^5$입니다.
+```text
+$S$
+$D_{\mathtt{a},\mathtt{a}}\ D_{\mathtt{a},\mathtt{b}}\ \dots\ D_{\mathtt{a},\mathtt{z}}$
+$D_{\mathtt{b},\mathtt{a}}\ D_{\mathtt{b},\mathtt{b}}\ \dots\ D_{\mathtt{b},\mathtt{z}}$
+$\vdots$
+$D_{\mathtt{z},\mathtt{a}}\ D_{\mathtt{z},\mathtt{b}}\ \dots\ D_{\mathtt{z},\mathtt{z}}$
+```
+
+참고) $D$는 두 첨자 모두 알파벳 순으로 나열되어 있습니다.
+
+## 제한
+
+- $S$는 영어 소문자로 이루어진 문자열입니다.
+- $1 \le |S| \le 2 \times 10^5$
+- $D_{\alpha, \beta}$는 정수이며 $0 \le D_{\alpha, \beta} \le 2 \times 10^5$ ($\alpha, \beta$는 임의의 영어 소문자)
 
 ## 출력
 
-조건을 만족하면 `Y`, 만족하지 않으면 `N`을 각 문자쌍에 대해 공백으로 구분해 26줄 출력하세요.
+$(\alpha, \beta)$가 조건을 만족하면 $X_{\alpha, \beta}$를 `Y`, 만족하지 않으면 `N`으로 합니다.
+
+아래와 같이 $X$를 각 행 공백으로 구분해 $26$줄 출력하세요.
+
+```text
+$X_{\mathtt{a},\mathtt{a}}\ X_{\mathtt{a},\mathtt{b}}\ \dots\ X_{\mathtt{a},\mathtt{z}}$
+$X_{\mathtt{b},\mathtt{a}}\ X_{\mathtt{b},\mathtt{b}}\ \dots\ X_{\mathtt{b},\mathtt{z}}$
+$\vdots$
+$X_{\mathtt{z},\mathtt{a}}\ X_{\mathtt{z},\mathtt{b}}\ \dots\ X_{\mathtt{z},\mathtt{z}}$
+```
+
+참고) $X$는 두 첨자 모두 알파벳 순으로 나열되어 있습니다.
 
 ## 예제
 
@@ -86,6 +116,12 @@ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
 ```
+
+- $(\mathtt{a}, \mathtt{a})$: $(i, j) = (1, 3)$은 $i + D_{\mathtt{a}, \mathtt{a}} \le j$를 만족하므로 $X_{\mathtt{a}, \mathtt{a}} =$ `Y`입니다.
+- $(\mathtt{a}, \mathtt{b})$: $(i, j) = (1, 2), (1, 4), (3, 4)$는 모두 $i + D_{\mathtt{a}, \mathtt{b}} \le j$를 만족하므로 $X_{\mathtt{a}, \mathtt{b}} =$ `Y`입니다.
+- $(\mathtt{b}, \mathtt{a})$: $(i, j) = (2, 3)$에서는 $i + D_{\mathtt{b}, \mathtt{a}} > j$이므로 $X_{\mathtt{b}, \mathtt{a}} =$ `N`입니다.
+- $(\mathtt{b}, \mathtt{b})$: $(i, j) = (2, 4)$에서는 $i + D_{\mathtt{b}, \mathtt{b}} > j$이므로 $X_{\mathtt{b}, \mathtt{b}} =$ `N`입니다.
+- 그 외: $(S_i, S_j) = (\alpha, \beta)$가 되는 $(i, j)$가 존재하지 않으므로 항상 조건을 만족하며 $X_{\alpha, \beta} =$ `Y`입니다.
 
 ### 예제 2 {file=""}
 

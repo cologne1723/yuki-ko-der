@@ -34,6 +34,18 @@ function normalizeFormula(tex: string): string {
   return (
     tex
       .replace(/\\text\{그\s*외\}/gu, String.raw`\text{otherwise}`)
+      // Localized prose inside \text{...} (e.g. piecewise conditions) may be
+      // translated while preserving any embedded math variables such as $k$.
+      .replace(/\\text\{([^{}]*)\}/gu, (match, inner: string) => {
+        if (/[ぁ-んァ-ヶ一-龯가-힣]/u.test(inner)) {
+          return [...inner.matchAll(/\$([^$]+)\$/gu)]
+            .map((part) => part[1])
+            .join("");
+        }
+        if (/^[\s()（）,.、。:;·\-–—\u00a0]*$/u.test(inner)) return "";
+        return match;
+      })
+      .replace(/\\\\\s*(?=\\end\{(?:array|cases)\})/gu, "")
       // Named single-bar delimiters preserve absolute values/cardinalities.
       .replace(/\\(?:lvert|rvert)(?![A-Za-z])/gu, "|")
       // Bracing one existing script token does not change the expression.

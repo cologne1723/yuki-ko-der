@@ -10,19 +10,28 @@ machineReview: unreviewed
 title: "[Cherry 4th Tune A] I min !"
 ---
 
-정수 $I,J,K$가 주어집니다. $I\le J$이고 $I\le K$인지 판정하세요.
+## 문제 설명
+
+$I \leq J$이고 $I \leq K$인가요?
 
 ## 입력
 
 ```text
-I J K
+$I\ J\ K$
 ```
 
-$0\le I,J,K\le10^9$입니다.
+## 제한
+
+- $0 \leq I \leq 10^9$
+- $0 \leq J \leq 10^9$
+- $0 \leq K \leq 10^9$
+- 입력으로 주어지는 모든 수는 정수입니다.
 
 ## 출력
 
-조건을 만족하면 `Yes`, 그렇지 않으면 `No`를 출력하세요.
+$I \leq J$이고 $I \leq K$이면 `Yes`, 그렇지 않으면 `No`를 출력하세요.
+
+줄바꿈을 잊지 마세요.
 
 ## 예제
 
@@ -40,6 +49,8 @@ $0\le I,J,K\le10^9$입니다.
 Yes
 ```
 
+$I=10, J=100, K=1\,000$이므로 $I \leq J, I \leq K$입니다. 따라서 `Yes`를 출력해야 합니다.
+
 ### 예제 2 {file="1_Sample_2.txt"}
 
 #### 입력
@@ -53,6 +64,8 @@ Yes
 ```text
 No
 ```
+
+$I=617, J=618, K=616$이므로 $I \leq J$이지만 $I \leq K$는 아닙니다. 따라서 `No`를 출력해야 합니다.
 
 ### 예제 3 {file="1_Sample_3.txt"}
 

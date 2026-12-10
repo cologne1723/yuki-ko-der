@@ -10,25 +10,43 @@ machineReview: unreviewed
 title: "Range Swap Query"
 ---
 
-수열 $P=(1,2,\ldots,N)$이 있습니다. 조작 $i$는 $P_{A_i}$와 $P_{B_i}$를 교환합니다. 각 질의에 대해 수열을 초기 상태로 되돌린 뒤 조작 $L_j,L_j+1,\ldots,R_j$를 순서대로 수행하고 $P_{X_j}$를 구하세요.
+## 문제 설명
+
+길이가 $N$인 수열 $P=(1,2,\dots,N)$이 있습니다.
+
+또한 $K$개의 연산이 있으며, 연산 $i$는 $P_{A_i}$와 $P_{B_i}$의 값을 서로 바꾸는 연산입니다.
+
+각 $j=1,2,\dots,Q$에 대해 연산 $L_j,L_j+1,\dots,R_{j}$를 이 순서대로 수행했을 때의 $P_{X_j}$를 구하세요. 단, 모든 $j$에서 연산을 시작하기 전의 상태는 $P=(1,2,\dots,N)$임에 주의하세요.
 
 ## 입력
 
 ```text
-N K Q
-A_1 B_1
-...
-A_K B_K
-L_1 R_1 X_1
-...
-L_Q R_Q X_Q
+$N\ K\ Q$
+$A_1\ B_1$
+$A_2\ B_2$
+$\vdots$
+$A_K\ B_K$
+$L_1\ R_1\ X_1$
+$L_2\ R_2\ X_2$
+$\vdots$
+$L_Q\ R_Q\ X_Q$
 ```
 
-$2\le N\le4\times10^5$, $1\le K,Q\le2\times10^5$입니다.
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $2\le N\le 4\times 10^{5}$
+- $1\le K\le 2\times 10^{5}$
+- $1\le Q\le 2\times 10^{5}$
+- $1\le A_i<B_i\le N\ (1\le i\le K)$
+- $1\le L_j\le R_j\le K\ (1\le j\le Q)$
+- $1\le X_j\le N\ (1\le j\le Q)$
 
 ## 출력
 
-각 질의의 $P_{X_j}$를 한 줄에 출력하세요.
+$Q$줄에 걸쳐 출력하세요.
+
+$j$번째 줄에는 연산 $L_j,L_j+1,\dots,R_{j}$를 이 순서대로 수행했을 때의 $P_{X_j}$를 출력하세요.
 
 ## 예제
 
@@ -51,6 +69,9 @@ $2\le N\le4\times10^5$, $1\le K,Q\le2\times10^5$입니다.
 3
 2
 ```
+
+- $j=1$: 연산 $2$만 수행하면 $(\mathbf{1},2,\mathbf{3})\to(3,2,1)$로 바뀌므로 $P_1=3$을 출력합니다.
+- $j=2$: 연산 $1,2,3$을 순서대로 수행하면 $(\mathbf{1},\mathbf{2},3)\to(\mathbf{2},1,\mathbf{3})\to(3,\mathbf{1},\mathbf{2})\to(3,2,1)$로 바뀌므로 $P_2=2$를 출력합니다.
 
 ### 예제 2 {file=""}
 

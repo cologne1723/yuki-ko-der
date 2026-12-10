@@ -10,24 +10,49 @@ machineReview: unreviewed
 title: "Range LthKth Query"
 ---
 
-길이 $N$의 수열 $A$와 정수 $K,L$이 주어집니다. 구간 $B=(A_l,\ldots,A_r)$에 대해 문제에서 정의한 $L$번째 $K$번째 수를 구하는 질의를 처리하세요.
+## 문제 설명
+
+원소가 $N$개인 정수열 $A = (A_1, A_2, \dots, A_N)$과 정수 $K, L$이 주어집니다.
+
+다음 형식의 질의가 $Q$개 주어지므로, 각각에 대해 답을 구하세요.
+
+- 정수 $l, r$이 주어집니다. 정수열 $B = (A_l, A_{l + 1}, \dots, A_r)$의 [$L$번째 $K$번째 수](https://atcoder.jp/contests/joi2018yo/tasks/joi2018_yo_f)를 구하세요.
 
 ## 입력
 
 ```text
-N K L
-A_1 ... A_N
-Q
-l_1 r_1
-...
-l_Q r_Q
+$N\ K\ L$
+$A_1\ A_2\ \cdots\ A_N$
+$Q$
+$\text{Query}_1$
+$\text{Query}_2$
+$\vdots$
+$\text{Query}_Q$
 ```
 
-$1\le N\le2500$, $1\le K\le N$, $1\le Q\le250000$, $1\le A_i\le N$입니다.
+여기서 $\text{Query}_i$ ($1 \le i \le Q$)는 $i$번째 질의를 나타냅니다. 각 질의는 다음 형식으로 주어집니다.
+
+```text
+$l\ r$
+```
+
+## 제한
+
+- 입력으로 주어지는 모든 수는 정수입니다.
+- $1 \le N \le 2.5 \times 10^3$
+- $1 \le K \le N$
+- $1 \le L$
+- $1 \le A_i \le N$ ($1 \le i \le N$)
+- $1 \le Q \le 2.5 \times 10^5$
+- 각 질의에 대해 $1 \le l \le r \le N$, $r - l + 1 \ge K$, $L \le \frac{(r-l-K+2)(r-l-K+3)}{2}$
+
+---
+
+또한 $N = 5\,000$인 evil 케이스가 존재합니다. 이 테스트 케이스는 제출 결과에는 영향을 미치지 않습니다.
 
 ## 출력
 
-각 질의의 답을 출력하세요.
+$Q$줄에 걸쳐 출력하세요. $i$번째 줄($1 \le i \le Q$)에는 $i$번째 질의에 대한 답을 출력하세요.
 
 ## 예제
 
@@ -47,6 +72,8 @@ $1\le N\le2500$, $1\le K\le N$, $1\le Q\le250000$, $1\le A_i\le N$입니다.
 ```text
 3
 ```
+
+$(3, 1, 2, 4)$의 길이가 $K (= 3)$ 이상인 연속 부분 수열은 $(3, 1, 2), (1, 2, 4), (3, 1, 2, 4)$의 $3$개입니다. 이들의 $K$번째 수는 각각 $3, 4, 3$이며, 이 중 $L (= 2)$번째 수는 $3$입니다.
 
 ### 예제 2 {file=""}
 
@@ -107,3 +134,7 @@ $1\le N\le2500$, $1\le K\le N$, $1\le Q\le250000$, $1\le A_i\le N$입니다.
 5
 6
 ```
+
+## 출처
+
+[CPCTF22](https://cpctf.space/)

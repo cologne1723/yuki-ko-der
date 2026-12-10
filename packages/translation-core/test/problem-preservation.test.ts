@@ -930,3 +930,27 @@ test("named single-bar delimiters preserve nested set formulas without hiding co
   source.window.close();
   target.window.close();
 });
+
+test("piecewise set-brace formulas allow localized Japanese-to-Korean prose in \\text while protecting math", () => {
+  const source = new JSDOM(
+    String.raw`<p>$\displaystyle f(x) := \left\{ \begin{array}{l} a_{\frac{k+1}{2}} \text{ （$k$ が奇数のとき）} \\ \frac{1}{2}(a_{\frac{k}{2}}+a_{\frac{k+2}{2}}) \text{ （$k$ が偶数のとき）} \\ \end{array} \right.$</p>`,
+  );
+  const ok = new JSDOM(
+    String.raw`<p>$\displaystyle f(x) := \left\{ \begin{array}{l} a_{\frac{k+1}{2}} \text{ (} k \text{가 홀수일 때)} \\ \frac{1}{2}(a_{\frac{k}{2}}+a_{\frac{k+2}{2}}) \text{ (} k \text{가 짝수일 때)} \end{array} \right.$</p>`,
+  );
+  const wrongVar = new JSDOM(
+    String.raw`<p>$\displaystyle f(x) := \left\{ \begin{array}{l} a_{\frac{k+1}{2}} \text{ (} m \text{가 홀수일 때)} \\ \frac{1}{2}(a_{\frac{k}{2}}+a_{\frac{k+2}{2}}) \text{ (} k \text{가 짝수일 때)} \end{array} \right.$</p>`,
+  );
+  assert.deepEqual(
+    preservationErrors(source.window.document, ok.window.document),
+    [],
+  );
+  assert.ok(
+    preservationErrors(source.window.document, wrongVar.window.document).some(
+      (error) => error.includes("집합 수식"),
+    ),
+  );
+  source.window.close();
+  ok.window.close();
+  wrongVar.window.close();
+});

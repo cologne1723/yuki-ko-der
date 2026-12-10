@@ -561,7 +561,16 @@ export function sampleDataValues(blocks: Element[]): string[] {
 }
 
 export function sampleFileNames(blocks: Element[]): string[] {
-  return collectSamples(blocks).map((sample) => sample.file);
+  return collectSamples(blocks).flatMap((sample) => {
+    if (sample.file) return [sample.file];
+    const wrapper = sample.elements[0]?.closest(".sample");
+    const subheadings = wrapper
+      ? [...wrapper.querySelectorAll(":scope > h5")].filter((h5) =>
+          /^サンプル\s*[0-9]+$/u.test(h5.textContent?.trim() ?? ""),
+        )
+      : [];
+    return subheadings.length > 1 ? subheadings.map(() => "") : [sample.file];
+  });
 }
 
 // Unheaded legacy samples can gain IO headings only if every raw payload,
